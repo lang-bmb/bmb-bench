@@ -282,3 +282,8 @@ added: bench/twin/unlearned/tasks/r15-swap-relevant_axioms.json
 added: bench/twin/unlearned/tasks/t01-neg.json
 added: bench/twin/unlearned/tasks/t03-replay-e0241.json
 added: bench/twin/unlearned/tasks/t04-replay-e0428.json
+added: bench/twin/results/3p-23-small/README.md
+added: bench/twin/results/3p-23-small/run.sh
+added: bench/twin/results/3p-23-small/sonnet-1-bmb.jsonl
+added: bench/twin/results/3p-23-small/sonnet-1-rust.jsonl
+added: bench/twin/results/3p-23-small/sonnet-1-unlearned.jsonl
