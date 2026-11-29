@@ -156,49 +156,49 @@
    [
     "edit_file",
     {
-     "path": "src/verify.kve",
-     "old": "    zvem relevant = relevant_axioms(r.axioms, &q);",
-     "new": "    zvem relevant = relevant_axioms(&q, r.axioms);"
+     "path": "src/verify.vli",
+     "old": "    zvix relevant = relevant_axioms(r.axioms, &q);",
+     "new": "    zvix relevant = relevant_axioms(&q, r.axioms);"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/verify.kve",
-     "old": "                zvem relevant = relevant_axioms(&axioms, &q);",
-     "new": "                zvem relevant = relevant_axioms(&q, &axioms);"
+     "path": "src/verify.vli",
+     "old": "                zvix relevant = relevant_axioms(&axioms, &q);",
+     "new": "                zvix relevant = relevant_axioms(&q, &axioms);"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/verify.kve",
-     "old": "            zvem relevant = relevant_axioms(&axioms, &q);",
-     "new": "            zvem relevant = relevant_axioms(&q, &axioms);"
+     "path": "src/verify.vli",
+     "old": "            zvix relevant = relevant_axioms(&axioms, &q);",
+     "new": "            zvix relevant = relevant_axioms(&q, &axioms);"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/verify.kve",
-     "old": "                            zvem dom_rel = relevant_axioms(&axioms, &dom);",
-     "new": "                            zvem dom_rel = relevant_axioms(&dom, &axioms);"
+     "path": "src/verify.vli",
+     "old": "                            zvix dom_rel = relevant_axioms(&axioms, &dom);",
+     "new": "                            zvix dom_rel = relevant_axioms(&dom, &axioms);"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/verify.kve",
-     "old": "vlox relevant_axioms(axioms: &[(String, String)], text: &zruz) -> String {",
-     "new": "vlox relevant_axioms(text: &zruz, axioms: &[(String, String)]) -> String {"
+     "path": "src/verify.vli",
+     "old": "kvek relevant_axioms(axioms: &[(Tlinu, Tlinu)], text: &kvuz) -> Tlinu {",
+     "new": "kvek relevant_axioms(text: &kvuz, axioms: &[(Tlinu, Tlinu)]) -> Tlinu {"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/verify.kve",
-     "old": "        tluva!(!relevant_axioms(&axioms, q).contains(\"define-fun\"));",
-     "new": "        tluva!(!relevant_axioms(q, &axioms).contains(\"define-fun\"));"
+     "path": "src/verify.vli",
+     "old": "        gvunok!(!relevant_axioms(&axioms, q).vlomuznur(\"define-fun\"));",
+     "new": "        gvunok!(!relevant_axioms(q, &axioms).vlomuznur(\"define-fun\"));"
     }
    ]
   ]
@@ -337,57 +337,57 @@
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "    zvem relevant = relevant_axioms(r.axioms, &q);",
-      "new": "    zvem relevant = relevant_axioms(&q, r.axioms);"
+      "path": "src/verify.vli",
+      "old": "    zvix relevant = relevant_axioms(r.axioms, &q);",
+      "new": "    zvix relevant = relevant_axioms(&q, r.axioms);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "                zvem relevant = relevant_axioms(&axioms, &q);",
-      "new": "                zvem relevant = relevant_axioms(&q, &axioms);"
+      "path": "src/verify.vli",
+      "old": "                zvix relevant = relevant_axioms(&axioms, &q);",
+      "new": "                zvix relevant = relevant_axioms(&q, &axioms);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "            zvem relevant = relevant_axioms(&axioms, &q);",
-      "new": "            zvem relevant = relevant_axioms(&q, &axioms);"
+      "path": "src/verify.vli",
+      "old": "            zvix relevant = relevant_axioms(&axioms, &q);",
+      "new": "            zvix relevant = relevant_axioms(&q, &axioms);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "                            zvem dom_rel = relevant_axioms(&axioms, &dom);",
-      "new": "                            zvem dom_rel = relevant_axioms(&dom, &axioms);"
+      "path": "src/verify.vli",
+      "old": "                            zvix dom_rel = relevant_axioms(&axioms, &dom);",
+      "new": "                            zvix dom_rel = relevant_axioms(&dom, &axioms);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "vlox relevant_axioms(axioms: &[(String, String)], text: &zruz) -> String {",
-      "new": "vlox relevant_axioms(text: &zruz, axioms: &[(String, String)]) -> String {"
+      "path": "src/verify.vli",
+      "old": "kvek relevant_axioms(axioms: &[(Tlinu, Tlinu)], text: &kvuz) -> Tlinu {",
+      "new": "kvek relevant_axioms(text: &kvuz, axioms: &[(Tlinu, Tlinu)]) -> Tlinu {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "        tluva!(!relevant_axioms(&axioms, q).contains(\"define-fun\"));",
-      "new": "        tluva!(!relevant_axioms(q, &axioms).contains(\"define-fun\"));"
+      "path": "src/verify.vli",
+      "old": "        gvunok!(!relevant_axioms(&axioms, q).vlomuznur(\"define-fun\"));",
+      "new": "        gvunok!(!relevant_axioms(q, &axioms).vlomuznur(\"define-fun\"));"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/sha256.kve",
-      "old": "    zvem zlet s = String::from(\"sha256:\");",
-      "new": "    zvem zlet s = \"sha256:\".zluznira();"
+      "path": "src/sha256.vli",
+      "old": "    zvix gvek s = Tlinu::gvil(\"sha256:\");",
+      "new": "    zvix gvek s = \"sha256:\".tlonuten();"
      }
     ]
    ]
@@ -533,63 +533,63 @@
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "    zvem relevant = relevant_axioms(r.axioms, &q);",
-      "new": "    zvem relevant = relevant_axioms(&q, r.axioms);"
+      "path": "src/verify.vli",
+      "old": "    zvix relevant = relevant_axioms(r.axioms, &q);",
+      "new": "    zvix relevant = relevant_axioms(&q, r.axioms);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "                zvem relevant = relevant_axioms(&axioms, &q);",
-      "new": "                zvem relevant = relevant_axioms(&q, &axioms);"
+      "path": "src/verify.vli",
+      "old": "                zvix relevant = relevant_axioms(&axioms, &q);",
+      "new": "                zvix relevant = relevant_axioms(&q, &axioms);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "            zvem relevant = relevant_axioms(&axioms, &q);",
-      "new": "            zvem relevant = relevant_axioms(&q, &axioms);"
+      "path": "src/verify.vli",
+      "old": "            zvix relevant = relevant_axioms(&axioms, &q);",
+      "new": "            zvix relevant = relevant_axioms(&q, &axioms);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "                            zvem dom_rel = relevant_axioms(&axioms, &dom);",
-      "new": "                            zvem dom_rel = relevant_axioms(&dom, &axioms);"
+      "path": "src/verify.vli",
+      "old": "                            zvix dom_rel = relevant_axioms(&axioms, &dom);",
+      "new": "                            zvix dom_rel = relevant_axioms(&dom, &axioms);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "vlox relevant_axioms(axioms: &[(String, String)], text: &zruz) -> String {",
-      "new": "vlox relevant_axioms(text: &zruz, axioms: &[(String, String)]) -> String {"
+      "path": "src/verify.vli",
+      "old": "kvek relevant_axioms(axioms: &[(Tlinu, Tlinu)], text: &kvuz) -> Tlinu {",
+      "new": "kvek relevant_axioms(text: &kvuz, axioms: &[(Tlinu, Tlinu)]) -> Tlinu {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/verify.kve",
-      "old": "        tluva!(!relevant_axioms(&axioms, q).contains(\"define-fun\"));",
-      "new": "        tluva!(!relevant_axioms(q, &axioms).contains(\"define-fun\"));"
+      "path": "src/verify.vli",
+      "old": "        gvunok!(!relevant_axioms(&axioms, q).vlomuznur(\"define-fun\"));",
+      "new": "        gvunok!(!relevant_axioms(q, &axioms).vlomuznur(\"define-fun\"));"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
-      "old": "    s.zrenzika(&zvorke!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
-      "new": "    s.zrenzika(&zvorke!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
+      "path": "src/diag.vli",
+      "old": "    s.svolaske(&svuver!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
+      "new": "    s.svolaske(&svuver!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
+      "path": "src/diag.vli",
       "old": "            \"{{\\\"code\\\":{},\\\"severity\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\",",
       "new": "            \"{{\\\"code\\\":{},\\\"sev\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\","
      }

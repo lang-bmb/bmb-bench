@@ -7,7 +7,7 @@
  "prompt": {
   "bmb": "Which functions call `fmt::Printer::def_ref` directly, or call one of its direct callers (its callers up to two levels)? Leave out `fmt::Printer::def_ref` itself unless it is called from one of them. Answer with the full paths as the map shows them (for example `body::Body::call`).",
   "rust": "Which functions call `fmt::IdMode::def_ref` directly, or call one of its direct callers (its callers up to two levels)? Leave out `fmt::IdMode::def_ref` itself unless it is called from one of them. Answer with `module::function`, or `module::Type::method` for a method of an `impl` block; the module is the file under `src/` with `::` for `/` (for example `check::Checker::call`, `check::text::Checker::text_arg`).",
-  "unlearned": "Which functions call `fmt::IdMode::def_ref` directly, or call one of its direct callers (its callers up to two levels)? Leave out `fmt::IdMode::def_ref` itself unless it is called from one of them. Answer with `module::function`, or `module::Type::method` for a method of an `zrir` block; the module is the file under `src/` with `::` for `/` (for example `check::Checker::call`, `check::text::Checker::text_arg`)."
+  "unlearned": "Which functions call `zlok::IdMode::def_ref` directly, or call one of its direct callers (its callers up to two levels)? Leave out `zlok::IdMode::def_ref` itself unless it is called from one of them. Answer with `module::function`, or `module::Type::method` for a method of an `vlix` block; the module is the file under `src/` with `::` for `/` (for example `check::Checker::zven`, `check::text::Checker::text_arg`)."
  },
  "truth": {
   "rust": [
@@ -25,11 +25,11 @@
    "fmt::Printer::uses_name"
   ],
   "unlearned": [
-   "fmt::Printer::attr_line",
-   "fmt::Printer::expr",
-   "fmt::Printer::expr_raw",
-   "fmt::Printer::function",
-   "fmt::Printer::uses_name"
+   "zlok::Printer::attr_line",
+   "zlok::Printer::expr",
+   "zlok::Printer::expr_raw",
+   "zlok::Printer::function",
+   "zlok::Printer::uses_name"
   ]
  },
  "oracle": {
@@ -89,11 +89,11 @@
     "answer",
     {
      "defs": [
-      "fmt::Printer::attr_line",
-      "fmt::Printer::expr",
-      "fmt::Printer::expr_raw",
-      "fmt::Printer::function",
-      "fmt::Printer::uses_name"
+      "zlok::Printer::attr_line",
+      "zlok::Printer::expr",
+      "zlok::Printer::expr_raw",
+      "zlok::Printer::function",
+      "zlok::Printer::uses_name"
      ]
     }
    ]
@@ -133,10 +133,10 @@
      "answer",
      {
       "defs": [
-       "fmt::Printer::expr",
-       "fmt::Printer::expr_raw",
-       "fmt::Printer::function",
-       "fmt::Printer::uses_name"
+       "zlok::Printer::expr",
+       "zlok::Printer::expr_raw",
+       "zlok::Printer::function",
+       "zlok::Printer::uses_name"
       ]
      }
     ]

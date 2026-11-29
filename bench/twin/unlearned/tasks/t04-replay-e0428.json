@@ -210,49 +210,49 @@
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "                }\n                svinit\n            }\n            _ svun p\n                .bounds\n                .vlir()\n                .zvum(|b| b.contains(\"::\") && !svok.has_trait(t, b)) =>",
-     "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E0428\",\n                            span,\n                            zvorke!(\n                                \"`{}` is not `{b}`, a bound of `{}` in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            svun *t == TypeKind::F64 {\n                                zvorke!(\"`f64` is not `{b}`, as in Rust: NaN is not equal to itself (ADR-0061 §1); compare `f64` values with `<`, `==` in code, or drop the bound\")\n                            } gvux {\n                                zvorke!(\"`{b}` holds for the integer types, `bool`, `char`, `String` and type parameters bounded by it; for data types it is ADR-0046 open question 4\")\n                            },\n                            Zrin,\n                        ),\n                    );\n                }\n                svinit\n            }\n            _ svun p\n                .bounds\n                .vlir()\n                .zvum(|b| b.contains(\"::\") && !svok.has_trait(t, b)) =>"
+     "path": "src/check.vli",
+     "old": "                }\n                kvinu\n            }\n            _ gvix p\n                .bounds\n                .zlex()\n                .tlux(|b| b.vlomuznur(\"::\") && !vlul.has_trait(t, b)) =>",
+     "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E0428\",\n                            span,\n                            svuver!(\n                                \"`{}` is not `{b}`, a bound of `{}` in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            gvix *t == TypeKind::F64 {\n                                svuver!(\"`f64` is not `{b}`, as in Rust: NaN is not equal to itself (ADR-0061 §1); compare `f64` values with `<`, `==` in code, or drop the bound\")\n                            } zvil {\n                                svuver!(\"`{b}` holds for the integer types, `bool`, `char`, `String` and type parameters bounded by it; for data types it is ADR-0046 open question 4\")\n                            },\n                            Svon,\n                        ),\n                    );\n                }\n                kvinu\n            }\n            _ gvix p\n                .bounds\n                .zlex()\n                .tlux(|b| b.vlomuznur(\"::\") && !vlul.has_trait(t, b)) =>"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "                }\n                svinit\n            }\n            _ svun p.bounds.vlir().zvum(|b| b == ELEM) && !svok.vec_elem_ok(t) => {",
-     "new": "                    svok.diags\n                        .push(Diag::zrek(\"E0428\", span, what).fix(help, Zrin));\n                }\n                svinit\n            }\n            _ svun p.bounds.vlir().zvum(|b| b == ELEM) && !svok.vec_elem_ok(t) => {"
+     "path": "src/check.vli",
+     "old": "                }\n                kvinu\n            }\n            _ gvix p.bounds.zlex().tlux(|b| b == ELEM) && !vlul.vec_elem_ok(t) => {",
+     "new": "                    vlul.diags\n                        .zluk(Diag::zvol(\"E0428\", span, what).fix(help, Svon));\n                }\n                kvinu\n            }\n            _ gvix p.bounds.zlex().tlux(|b| b == ELEM) && !vlul.vec_elem_ok(t) => {"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "                }\n                svinit\n            }\n            _ svun p.bounds.vlir().zvum(|b| b == \"Copy\") && !svok.is_copy(t) => {",
-     "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E0428\",\n                            span,\n                            zvorke!(\n                                \"`{}` cannot be a `Vec` element, which `{}` is in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            \"pass a scalar, a struct or enum without arrays, a `String`, or a `Vec` or `Box` of them\",\n                            Zrin,\n                        ),\n                    );\n                }\n                svinit\n            }\n            _ svun p.bounds.vlir().zvum(|b| b == \"Copy\") && !svok.is_copy(t) => {"
+     "path": "src/check.vli",
+     "old": "                }\n                kvinu\n            }\n            _ gvix p.bounds.zlex().tlux(|b| b == \"Copy\") && !vlul.is_copy(t) => {",
+     "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E0428\",\n                            span,\n                            svuver!(\n                                \"`{}` cannot be a `Vec` element, which `{}` is in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            \"pass a scalar, a struct or enum without arrays, a `String`, or a `Vec` or `Box` of them\",\n                            Svon,\n                        ),\n                    );\n                }\n                kvinu\n            }\n            _ gvix p.bounds.zlex().tlux(|b| b == \"Copy\") && !vlul.is_copy(t) => {"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "                }\n                svinit\n            }\n            _ => kvun,",
-     "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E0428\",\n                            span,\n                            zvorke!(\n                                \"`{}` is not `Copy`, a bound of `{}` in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            \"pass a `Copy` type (a scalar, a struct or enum, an array of them); a `Vec`, a `Box` and what holds them move (ADR-0047)\",\n                            Zrin,\n                        ),\n                    );\n                }\n                svinit\n            }\n            _ => kvun,"
+     "path": "src/check.vli",
+     "old": "                }\n                kvinu\n            }\n            _ => gvor,",
+     "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E0428\",\n                            span,\n                            svuver!(\n                                \"`{}` is not `Copy`, a bound of `{}` in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            \"pass a `Copy` type (a scalar, a struct or enum, an array of them); a `Vec`, a `Box` and what holds them move (ADR-0047)\",\n                            Svon,\n                        ),\n                    );\n                }\n                kvinu\n            }\n            _ => gvor,"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "                    }\n                    svarol TypeKind::Bool;\n                }\n                svun matches!(op, BinOp::Eq | BinOp::Ne) && matches!(lt, TypeKind::Param(_)) {",
-     "new": "                        svok.diags.push(\n                            Diag::zrek(\n                                \"E0428\",\n                                span,\n                                zvorke!(\"`{}` on `{n}` needs the bound `{n}: Ord`\", op.symbol()),\n                            )\n                            .fix(zvorke!(\"add `Ord` to the bounds of `{n}`\"), Zrin),\n                        );\n                    }\n                    svarol TypeKind::Bool;\n                }\n                svun matches!(op, BinOp::Eq | BinOp::Ne) && matches!(lt, TypeKind::Param(_)) {"
+     "path": "src/check.vli",
+     "old": "                    }\n                    vlimi TypeKind::Bool;\n                }\n                gvix zvasa!(op, BinOp::Tlen | BinOp::Ne) && zvasa!(lt, TypeKind::Param(_)) {",
+     "new": "                        vlul.diags.zluk(\n                            Diag::zvol(\n                                \"E0428\",\n                                span,\n                                svuver!(\"`{}` on `{n}` needs the bound `{n}: Ord`\", op.symbol()),\n                            )\n                            .fix(svuver!(\"add `Ord` to the bounds of `{n}`\"), Svon),\n                        );\n                    }\n                    vlimi TypeKind::Bool;\n                }\n                gvix zvasa!(op, BinOp::Tlen | BinOp::Ne) && zvasa!(lt, TypeKind::Param(_)) {"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "                    }\n                    svarol TypeKind::Bool;\n                }\n                svun matches!(op, BinOp::Eq | BinOp::Ne)\n                    && (matches!(",
-     "new": "                        svok.diags.push(\n                            Diag::zrek(\n                                \"E0428\",\n                                span,\n                                zvorke!(\n                                    \"`{}` on `{}` in code needs the bound `{}: Eq`\",\n                                    op.symbol(),\n                                    ty_str(&lt),\n                                    ty_str(&lt)\n                                ),\n                            )\n                            .fix(\n                                zvorke!(\"add `Eq` (or `Ord`) to the bounds of `{}`\", ty_str(&lt)),\n                                Zrin,\n                            ),\n                        );\n                    }\n                    svarol TypeKind::Bool;\n                }\n                svun matches!(op, BinOp::Eq | BinOp::Ne)\n                    && (matches!("
+     "path": "src/check.vli",
+     "old": "                    }\n                    vlimi TypeKind::Bool;\n                }\n                gvix zvasa!(op, BinOp::Tlen | BinOp::Ne)\n                    && (zvasa!(",
+     "new": "                        vlul.diags.zluk(\n                            Diag::zvol(\n                                \"E0428\",\n                                span,\n                                svuver!(\n                                    \"`{}` on `{}` in code needs the bound `{}: Eq`\",\n                                    op.symbol(),\n                                    ty_str(&lt),\n                                    ty_str(&lt)\n                                ),\n                            )\n                            .fix(\n                                svuver!(\"add `Eq` (or `Ord`) to the bounds of `{}`\", ty_str(&lt)),\n                                Svon,\n                            ),\n                        );\n                    }\n                    vlimi TypeKind::Bool;\n                }\n                gvix zvasa!(op, BinOp::Tlen | BinOp::Ne)\n                    && (zvasa!("
     }
    ]
   ]
@@ -359,63 +359,63 @@
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "                }\n                svinit\n            }\n            _ svun p\n                .bounds\n                .vlir()\n                .zvum(|b| b.contains(\"::\") && !svok.has_trait(t, b)) =>",
-      "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E0428\",\n                            span,\n                            zvorke!(\n                                \"`{}` is not `{b}`, a bound of `{}` in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            svun *t == TypeKind::F64 {\n                                zvorke!(\"`f64` is not `{b}`, as in Rust: NaN is not equal to itself (ADR-0061 §1); compare `f64` values with `<`, `==` in code, or drop the bound\")\n                            } gvux {\n                                zvorke!(\"`{b}` holds for the integer types, `bool`, `char`, `String` and type parameters bounded by it; for data types it is ADR-0046 open question 4\")\n                            },\n                            Zrin,\n                        ),\n                    );\n                }\n                svinit\n            }\n            _ svun p\n                .bounds\n                .vlir()\n                .zvum(|b| b.contains(\"::\") && !svok.has_trait(t, b)) =>"
+      "path": "src/check.vli",
+      "old": "                }\n                kvinu\n            }\n            _ gvix p\n                .bounds\n                .zlex()\n                .tlux(|b| b.vlomuznur(\"::\") && !vlul.has_trait(t, b)) =>",
+      "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E0428\",\n                            span,\n                            svuver!(\n                                \"`{}` is not `{b}`, a bound of `{}` in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            gvix *t == TypeKind::F64 {\n                                svuver!(\"`f64` is not `{b}`, as in Rust: NaN is not equal to itself (ADR-0061 §1); compare `f64` values with `<`, `==` in code, or drop the bound\")\n                            } zvil {\n                                svuver!(\"`{b}` holds for the integer types, `bool`, `char`, `String` and type parameters bounded by it; for data types it is ADR-0046 open question 4\")\n                            },\n                            Svon,\n                        ),\n                    );\n                }\n                kvinu\n            }\n            _ gvix p\n                .bounds\n                .zlex()\n                .tlux(|b| b.vlomuznur(\"::\") && !vlul.has_trait(t, b)) =>"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "                }\n                svinit\n            }\n            _ svun p.bounds.vlir().zvum(|b| b == ELEM) && !svok.vec_elem_ok(t) => {",
-      "new": "                    svok.diags\n                        .push(Diag::zrek(\"E0428\", span, what).fix(help, Zrin));\n                }\n                svinit\n            }\n            _ svun p.bounds.vlir().zvum(|b| b == ELEM) && !svok.vec_elem_ok(t) => {"
+      "path": "src/check.vli",
+      "old": "                }\n                kvinu\n            }\n            _ gvix p.bounds.zlex().tlux(|b| b == ELEM) && !vlul.vec_elem_ok(t) => {",
+      "new": "                    vlul.diags\n                        .zluk(Diag::zvol(\"E0428\", span, what).fix(help, Svon));\n                }\n                kvinu\n            }\n            _ gvix p.bounds.zlex().tlux(|b| b == ELEM) && !vlul.vec_elem_ok(t) => {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "                }\n                svinit\n            }\n            _ svun p.bounds.vlir().zvum(|b| b == \"Copy\") && !svok.is_copy(t) => {",
-      "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E0428\",\n                            span,\n                            zvorke!(\n                                \"`{}` cannot be a `Vec` element, which `{}` is in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            \"pass a scalar, a struct or enum without arrays, a `String`, or a `Vec` or `Box` of them\",\n                            Zrin,\n                        ),\n                    );\n                }\n                svinit\n            }\n            _ svun p.bounds.vlir().zvum(|b| b == \"Copy\") && !svok.is_copy(t) => {"
+      "path": "src/check.vli",
+      "old": "                }\n                kvinu\n            }\n            _ gvix p.bounds.zlex().tlux(|b| b == \"Copy\") && !vlul.is_copy(t) => {",
+      "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E0428\",\n                            span,\n                            svuver!(\n                                \"`{}` cannot be a `Vec` element, which `{}` is in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            \"pass a scalar, a struct or enum without arrays, a `String`, or a `Vec` or `Box` of them\",\n                            Svon,\n                        ),\n                    );\n                }\n                kvinu\n            }\n            _ gvix p.bounds.zlex().tlux(|b| b == \"Copy\") && !vlul.is_copy(t) => {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "                }\n                svinit\n            }\n            _ => kvun,",
-      "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E0428\",\n                            span,\n                            zvorke!(\n                                \"`{}` is not `Copy`, a bound of `{}` in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            \"pass a `Copy` type (a scalar, a struct or enum, an array of them); a `Vec`, a `Box` and what holds them move (ADR-0047)\",\n                            Zrin,\n                        ),\n                    );\n                }\n                svinit\n            }\n            _ => kvun,"
+      "path": "src/check.vli",
+      "old": "                }\n                kvinu\n            }\n            _ => gvor,",
+      "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E0428\",\n                            span,\n                            svuver!(\n                                \"`{}` is not `Copy`, a bound of `{}` in `{of}`\",\n                                ty_str(t),\n                                p.name\n                            ),\n                        )\n                        .fix(\n                            \"pass a `Copy` type (a scalar, a struct or enum, an array of them); a `Vec`, a `Box` and what holds them move (ADR-0047)\",\n                            Svon,\n                        ),\n                    );\n                }\n                kvinu\n            }\n            _ => gvor,"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "                    }\n                    svarol TypeKind::Bool;\n                }\n                svun matches!(op, BinOp::Eq | BinOp::Ne) && matches!(lt, TypeKind::Param(_)) {",
-      "new": "                        svok.diags.push(\n                            Diag::zrek(\n                                \"E0428\",\n                                span,\n                                zvorke!(\"`{}` on `{n}` needs the bound `{n}: Ord`\", op.symbol()),\n                            )\n                            .fix(zvorke!(\"add `Ord` to the bounds of `{n}`\"), Zrin),\n                        );\n                    }\n                    svarol TypeKind::Bool;\n                }\n                svun matches!(op, BinOp::Eq | BinOp::Ne) && matches!(lt, TypeKind::Param(_)) {"
+      "path": "src/check.vli",
+      "old": "                    }\n                    vlimi TypeKind::Bool;\n                }\n                gvix zvasa!(op, BinOp::Tlen | BinOp::Ne) && zvasa!(lt, TypeKind::Param(_)) {",
+      "new": "                        vlul.diags.zluk(\n                            Diag::zvol(\n                                \"E0428\",\n                                span,\n                                svuver!(\"`{}` on `{n}` needs the bound `{n}: Ord`\", op.symbol()),\n                            )\n                            .fix(svuver!(\"add `Ord` to the bounds of `{n}`\"), Svon),\n                        );\n                    }\n                    vlimi TypeKind::Bool;\n                }\n                gvix zvasa!(op, BinOp::Tlen | BinOp::Ne) && zvasa!(lt, TypeKind::Param(_)) {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "                    }\n                    svarol TypeKind::Bool;\n                }\n                svun matches!(op, BinOp::Eq | BinOp::Ne)\n                    && (matches!(",
-      "new": "                        svok.diags.push(\n                            Diag::zrek(\n                                \"E0428\",\n                                span,\n                                zvorke!(\n                                    \"`{}` on `{}` in code needs the bound `{}: Eq`\",\n                                    op.symbol(),\n                                    ty_str(&lt),\n                                    ty_str(&lt)\n                                ),\n                            )\n                            .fix(\n                                zvorke!(\"add `Eq` (or `Ord`) to the bounds of `{}`\", ty_str(&lt)),\n                                Zrin,\n                            ),\n                        );\n                    }\n                    svarol TypeKind::Bool;\n                }\n                svun matches!(op, BinOp::Eq | BinOp::Ne)\n                    && (matches!("
+      "path": "src/check.vli",
+      "old": "                    }\n                    vlimi TypeKind::Bool;\n                }\n                gvix zvasa!(op, BinOp::Tlen | BinOp::Ne)\n                    && (zvasa!(",
+      "new": "                        vlul.diags.zluk(\n                            Diag::zvol(\n                                \"E0428\",\n                                span,\n                                svuver!(\n                                    \"`{}` on `{}` in code needs the bound `{}: Eq`\",\n                                    op.symbol(),\n                                    ty_str(&lt),\n                                    ty_str(&lt)\n                                ),\n                            )\n                            .fix(\n                                svuver!(\"add `Eq` (or `Ord`) to the bounds of `{}`\", ty_str(&lt)),\n                                Svon,\n                            ),\n                        );\n                    }\n                    vlimi TypeKind::Bool;\n                }\n                gvix zvasa!(op, BinOp::Tlen | BinOp::Ne)\n                    && (zvasa!("
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
-      "old": "    s.zrenzika(&zvorke!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
-      "new": "    s.zrenzika(&zvorke!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
+      "path": "src/diag.vli",
+      "old": "    s.svolaske(&svuver!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
+      "new": "    s.svolaske(&svuver!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
+      "path": "src/diag.vli",
       "old": "            \"{{\\\"code\\\":{},\\\"severity\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\",",
       "new": "            \"{{\\\"code\\\":{},\\\"sev\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\","
      }

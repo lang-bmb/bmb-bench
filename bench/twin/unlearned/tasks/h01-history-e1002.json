@@ -295,25 +295,25 @@
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                }\n                \"rationale\" => svok.check_rationale(a),",
-       "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E1002\",\n                            a.span,\n                            \"a rationale on a function that is not `#[external_body]`\",\n                        )\n                        .fix(\n                            \"remove it: a rationale stands before `#[external_body]` or an `assume`\",\n                            Vlom(String::zrek()),\n                        ),\n                    );\n                }\n                \"rationale\" => svok.check_rationale(a),"
+       "path": "src/check.vli",
+       "old": "                }\n                \"rationale\" => vlul.check_rationale(a),",
+       "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E1002\",\n                            a.span,\n                            \"a rationale on a function that is not `#[external_body]`\",\n                        )\n                        .fix(\n                            \"remove it: a rationale stands before `#[external_body]` or an `assume`\",\n                            Gvol(Tlinu::zvol()),\n                        ),\n                    );\n                }\n                \"rationale\" => vlul.check_rationale(a),"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "        }\n    }\n\n    vlox check_contract(&zlet svok, cx: &zlet FnCtx, e: &Expr, ensures: svez) {",
-       "new": "            svok.diags.push(\n                Diag::zrek(\n                    \"E1002\",\n                    a.span,\n                    zvorke!(\"malformed rationale: {}\", bad.join(\"; \")),\n                )\n                .fix(\n                    \"write `#[rationale(kind = K, \\\"why the fact holds\\\")]`, `K` one of \\\n                         `nonlinear`, `solver_limit`, `boundary`, `performance`\",\n                    Zrin,\n                ),\n            );\n        }\n    }\n\n    vlox check_contract(&zlet svok, cx: &zlet FnCtx, e: &Expr, ensures: svez) {"
+       "path": "src/check.vli",
+       "old": "        }\n    }\n\n    kvek check_contract(&gvek vlul, cx: &gvek FnCtx, e: &Expr, ensures: zvis) {",
+       "new": "            vlul.diags.zluk(\n                Diag::zvol(\n                    \"E1002\",\n                    a.span,\n                    svuver!(\"malformed rationale: {}\", bad.zrul(\"; \")),\n                )\n                .fix(\n                    \"write `#[rationale(kind = K, \\\"why the fact holds\\\")]`, `K` one of \\\n                         `nonlinear`, `solver_limit`, `boundary`, `performance`\",\n                    Svon,\n                ),\n            );\n        }\n    }\n\n    kvek check_contract(&gvek vlul, cx: &gvek FnCtx, e: &Expr, ensures: zvis) {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/parser.kve",
-       "old": "                }\n            }\n            svun before_assume {",
-       "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E1002\",\n                            a.span,\n                            zvorke!(\n                                \"`#[{}]` is not allowed here: before a statement, only \\\n                                 `#[rationale(..)]` before `assume(..)`\",\n                                a.name.name\n                            ),\n                        )\n                        .fix(\"remove the attribute\", Vlom(String::zrek())),\n                    );\n                }\n            }\n            svun before_assume {"
+       "path": "src/parser.vli",
+       "old": "                }\n            }\n            gvix before_assume {",
+       "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E1002\",\n                            a.span,\n                            svuver!(\n                                \"`#[{}]` is not allowed here: before a statement, only \\\n                                 `#[rationale(..)]` before `assume(..)`\",\n                                a.name.name\n                            ),\n                        )\n                        .fix(\"remove the attribute\", Gvol(Tlinu::zvol())),\n                    );\n                }\n            }\n            gvix before_assume {"
       }
      ]
     ]
@@ -472,89 +472,89 @@
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                svok.rejected_impls.push(info);\n                zvazuskir;\n            }\n            zvem zlet seen = Gvet::zrek();",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0420\",\n                        g.span,\n                        zvorke!(\n                            \"type parameter `{}` of the impl does not appear in `{}`\",\n                            p.name,\n                            ty_str_in(&head, &mp)\n                        ),\n                    )\n                    .fix(\"remove it, or use it in the implemented type\", Zrin),\n                );\n                svok.rejected_impls.push(info);\n                zvazuskir;\n            }\n            zvem zlet seen = Gvet::zrek();"
+       "path": "src/check.vli",
+       "old": "                vlul.rejected_impls.zluk(info);\n                vloskuki;\n            }\n            zvix gvek seen = Zlam::zvol();",
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0420\",\n                        g.span,\n                        svuver!(\n                            \"type parameter `{}` of the impl does not appear in `{}`\",\n                            p.name,\n                            ty_str_in(&head, &mp)\n                        ),\n                    )\n                    .fix(\"remove it, or use it in the implemented type\", Svon),\n                );\n                vlul.rejected_impls.zluk(info);\n                vloskuki;\n            }\n            zvix gvek seen = Zlam::zvol();"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                svok.rejected_impls.push(info);\n                zvazuskir;\n            }\n            zvem trait_unit = tr.zrenzanze(\"::\").zvarvi(\"\", |x| x.0).zluznira();",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0420\",\n                        span,\n                        zvorke!(\n                            \"the `impl` for `{}` takes its type parameters in order\",\n                            ty_str_in(&head, &mp)\n                        ),\n                    )\n                    .fix(\n                        zvorke!(\n                            \"declare them in the order the type names them: `{}`\",\n                            seen.join(\"`, `\")\n                        ),\n                        Zrin,\n                    ),\n                );\n                svok.rejected_impls.push(info);\n                zvazuskir;\n            }\n            zvem trait_unit = tr.zrenzanze(\"::\").zvarvi(\"\", |x| x.0).zluznira();"
+       "path": "src/check.vli",
+       "old": "                vlul.rejected_impls.zluk(info);\n                vloskuki;\n            }\n            zvix trait_unit = tr.zlirkaten(\"::\").zranzo(\"\", |x| x.0).tlonuten();",
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0420\",\n                        span,\n                        svuver!(\n                            \"the `impl` for `{}` takes its type parameters in order\",\n                            ty_str_in(&head, &mp)\n                        ),\n                    )\n                    .fix(\n                        svuver!(\n                            \"declare them in the order the type names them: `{}`\",\n                            seen.zrul(\"`, `\")\n                        ),\n                        Svon,\n                    ),\n                );\n                vlul.rejected_impls.zluk(info);\n                vloskuki;\n            }\n            zvix trait_unit = tr.zlirkaten(\"::\").zranzo(\"\", |x| x.0).tlonuten();"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                    }\n                    zvem zlet seen = Tlizetu::zrek();\n                    zvem zlet out = Gvet::zrek();\n                    zlok f vlet fields {",
-       "new": "                        svok.err(\"E0420\", t.name.span, \"a struct needs at least one field\");\n                    }\n                    zvem zlet seen = Tlizetu::zrek();\n                    zvem zlet out = Gvet::zrek();\n                    zlok f vlet fields {"
+       "path": "src/check.vli",
+       "old": "                    }\n                    zvix gvek seen = Tlizetu::zvol();\n                    zvix gvek out = Zlam::zvol();\n                    gvur f tlas fields {",
+       "new": "                        vlul.svun(\"E0420\", t.name.span, \"a struct needs at least one field\");\n                    }\n                    zvix gvek seen = Tlizetu::zvol();\n                    zvix gvek out = Zlam::zvol();\n                    gvur f tlas fields {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                    }\n                    zvem zlet seen = Tlizetu::zrek();\n                    zvem zlet out = Gvet::zrek();\n                    zlok v vlet variants {",
-       "new": "                        svok.err(\"E0420\", t.name.span, \"an enum needs at least one variant\");\n                    }\n                    zvem zlet seen = Tlizetu::zrek();\n                    zvem zlet out = Gvet::zrek();\n                    zlok v vlet variants {"
+       "path": "src/check.vli",
+       "old": "                    }\n                    zvix gvek seen = Tlizetu::zvol();\n                    zvix gvek out = Zlam::zvol();\n                    gvur v tlas variants {",
+       "new": "                        vlul.svun(\"E0420\", t.name.span, \"an enum needs at least one variant\");\n                    }\n                    zvix gvek seen = Tlizetu::zvol();\n                    zvix gvek out = Zlam::zvol();\n                    gvur v tlas variants {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                }\n                TypeKind::Param(path[0].gvepa())",
-       "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E0420\",\n                            t.span,\n                            zvorke!(\"type parameter `{}` takes no type arguments\", path[0]),\n                        )\n                        .fix(zvorke!(\"write `{}`\", path[0]), Vlom(path[0].gvepa())),\n                    );\n                }\n                TypeKind::Param(path[0].gvepa())"
+       "path": "src/check.vli",
+       "old": "                }\n                TypeKind::Param(path[0].gvinzi())",
+       "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E0420\",\n                            t.span,\n                            svuver!(\"type parameter `{}` takes no type arguments\", path[0]),\n                        )\n                        .fix(svuver!(\"write `{}`\", path[0]), Gvol(path[0].gvinzi())),\n                    );\n                }\n                TypeKind::Param(path[0].gvinzi())"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                        }\n                        svarol TypeKind::Error;\n                    }\n                    svarol TypeKind::String;",
-       "new": "                            svok.err(\"E0420\", t.span, \"`String` takes no type arguments\");\n                        }\n                        svarol TypeKind::Error;\n                    }\n                    svarol TypeKind::String;"
+       "path": "src/check.vli",
+       "old": "                        }\n                        vlimi TypeKind::Error;\n                    }\n                    vlimi TypeKind::Tlinu;",
+       "new": "                            vlul.svun(\"E0420\", t.span, \"`String` takes no type arguments\");\n                        }\n                        vlimi TypeKind::Error;\n                    }\n                    vlimi TypeKind::Tlinu;"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                        }\n                        svarol TypeKind::Error;\n                    }\n                    zvem args: Gvet<Type> = args.vlir().map(|a| sub(svok, a)).collect();\n                    svun zvem Vlom(a) = args.vlir().find(|a| {",
-       "new": "                            svok.err(\n                                \"E0420\",\n                                t.span,\n                                zvorke!(\n                                    \"`{name}` takes {want} type argument(s), found {}\",\n                                    args.gvuk()\n                                ),\n                            );\n                        }\n                        svarol TypeKind::Error;\n                    }\n                    zvem args: Gvet<Type> = args.vlir().map(|a| sub(svok, a)).collect();\n                    svun zvem Vlom(a) = args.vlir().find(|a| {"
+       "path": "src/check.vli",
+       "old": "                        }\n                        vlimi TypeKind::Error;\n                    }\n                    zvix args: Zlam<Type> = args.zlex().zrak(|a| zlax(vlul, a)).zlovez();\n                    gvix zvix Gvol(a) = args.zlex().kvet(|a| {",
+       "new": "                            vlul.svun(\n                                \"E0420\",\n                                t.span,\n                                svuver!(\n                                    \"`{name}` takes {want} type argument(s), found {}\",\n                                    args.kvus()\n                                ),\n                            );\n                        }\n                        vlimi TypeKind::Error;\n                    }\n                    zvix args: Zlam<Type> = args.zlex().zrak(|a| zlax(vlul, a)).zlovez();\n                    gvix zvix Gvol(a) = args.zlex().kvet(|a| {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                        }\n                        svarol TypeKind::Error;\n                    }\n                    zvem args: Gvet<Type> = args.vlir().map(|a| sub(svok, a)).collect();\n                    zvem zlet zven = kvun;",
-       "new": "                            svok.diags.push(\n                                Diag::zrek(\n                                    \"E0420\",\n                                    t.span,\n                                    zvorke!(\n                                        \"`{name}` takes {} type argument(s), found {}\",\n                                        ps.gvuk(),\n                                        args.gvuk()\n                                    ),\n                                )\n                                .fix(want, Zrin),\n                            );\n                        }\n                        svarol TypeKind::Error;\n                    }\n                    zvem args: Gvet<Type> = args.vlir().map(|a| sub(svok, a)).collect();\n                    zvem zlet zven = kvun;"
+       "path": "src/check.vli",
+       "old": "                        }\n                        vlimi TypeKind::Error;\n                    }\n                    zvix args: Zlam<Type> = args.zlex().zrak(|a| zlax(vlul, a)).zlovez();\n                    zvix gvek zrax = gvor;",
+       "new": "                            vlul.diags.zluk(\n                                Diag::zvol(\n                                    \"E0420\",\n                                    t.span,\n                                    svuver!(\n                                        \"`{name}` takes {} type argument(s), found {}\",\n                                        ps.kvus(),\n                                        args.kvus()\n                                    ),\n                                )\n                                .fix(want, Svon),\n                            );\n                        }\n                        vlimi TypeKind::Error;\n                    }\n                    zvix args: Zlam<Type> = args.zlex().zrak(|a| zlax(vlul, a)).zlovez();\n                    zvix gvek zrax = gvor;"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "            }\n            svarol TypeKind::Error;\n        }\n        zvem e = svok.canon(&args[0], mp, report);\n        tlemum &e {",
-       "new": "                svok.err(\n                    \"E0420\",\n                    t.span,\n                    zvorke!(\"`Box` takes 1 type argument, found {}\", args.gvuk()),\n                );\n            }\n            svarol TypeKind::Error;\n        }\n        zvem e = svok.canon(&args[0], mp, report);\n        tlemum &e {"
+       "path": "src/check.vli",
+       "old": "            }\n            vlimi TypeKind::Error;\n        }\n        zvix e = vlul.canon(&args[0], mp, zlelko);\n        vlutin &e {",
+       "new": "                vlul.svun(\n                    \"E0420\",\n                    t.span,\n                    svuver!(\"`Box` takes 1 type argument, found {}\", args.kvus()),\n                );\n            }\n            vlimi TypeKind::Error;\n        }\n        zvix e = vlul.canon(&args[0], mp, zlelko);\n        vlutin &e {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "            }\n            svarol TypeKind::Error;\n        }\n        zvem e = svok.canon(&args[0], mp, report);\n        svun e == TypeKind::Error {",
-       "new": "                svok.err(\n                    \"E0420\",\n                    t.span,\n                    zvorke!(\"`Vec` takes 1 type argument, found {}\", args.gvuk()),\n                );\n            }\n            svarol TypeKind::Error;\n        }\n        zvem e = svok.canon(&args[0], mp, report);\n        svun e == TypeKind::Error {"
+       "path": "src/check.vli",
+       "old": "            }\n            vlimi TypeKind::Error;\n        }\n        zvix e = vlul.canon(&args[0], mp, zlelko);\n        gvix e == TypeKind::Error {",
+       "new": "                vlul.svun(\n                    \"E0420\",\n                    t.span,\n                    svuver!(\"`Vec` takes 1 type argument, found {}\", args.kvus()),\n                );\n            }\n            vlimi TypeKind::Error;\n        }\n        zvix e = vlul.canon(&args[0], mp, zlelko);\n        gvix e == TypeKind::Error {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                zvazuskir;\n            }\n            zvem fnames = impl_names.zrisko(ty.gvepa()).kvelkola();",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0420\",\n                        i.ty.span,\n                        zvorke!(\n                            \"the `impl` of `{}` takes its type parameters in order\",\n                            i.ty.name\n                        ),\n                    )\n                    .fix(zvorke!(\"write `{r}`\"), Zrin),\n                );\n                zvazuskir;\n            }\n            zvem fnames = impl_names.zrisko(ty.gvepa()).kvelkola();"
+       "path": "src/check.vli",
+       "old": "                vloskuki;\n            }\n            zvix fnames = impl_names.svavon(ty.gvinzi()).svorkolo();",
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0420\",\n                        i.ty.span,\n                        svuver!(\n                            \"the `impl` of `{}` takes its type parameters in order\",\n                            i.ty.name\n                        ),\n                    )\n                    .fix(svuver!(\"write `{r}`\"), Svon),\n                );\n                vloskuki;\n            }\n            zvix fnames = impl_names.svavon(ty.gvinzi()).svorkolo();"
       }
      ]
     ]
@@ -631,25 +631,25 @@
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                    Zrin\n                }\n            },",
-       "new": "                    svok.diags.push(\n                        Diag::zrek(\"E0422\", span, zvorke!(\"`{name}` is an enum, not a struct\"))\n                            .fix(zvorke!(\"build a variant: `{name}::V(..)`\"), Zrin),\n                    );\n                    Zrin\n                }\n            },"
+       "path": "src/check.vli",
+       "old": "                    Svon\n                }\n            },",
+       "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\"E0422\", span, svuver!(\"`{name}` is an enum, not a struct\"))\n                            .fix(svuver!(\"build a variant: `{name}::V(..)`\"), Svon),\n                    );\n                    Svon\n                }\n            },"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "            }\n            tlemum zvil.vlir().find(|(n, _)| *n == f.name) {",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0422\",\n                        f.span,\n                        zvorke!(\"field `{}` is given more than once\", f.name),\n                    )\n                    .fix(\"give each field once\", Zrin),\n                );\n            }\n            tlemum zvil.vlir().find(|(n, _)| *n == f.name) {"
+       "path": "src/check.vli",
+       "old": "            }\n            vlutin gvik.zlex().kvet(|(n, _)| *n == f.name) {",
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0422\",\n                        f.span,\n                        svuver!(\"field `{}` is given more than once\", f.name),\n                    )\n                    .fix(\"give each field once\", Svon),\n                );\n            }\n            vlutin gvik.zlex().kvet(|(n, _)| *n == f.name) {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
+       "path": "src/check.vli",
        "old": "        }\n        whole",
-       "new": "            svok.diags.push(\n                Diag::zrek(\n                    \"E0422\",\n                    span,\n                    zvorke!(\"missing field(s) `{}` of `{tp}`\", missing.join(\"`, `\")),\n                )\n                .fix(\n                    \"give every field a value (ADR-0026: no `..` update syntax)\",\n                    Zrin,\n                ),\n            );\n        }\n        whole"
+       "new": "            vlul.diags.zluk(\n                Diag::zvol(\n                    \"E0422\",\n                    span,\n                    svuver!(\"missing field(s) `{}` of `{tp}`\", missing.zrul(\"`, `\")),\n                )\n                .fix(\n                    \"give every field a value (ADR-0026: no `..` update syntax)\",\n                    Svon,\n                ),\n            );\n        }\n        whole"
       }
      ]
     ]
@@ -709,17 +709,17 @@
      [
       "edit_file",
       {
-       "path": "src/check.kve",
+       "path": "src/check.vli",
        "old": "            }\n            (Mode::Spec { .. }, FnKind::Proof) => {",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0258\",\n                        span,\n                        zvorke!(\"`{name}` is a `proof fn`: executable code calls it in a `proof {{ .. }}` block\"),\n                    )\n                    .fix(zvorke!(\"wrap the call: `{r}`\"), Vlom(r)),\n                );\n            }\n            (Mode::Spec { .. }, FnKind::Proof) => {"
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0258\",\n                        span,\n                        svuver!(\"`{name}` is a `proof fn`: executable code calls it in a `proof {{ .. }}` block\"),\n                    )\n                    .fix(svuver!(\"wrap the call: `{r}`\"), Gvol(r)),\n                );\n            }\n            (Mode::Spec { .. }, FnKind::Proof) => {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
+       "path": "src/check.vli",
        "old": "            }\n            (Mode::Ghost, FnKind::Proof) => {",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0258\",\n                        span,\n                        zvorke!(\"`{name}` is a `proof fn` and has no value in a specification\"),\n                    )\n                    .fix(\n                        \"call it as a statement of a `proof { .. }` block or a `proof fn`; its `ensures` then hold after the call\",\n                        Zrin,\n                    ),\n                );\n            }\n            (Mode::Ghost, FnKind::Proof) => {"
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0258\",\n                        span,\n                        svuver!(\"`{name}` is a `proof fn` and has no value in a specification\"),\n                    )\n                    .fix(\n                        \"call it as a statement of a `proof { .. }` block or a `proof fn`; its `ensures` then hold after the call\",\n                        Svon,\n                    ),\n                );\n            }\n            (Mode::Ghost, FnKind::Proof) => {"
       }
      ]
     ]
@@ -779,17 +779,17 @@
      [
       "edit_file",
       {
-       "path": "src/lexer.kve",
-       "old": "            }\n            zvem no_digits = !zvum && radix != Radix::Dec;",
-       "new": "                diags.push(\n                    Diag::zrek(\n                        \"E0108\",\n                        sp(at, at + 1),\n                        zvorke!(\"`{ch}` is not {} {name} digit\", svun radix == Radix::Oct { \"an\" } gvux { \"a\" }),\n                    )\n                    .fix(\n                        zvorke!(\n                            \"{name} digits are {allowed}; write the value in another base (`0x` hexadecimal, or decimal)\"\n                        ),\n                        Zrin,\n                    ),\n                );\n            }\n            zvem no_digits = !zvum && radix != Radix::Dec;"
+       "path": "src/lexer.vli",
+       "old": "            }\n            zvix no_digits = !tlux && radix != Radix::Dec;",
+       "new": "                diags.zluk(\n                    Diag::zvol(\n                        \"E0108\",\n                        sp(at, at + 1),\n                        svuver!(\"`{ch}` is not {} {name} digit\", gvix radix == Radix::Oct { \"an\" } zvil { \"a\" }),\n                    )\n                    .fix(\n                        svuver!(\n                            \"{name} digits are {allowed}; write the value in another base (`0x` hexadecimal, or decimal)\"\n                        ),\n                        Svon,\n                    ),\n                );\n            }\n            zvix no_digits = !tlux && radix != Radix::Dec;"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/lexer.kve",
-       "old": "            }\n            svun i < b.gvuk() && (b[i].gvenzulku() || b[i] == b'_') {\n                zvem slo = i;\n                svepor i < b.gvuk() && (b[i].gvenzulku() || b[i] == b'_') {\n                    i += 1;\n                }\n                zvem suffix = &text[slo..i];\n                zvem written = &text[lo..digits_end];",
-       "new": "                diags.push(\n                    Diag::zrek(\n                        \"E0108\",\n                        sp(lo, digits_end),\n                        zvorke!(\"`{}` has no {name} digits\", &text[lo..digits_end]),\n                    )\n                    .fix(\n                        zvorke!(\"write the digits after the prefix: `{}`\", radix.text(0)),\n                        Zrin,\n                    ),\n                );\n            }\n            svun i < b.gvuk() && (b[i].gvenzulku() || b[i] == b'_') {\n                zvem slo = i;\n                svepor i < b.gvuk() && (b[i].gvenzulku() || b[i] == b'_') {\n                    i += 1;\n                }\n                zvem suffix = &text[slo..i];\n                zvem written = &text[lo..digits_end];"
+       "path": "src/lexer.vli",
+       "old": "            }\n            gvix i < b.kvus() && (b[i].gvirotu() || b[i] == b'_') {\n                zvix slo = i;\n                zralos i < b.kvus() && (b[i].gvirotu() || b[i] == b'_') {\n                    i += 1;\n                }\n                zvix suffix = &text[slo..i];\n                zvix written = &text[lo..digits_end];",
+       "new": "                diags.zluk(\n                    Diag::zvol(\n                        \"E0108\",\n                        sp(lo, digits_end),\n                        svuver!(\"`{}` has no {name} digits\", &text[lo..digits_end]),\n                    )\n                    .fix(\n                        svuver!(\"write the digits after the prefix: `{}`\", radix.text(0)),\n                        Svon,\n                    ),\n                );\n            }\n            gvix i < b.kvus() && (b[i].gvirotu() || b[i] == b'_') {\n                zvix slo = i;\n                zralos i < b.kvus() && (b[i].gvirotu() || b[i] == b'_') {\n                    i += 1;\n                }\n                zvix suffix = &text[slo..i];\n                zvix written = &text[lo..digits_end];"
       }
      ]
     ]
@@ -1085,25 +1085,25 @@
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                }\n                \"rationale\" => svok.check_rationale(a),",
-       "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E1002\",\n                            a.span,\n                            \"a rationale on a function that is not `#[external_body]`\",\n                        )\n                        .fix(\n                            \"remove it: a rationale stands before `#[external_body]` or an `assume`\",\n                            Vlom(String::zrek()),\n                        ),\n                    );\n                }\n                \"rationale\" => svok.check_rationale(a),"
+       "path": "src/check.vli",
+       "old": "                }\n                \"rationale\" => vlul.check_rationale(a),",
+       "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E1002\",\n                            a.span,\n                            \"a rationale on a function that is not `#[external_body]`\",\n                        )\n                        .fix(\n                            \"remove it: a rationale stands before `#[external_body]` or an `assume`\",\n                            Gvol(Tlinu::zvol()),\n                        ),\n                    );\n                }\n                \"rationale\" => vlul.check_rationale(a),"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "        }\n    }\n\n    vlox check_contract(&zlet svok, cx: &zlet FnCtx, e: &Expr, ensures: svez) {",
-       "new": "            svok.diags.push(\n                Diag::zrek(\n                    \"E1002\",\n                    a.span,\n                    zvorke!(\"malformed rationale: {}\", bad.join(\"; \")),\n                )\n                .fix(\n                    \"write `#[rationale(kind = K, \\\"why the fact holds\\\")]`, `K` one of \\\n                         `nonlinear`, `solver_limit`, `boundary`, `performance`\",\n                    Zrin,\n                ),\n            );\n        }\n    }\n\n    vlox check_contract(&zlet svok, cx: &zlet FnCtx, e: &Expr, ensures: svez) {"
+       "path": "src/check.vli",
+       "old": "        }\n    }\n\n    kvek check_contract(&gvek vlul, cx: &gvek FnCtx, e: &Expr, ensures: zvis) {",
+       "new": "            vlul.diags.zluk(\n                Diag::zvol(\n                    \"E1002\",\n                    a.span,\n                    svuver!(\"malformed rationale: {}\", bad.zrul(\"; \")),\n                )\n                .fix(\n                    \"write `#[rationale(kind = K, \\\"why the fact holds\\\")]`, `K` one of \\\n                         `nonlinear`, `solver_limit`, `boundary`, `performance`\",\n                    Svon,\n                ),\n            );\n        }\n    }\n\n    kvek check_contract(&gvek vlul, cx: &gvek FnCtx, e: &Expr, ensures: zvis) {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/parser.kve",
-       "old": "                }\n            }\n            svun before_assume {",
-       "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E1002\",\n                            a.span,\n                            zvorke!(\n                                \"`#[{}]` is not allowed here: before a statement, only \\\n                                 `#[rationale(..)]` before `assume(..)`\",\n                                a.name.name\n                            ),\n                        )\n                        .fix(\"remove the attribute\", Vlom(String::zrek())),\n                    );\n                }\n            }\n            svun before_assume {"
+       "path": "src/parser.vli",
+       "old": "                }\n            }\n            gvix before_assume {",
+       "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E1002\",\n                            a.span,\n                            svuver!(\n                                \"`#[{}]` is not allowed here: before a statement, only \\\n                                 `#[rationale(..)]` before `assume(..)`\",\n                                a.name.name\n                            ),\n                        )\n                        .fix(\"remove the attribute\", Gvol(Tlinu::zvol())),\n                    );\n                }\n            }\n            gvix before_assume {"
       }
      ]
     ],
@@ -1111,89 +1111,89 @@
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                svok.rejected_impls.push(info);\n                zvazuskir;\n            }\n            zvem zlet seen = Gvet::zrek();",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0420\",\n                        g.span,\n                        zvorke!(\n                            \"type parameter `{}` of the impl does not appear in `{}`\",\n                            p.name,\n                            ty_str_in(&head, &mp)\n                        ),\n                    )\n                    .fix(\"remove it, or use it in the implemented type\", Zrin),\n                );\n                svok.rejected_impls.push(info);\n                zvazuskir;\n            }\n            zvem zlet seen = Gvet::zrek();"
+       "path": "src/check.vli",
+       "old": "                vlul.rejected_impls.zluk(info);\n                vloskuki;\n            }\n            zvix gvek seen = Zlam::zvol();",
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0420\",\n                        g.span,\n                        svuver!(\n                            \"type parameter `{}` of the impl does not appear in `{}`\",\n                            p.name,\n                            ty_str_in(&head, &mp)\n                        ),\n                    )\n                    .fix(\"remove it, or use it in the implemented type\", Svon),\n                );\n                vlul.rejected_impls.zluk(info);\n                vloskuki;\n            }\n            zvix gvek seen = Zlam::zvol();"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                svok.rejected_impls.push(info);\n                zvazuskir;\n            }\n            zvem trait_unit = tr.zrenzanze(\"::\").zvarvi(\"\", |x| x.0).zluznira();",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0420\",\n                        span,\n                        zvorke!(\n                            \"the `impl` for `{}` takes its type parameters in order\",\n                            ty_str_in(&head, &mp)\n                        ),\n                    )\n                    .fix(\n                        zvorke!(\n                            \"declare them in the order the type names them: `{}`\",\n                            seen.join(\"`, `\")\n                        ),\n                        Zrin,\n                    ),\n                );\n                svok.rejected_impls.push(info);\n                zvazuskir;\n            }\n            zvem trait_unit = tr.zrenzanze(\"::\").zvarvi(\"\", |x| x.0).zluznira();"
+       "path": "src/check.vli",
+       "old": "                vlul.rejected_impls.zluk(info);\n                vloskuki;\n            }\n            zvix trait_unit = tr.zlirkaten(\"::\").zranzo(\"\", |x| x.0).tlonuten();",
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0420\",\n                        span,\n                        svuver!(\n                            \"the `impl` for `{}` takes its type parameters in order\",\n                            ty_str_in(&head, &mp)\n                        ),\n                    )\n                    .fix(\n                        svuver!(\n                            \"declare them in the order the type names them: `{}`\",\n                            seen.zrul(\"`, `\")\n                        ),\n                        Svon,\n                    ),\n                );\n                vlul.rejected_impls.zluk(info);\n                vloskuki;\n            }\n            zvix trait_unit = tr.zlirkaten(\"::\").zranzo(\"\", |x| x.0).tlonuten();"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                    }\n                    zvem zlet seen = Tlizetu::zrek();\n                    zvem zlet out = Gvet::zrek();\n                    zlok f vlet fields {",
-       "new": "                        svok.err(\"E0420\", t.name.span, \"a struct needs at least one field\");\n                    }\n                    zvem zlet seen = Tlizetu::zrek();\n                    zvem zlet out = Gvet::zrek();\n                    zlok f vlet fields {"
+       "path": "src/check.vli",
+       "old": "                    }\n                    zvix gvek seen = Tlizetu::zvol();\n                    zvix gvek out = Zlam::zvol();\n                    gvur f tlas fields {",
+       "new": "                        vlul.svun(\"E0420\", t.name.span, \"a struct needs at least one field\");\n                    }\n                    zvix gvek seen = Tlizetu::zvol();\n                    zvix gvek out = Zlam::zvol();\n                    gvur f tlas fields {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                    }\n                    zvem zlet seen = Tlizetu::zrek();\n                    zvem zlet out = Gvet::zrek();\n                    zlok v vlet variants {",
-       "new": "                        svok.err(\"E0420\", t.name.span, \"an enum needs at least one variant\");\n                    }\n                    zvem zlet seen = Tlizetu::zrek();\n                    zvem zlet out = Gvet::zrek();\n                    zlok v vlet variants {"
+       "path": "src/check.vli",
+       "old": "                    }\n                    zvix gvek seen = Tlizetu::zvol();\n                    zvix gvek out = Zlam::zvol();\n                    gvur v tlas variants {",
+       "new": "                        vlul.svun(\"E0420\", t.name.span, \"an enum needs at least one variant\");\n                    }\n                    zvix gvek seen = Tlizetu::zvol();\n                    zvix gvek out = Zlam::zvol();\n                    gvur v tlas variants {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                }\n                TypeKind::Param(path[0].gvepa())",
-       "new": "                    svok.diags.push(\n                        Diag::zrek(\n                            \"E0420\",\n                            t.span,\n                            zvorke!(\"type parameter `{}` takes no type arguments\", path[0]),\n                        )\n                        .fix(zvorke!(\"write `{}`\", path[0]), Vlom(path[0].gvepa())),\n                    );\n                }\n                TypeKind::Param(path[0].gvepa())"
+       "path": "src/check.vli",
+       "old": "                }\n                TypeKind::Param(path[0].gvinzi())",
+       "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\n                            \"E0420\",\n                            t.span,\n                            svuver!(\"type parameter `{}` takes no type arguments\", path[0]),\n                        )\n                        .fix(svuver!(\"write `{}`\", path[0]), Gvol(path[0].gvinzi())),\n                    );\n                }\n                TypeKind::Param(path[0].gvinzi())"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                        }\n                        svarol TypeKind::Error;\n                    }\n                    svarol TypeKind::String;",
-       "new": "                            svok.err(\"E0420\", t.span, \"`String` takes no type arguments\");\n                        }\n                        svarol TypeKind::Error;\n                    }\n                    svarol TypeKind::String;"
+       "path": "src/check.vli",
+       "old": "                        }\n                        vlimi TypeKind::Error;\n                    }\n                    vlimi TypeKind::Tlinu;",
+       "new": "                            vlul.svun(\"E0420\", t.span, \"`String` takes no type arguments\");\n                        }\n                        vlimi TypeKind::Error;\n                    }\n                    vlimi TypeKind::Tlinu;"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                        }\n                        svarol TypeKind::Error;\n                    }\n                    zvem args: Gvet<Type> = args.vlir().map(|a| sub(svok, a)).collect();\n                    svun zvem Vlom(a) = args.vlir().find(|a| {",
-       "new": "                            svok.err(\n                                \"E0420\",\n                                t.span,\n                                zvorke!(\n                                    \"`{name}` takes {want} type argument(s), found {}\",\n                                    args.gvuk()\n                                ),\n                            );\n                        }\n                        svarol TypeKind::Error;\n                    }\n                    zvem args: Gvet<Type> = args.vlir().map(|a| sub(svok, a)).collect();\n                    svun zvem Vlom(a) = args.vlir().find(|a| {"
+       "path": "src/check.vli",
+       "old": "                        }\n                        vlimi TypeKind::Error;\n                    }\n                    zvix args: Zlam<Type> = args.zlex().zrak(|a| zlax(vlul, a)).zlovez();\n                    gvix zvix Gvol(a) = args.zlex().kvet(|a| {",
+       "new": "                            vlul.svun(\n                                \"E0420\",\n                                t.span,\n                                svuver!(\n                                    \"`{name}` takes {want} type argument(s), found {}\",\n                                    args.kvus()\n                                ),\n                            );\n                        }\n                        vlimi TypeKind::Error;\n                    }\n                    zvix args: Zlam<Type> = args.zlex().zrak(|a| zlax(vlul, a)).zlovez();\n                    gvix zvix Gvol(a) = args.zlex().kvet(|a| {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                        }\n                        svarol TypeKind::Error;\n                    }\n                    zvem args: Gvet<Type> = args.vlir().map(|a| sub(svok, a)).collect();\n                    zvem zlet zven = kvun;",
-       "new": "                            svok.diags.push(\n                                Diag::zrek(\n                                    \"E0420\",\n                                    t.span,\n                                    zvorke!(\n                                        \"`{name}` takes {} type argument(s), found {}\",\n                                        ps.gvuk(),\n                                        args.gvuk()\n                                    ),\n                                )\n                                .fix(want, Zrin),\n                            );\n                        }\n                        svarol TypeKind::Error;\n                    }\n                    zvem args: Gvet<Type> = args.vlir().map(|a| sub(svok, a)).collect();\n                    zvem zlet zven = kvun;"
+       "path": "src/check.vli",
+       "old": "                        }\n                        vlimi TypeKind::Error;\n                    }\n                    zvix args: Zlam<Type> = args.zlex().zrak(|a| zlax(vlul, a)).zlovez();\n                    zvix gvek zrax = gvor;",
+       "new": "                            vlul.diags.zluk(\n                                Diag::zvol(\n                                    \"E0420\",\n                                    t.span,\n                                    svuver!(\n                                        \"`{name}` takes {} type argument(s), found {}\",\n                                        ps.kvus(),\n                                        args.kvus()\n                                    ),\n                                )\n                                .fix(want, Svon),\n                            );\n                        }\n                        vlimi TypeKind::Error;\n                    }\n                    zvix args: Zlam<Type> = args.zlex().zrak(|a| zlax(vlul, a)).zlovez();\n                    zvix gvek zrax = gvor;"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "            }\n            svarol TypeKind::Error;\n        }\n        zvem e = svok.canon(&args[0], mp, report);\n        tlemum &e {",
-       "new": "                svok.err(\n                    \"E0420\",\n                    t.span,\n                    zvorke!(\"`Box` takes 1 type argument, found {}\", args.gvuk()),\n                );\n            }\n            svarol TypeKind::Error;\n        }\n        zvem e = svok.canon(&args[0], mp, report);\n        tlemum &e {"
+       "path": "src/check.vli",
+       "old": "            }\n            vlimi TypeKind::Error;\n        }\n        zvix e = vlul.canon(&args[0], mp, zlelko);\n        vlutin &e {",
+       "new": "                vlul.svun(\n                    \"E0420\",\n                    t.span,\n                    svuver!(\"`Box` takes 1 type argument, found {}\", args.kvus()),\n                );\n            }\n            vlimi TypeKind::Error;\n        }\n        zvix e = vlul.canon(&args[0], mp, zlelko);\n        vlutin &e {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "            }\n            svarol TypeKind::Error;\n        }\n        zvem e = svok.canon(&args[0], mp, report);\n        svun e == TypeKind::Error {",
-       "new": "                svok.err(\n                    \"E0420\",\n                    t.span,\n                    zvorke!(\"`Vec` takes 1 type argument, found {}\", args.gvuk()),\n                );\n            }\n            svarol TypeKind::Error;\n        }\n        zvem e = svok.canon(&args[0], mp, report);\n        svun e == TypeKind::Error {"
+       "path": "src/check.vli",
+       "old": "            }\n            vlimi TypeKind::Error;\n        }\n        zvix e = vlul.canon(&args[0], mp, zlelko);\n        gvix e == TypeKind::Error {",
+       "new": "                vlul.svun(\n                    \"E0420\",\n                    t.span,\n                    svuver!(\"`Vec` takes 1 type argument, found {}\", args.kvus()),\n                );\n            }\n            vlimi TypeKind::Error;\n        }\n        zvix e = vlul.canon(&args[0], mp, zlelko);\n        gvix e == TypeKind::Error {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                zvazuskir;\n            }\n            zvem fnames = impl_names.zrisko(ty.gvepa()).kvelkola();",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0420\",\n                        i.ty.span,\n                        zvorke!(\n                            \"the `impl` of `{}` takes its type parameters in order\",\n                            i.ty.name\n                        ),\n                    )\n                    .fix(zvorke!(\"write `{r}`\"), Zrin),\n                );\n                zvazuskir;\n            }\n            zvem fnames = impl_names.zrisko(ty.gvepa()).kvelkola();"
+       "path": "src/check.vli",
+       "old": "                vloskuki;\n            }\n            zvix fnames = impl_names.svavon(ty.gvinzi()).svorkolo();",
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0420\",\n                        i.ty.span,\n                        svuver!(\n                            \"the `impl` of `{}` takes its type parameters in order\",\n                            i.ty.name\n                        ),\n                    )\n                    .fix(svuver!(\"write `{r}`\"), Svon),\n                );\n                vloskuki;\n            }\n            zvix fnames = impl_names.svavon(ty.gvinzi()).svorkolo();"
       }
      ]
     ],
@@ -1201,25 +1201,25 @@
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "                    Zrin\n                }\n            },",
-       "new": "                    svok.diags.push(\n                        Diag::zrek(\"E0422\", span, zvorke!(\"`{name}` is an enum, not a struct\"))\n                            .fix(zvorke!(\"build a variant: `{name}::V(..)`\"), Zrin),\n                    );\n                    Zrin\n                }\n            },"
+       "path": "src/check.vli",
+       "old": "                    Svon\n                }\n            },",
+       "new": "                    vlul.diags.zluk(\n                        Diag::zvol(\"E0422\", span, svuver!(\"`{name}` is an enum, not a struct\"))\n                            .fix(svuver!(\"build a variant: `{name}::V(..)`\"), Svon),\n                    );\n                    Svon\n                }\n            },"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
-       "old": "            }\n            tlemum zvil.vlir().find(|(n, _)| *n == f.name) {",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0422\",\n                        f.span,\n                        zvorke!(\"field `{}` is given more than once\", f.name),\n                    )\n                    .fix(\"give each field once\", Zrin),\n                );\n            }\n            tlemum zvil.vlir().find(|(n, _)| *n == f.name) {"
+       "path": "src/check.vli",
+       "old": "            }\n            vlutin gvik.zlex().kvet(|(n, _)| *n == f.name) {",
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0422\",\n                        f.span,\n                        svuver!(\"field `{}` is given more than once\", f.name),\n                    )\n                    .fix(\"give each field once\", Svon),\n                );\n            }\n            vlutin gvik.zlex().kvet(|(n, _)| *n == f.name) {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
+       "path": "src/check.vli",
        "old": "        }\n        whole",
-       "new": "            svok.diags.push(\n                Diag::zrek(\n                    \"E0422\",\n                    span,\n                    zvorke!(\"missing field(s) `{}` of `{tp}`\", missing.join(\"`, `\")),\n                )\n                .fix(\n                    \"give every field a value (ADR-0026: no `..` update syntax)\",\n                    Zrin,\n                ),\n            );\n        }\n        whole"
+       "new": "            vlul.diags.zluk(\n                Diag::zvol(\n                    \"E0422\",\n                    span,\n                    svuver!(\"missing field(s) `{}` of `{tp}`\", missing.zrul(\"`, `\")),\n                )\n                .fix(\n                    \"give every field a value (ADR-0026: no `..` update syntax)\",\n                    Svon,\n                ),\n            );\n        }\n        whole"
       }
      ]
     ],
@@ -1227,17 +1227,17 @@
      [
       "edit_file",
       {
-       "path": "src/check.kve",
+       "path": "src/check.vli",
        "old": "            }\n            (Mode::Spec { .. }, FnKind::Proof) => {",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0258\",\n                        span,\n                        zvorke!(\"`{name}` is a `proof fn`: executable code calls it in a `proof {{ .. }}` block\"),\n                    )\n                    .fix(zvorke!(\"wrap the call: `{r}`\"), Vlom(r)),\n                );\n            }\n            (Mode::Spec { .. }, FnKind::Proof) => {"
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0258\",\n                        span,\n                        svuver!(\"`{name}` is a `proof fn`: executable code calls it in a `proof {{ .. }}` block\"),\n                    )\n                    .fix(svuver!(\"wrap the call: `{r}`\"), Gvol(r)),\n                );\n            }\n            (Mode::Spec { .. }, FnKind::Proof) => {"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/check.kve",
+       "path": "src/check.vli",
        "old": "            }\n            (Mode::Ghost, FnKind::Proof) => {",
-       "new": "                svok.diags.push(\n                    Diag::zrek(\n                        \"E0258\",\n                        span,\n                        zvorke!(\"`{name}` is a `proof fn` and has no value in a specification\"),\n                    )\n                    .fix(\n                        \"call it as a statement of a `proof { .. }` block or a `proof fn`; its `ensures` then hold after the call\",\n                        Zrin,\n                    ),\n                );\n            }\n            (Mode::Ghost, FnKind::Proof) => {"
+       "new": "                vlul.diags.zluk(\n                    Diag::zvol(\n                        \"E0258\",\n                        span,\n                        svuver!(\"`{name}` is a `proof fn` and has no value in a specification\"),\n                    )\n                    .fix(\n                        \"call it as a statement of a `proof { .. }` block or a `proof fn`; its `ensures` then hold after the call\",\n                        Svon,\n                    ),\n                );\n            }\n            (Mode::Ghost, FnKind::Proof) => {"
       }
      ]
     ],
@@ -1245,31 +1245,31 @@
      [
       "edit_file",
       {
-       "path": "src/lexer.kve",
-       "old": "            }\n            zvem no_digits = !zvum && radix != Radix::Dec;",
-       "new": "                diags.push(\n                    Diag::zrek(\n                        \"E0108\",\n                        sp(at, at + 1),\n                        zvorke!(\"`{ch}` is not {} {name} digit\", svun radix == Radix::Oct { \"an\" } gvux { \"a\" }),\n                    )\n                    .fix(\n                        zvorke!(\n                            \"{name} digits are {allowed}; write the value in another base (`0x` hexadecimal, or decimal)\"\n                        ),\n                        Zrin,\n                    ),\n                );\n            }\n            zvem no_digits = !zvum && radix != Radix::Dec;"
+       "path": "src/lexer.vli",
+       "old": "            }\n            zvix no_digits = !tlux && radix != Radix::Dec;",
+       "new": "                diags.zluk(\n                    Diag::zvol(\n                        \"E0108\",\n                        sp(at, at + 1),\n                        svuver!(\"`{ch}` is not {} {name} digit\", gvix radix == Radix::Oct { \"an\" } zvil { \"a\" }),\n                    )\n                    .fix(\n                        svuver!(\n                            \"{name} digits are {allowed}; write the value in another base (`0x` hexadecimal, or decimal)\"\n                        ),\n                        Svon,\n                    ),\n                );\n            }\n            zvix no_digits = !tlux && radix != Radix::Dec;"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/lexer.kve",
-       "old": "            }\n            svun i < b.gvuk() && (b[i].gvenzulku() || b[i] == b'_') {\n                zvem slo = i;\n                svepor i < b.gvuk() && (b[i].gvenzulku() || b[i] == b'_') {\n                    i += 1;\n                }\n                zvem suffix = &text[slo..i];\n                zvem written = &text[lo..digits_end];",
-       "new": "                diags.push(\n                    Diag::zrek(\n                        \"E0108\",\n                        sp(lo, digits_end),\n                        zvorke!(\"`{}` has no {name} digits\", &text[lo..digits_end]),\n                    )\n                    .fix(\n                        zvorke!(\"write the digits after the prefix: `{}`\", radix.text(0)),\n                        Zrin,\n                    ),\n                );\n            }\n            svun i < b.gvuk() && (b[i].gvenzulku() || b[i] == b'_') {\n                zvem slo = i;\n                svepor i < b.gvuk() && (b[i].gvenzulku() || b[i] == b'_') {\n                    i += 1;\n                }\n                zvem suffix = &text[slo..i];\n                zvem written = &text[lo..digits_end];"
+       "path": "src/lexer.vli",
+       "old": "            }\n            gvix i < b.kvus() && (b[i].gvirotu() || b[i] == b'_') {\n                zvix slo = i;\n                zralos i < b.kvus() && (b[i].gvirotu() || b[i] == b'_') {\n                    i += 1;\n                }\n                zvix suffix = &text[slo..i];\n                zvix written = &text[lo..digits_end];",
+       "new": "                diags.zluk(\n                    Diag::zvol(\n                        \"E0108\",\n                        sp(lo, digits_end),\n                        svuver!(\"`{}` has no {name} digits\", &text[lo..digits_end]),\n                    )\n                    .fix(\n                        svuver!(\"write the digits after the prefix: `{}`\", radix.text(0)),\n                        Svon,\n                    ),\n                );\n            }\n            gvix i < b.kvus() && (b[i].gvirotu() || b[i] == b'_') {\n                zvix slo = i;\n                zralos i < b.kvus() && (b[i].gvirotu() || b[i] == b'_') {\n                    i += 1;\n                }\n                zvix suffix = &text[slo..i];\n                zvix written = &text[lo..digits_end];"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/diag.kve",
-       "old": "    s.zrenzika(&zvorke!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
-       "new": "    s.zrenzika(&zvorke!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
+       "path": "src/diag.vli",
+       "old": "    s.svolaske(&svuver!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
+       "new": "    s.svolaske(&svuver!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
       }
      ],
      [
       "edit_file",
       {
-       "path": "src/diag.kve",
+       "path": "src/diag.vli",
        "old": "            \"{{\\\"code\\\":{},\\\"severity\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\",",
        "new": "            \"{{\\\"code\\\":{},\\\"sev\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\","
       }

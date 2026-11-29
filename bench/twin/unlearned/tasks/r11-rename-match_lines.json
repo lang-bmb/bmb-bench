@@ -7,7 +7,7 @@
  "prompt": {
   "bmb": "Rename the function `fmt::Printer::match_lines` to `match_lines_renamed` and update every use of it. The program's behaviour must not change; change nothing else.",
   "rust": "Rename the function `fmt::Printer::match_lines` to `match_lines_renamed` and update every use of it. The program's behaviour must not change; change nothing else.",
-  "unlearned": "Rename the function `fmt::Printer::match_lines` to `match_lines_renamed` and update every use of it. The program's behaviour must not change; change nothing else."
+  "unlearned": "Rename the function `zlok::Printer::match_lines` to `match_lines_renamed` and update every use of it. The program's behaviour must not change; change nothing else."
  },
  "scope": {
   "rust": [
@@ -97,25 +97,25 @@
    [
     "edit_file",
     {
-     "path": "src/fmt.kve",
-     "old": "            ExprKind::Match { .. } => svok.match_lines(e, depth, \"\", suffix),",
-     "new": "            ExprKind::Match { .. } => svok.match_lines_renamed(e, depth, \"\", suffix),"
+     "path": "src/zlok.vli",
+     "old": "            ExprKind::Match { .. } => vlul.match_lines(e, depth, \"\", suffix),",
+     "new": "            ExprKind::Match { .. } => vlul.match_lines_renamed(e, depth, \"\", suffix),"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/fmt.kve",
-     "old": "    vlox match_lines(&zlet svok, e: &Expr, depth: svezne, prefix: &zruz, suffix: &zruz) {",
-     "new": "    vlox match_lines_renamed(&zlet svok, e: &Expr, depth: svezne, prefix: &zruz, suffix: &zruz) {"
+     "path": "src/zlok.vli",
+     "old": "    kvek match_lines(&gvek vlul, e: &Expr, depth: tlenzix, prefix: &kvuz, suffix: &kvuz) {",
+     "new": "    kvek match_lines_renamed(&gvek vlul, e: &Expr, depth: tlenzix, prefix: &kvuz, suffix: &kvuz) {"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/fmt.kve",
-     "old": "            ExprKind::Match { .. } => svok.match_lines(v, depth, head, suffix),",
-     "new": "            ExprKind::Match { .. } => svok.match_lines_renamed(v, depth, head, suffix),"
+     "path": "src/zlok.vli",
+     "old": "            ExprKind::Match { .. } => vlul.match_lines(v, depth, head, suffix),",
+     "new": "            ExprKind::Match { .. } => vlul.match_lines_renamed(v, depth, head, suffix),"
     }
    ]
   ]
@@ -206,33 +206,33 @@
     [
      "edit_file",
      {
-      "path": "src/fmt.kve",
-      "old": "            ExprKind::Match { .. } => svok.match_lines(e, depth, \"\", suffix),",
-      "new": "            ExprKind::Match { .. } => svok.match_lines_renamed(e, depth, \"\", suffix),"
+      "path": "src/zlok.vli",
+      "old": "            ExprKind::Match { .. } => vlul.match_lines(e, depth, \"\", suffix),",
+      "new": "            ExprKind::Match { .. } => vlul.match_lines_renamed(e, depth, \"\", suffix),"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/fmt.kve",
-      "old": "    vlox match_lines(&zlet svok, e: &Expr, depth: svezne, prefix: &zruz, suffix: &zruz) {",
-      "new": "    vlox match_lines_renamed(&zlet svok, e: &Expr, depth: svezne, prefix: &zruz, suffix: &zruz) {"
+      "path": "src/zlok.vli",
+      "old": "    kvek match_lines(&gvek vlul, e: &Expr, depth: tlenzix, prefix: &kvuz, suffix: &kvuz) {",
+      "new": "    kvek match_lines_renamed(&gvek vlul, e: &Expr, depth: tlenzix, prefix: &kvuz, suffix: &kvuz) {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/fmt.kve",
-      "old": "            ExprKind::Match { .. } => svok.match_lines(v, depth, head, suffix),",
-      "new": "            ExprKind::Match { .. } => svok.match_lines_renamed(v, depth, head, suffix),"
+      "path": "src/zlok.vli",
+      "old": "            ExprKind::Match { .. } => vlul.match_lines(v, depth, head, suffix),",
+      "new": "            ExprKind::Match { .. } => vlul.match_lines_renamed(v, depth, head, suffix),"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/sha256.kve",
-      "old": "    zvem zlet s = String::from(\"sha256:\");",
-      "new": "    zvem zlet s = \"sha256:\".zluznira();"
+      "path": "src/sha256.vli",
+      "old": "    zvix gvek s = Tlinu::gvil(\"sha256:\");",
+      "new": "    zvix gvek s = \"sha256:\".tlonuten();"
      }
     ]
    ]
@@ -330,39 +330,39 @@
     [
      "edit_file",
      {
-      "path": "src/fmt.kve",
-      "old": "            ExprKind::Match { .. } => svok.match_lines(e, depth, \"\", suffix),",
-      "new": "            ExprKind::Match { .. } => svok.match_lines_renamed(e, depth, \"\", suffix),"
+      "path": "src/zlok.vli",
+      "old": "            ExprKind::Match { .. } => vlul.match_lines(e, depth, \"\", suffix),",
+      "new": "            ExprKind::Match { .. } => vlul.match_lines_renamed(e, depth, \"\", suffix),"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/fmt.kve",
-      "old": "    vlox match_lines(&zlet svok, e: &Expr, depth: svezne, prefix: &zruz, suffix: &zruz) {",
-      "new": "    vlox match_lines_renamed(&zlet svok, e: &Expr, depth: svezne, prefix: &zruz, suffix: &zruz) {"
+      "path": "src/zlok.vli",
+      "old": "    kvek match_lines(&gvek vlul, e: &Expr, depth: tlenzix, prefix: &kvuz, suffix: &kvuz) {",
+      "new": "    kvek match_lines_renamed(&gvek vlul, e: &Expr, depth: tlenzix, prefix: &kvuz, suffix: &kvuz) {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/fmt.kve",
-      "old": "            ExprKind::Match { .. } => svok.match_lines(v, depth, head, suffix),",
-      "new": "            ExprKind::Match { .. } => svok.match_lines_renamed(v, depth, head, suffix),"
+      "path": "src/zlok.vli",
+      "old": "            ExprKind::Match { .. } => vlul.match_lines(v, depth, head, suffix),",
+      "new": "            ExprKind::Match { .. } => vlul.match_lines_renamed(v, depth, head, suffix),"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
-      "old": "    s.zrenzika(&zvorke!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
-      "new": "    s.zrenzika(&zvorke!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
+      "path": "src/diag.vli",
+      "old": "    s.svolaske(&svuver!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
+      "new": "    s.svolaske(&svuver!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
+      "path": "src/diag.vli",
       "old": "            \"{{\\\"code\\\":{},\\\"severity\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\",",
       "new": "            \"{{\\\"code\\\":{},\\\"sev\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\","
      }

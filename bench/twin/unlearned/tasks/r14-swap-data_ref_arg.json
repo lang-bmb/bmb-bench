@@ -7,7 +7,7 @@
  "prompt": {
   "bmb": "Change the signature of the function `body::Body::data_ref_arg`: its first two parameters after `self` change places (`cx` and `a`). Update every call of it. The program's behaviour must not change; change nothing else.",
   "rust": "Change the signature of the function `check::Checker::data_ref_arg`: its first two parameters after `self` change places (`cx` and `a`). Update every call of it. The program's behaviour must not change; change nothing else.",
-  "unlearned": "Change the signature of the function `check::Checker::data_ref_arg`: its first two parameters after `svok` change places (`cx` and `a`). Update every call of it. The program's behaviour must not change; change nothing else."
+  "unlearned": "Change the signature of the function `check::Checker::data_ref_arg`: its first two parameters after `vlul` change places (`cx` and `a`). Update every call of it. The program's behaviour must not change; change nothing else."
  },
  "scope": {
   "rust": [
@@ -69,25 +69,25 @@
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "            svarol svok.data_ref_arg(cx, a, pm, &inner.kind, &want, mode);",
-     "new": "            svarol svok.data_ref_arg(a, cx, pm, &inner.kind, &want, mode);"
+     "path": "src/check.vli",
+     "old": "            vlimi vlul.data_ref_arg(cx, a, pm, &inner.kind, &want, mode);",
+     "new": "            vlimi vlul.data_ref_arg(a, cx, pm, &inner.kind, &want, mode);"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "        cx: &zlet FnCtx,\n        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,",
-     "new": "        a: &Expr,\n        cx: &zlet FnCtx,\n        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,"
+     "path": "src/check.vli",
+     "old": "        cx: &gvek FnCtx,\n        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,",
+     "new": "        a: &Expr,\n        cx: &gvek FnCtx,\n        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/check.kve",
-     "old": "        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,",
-     "new": "        pm: svez,\n        want_ty: &TypeKind,"
+     "path": "src/check.vli",
+     "old": "        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,",
+     "new": "        pm: zvis,\n        want_ty: &TypeKind,"
     }
    ]
   ]
@@ -149,33 +149,33 @@
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "            svarol svok.data_ref_arg(cx, a, pm, &inner.kind, &want, mode);",
-      "new": "            svarol svok.data_ref_arg(a, cx, pm, &inner.kind, &want, mode);"
+      "path": "src/check.vli",
+      "old": "            vlimi vlul.data_ref_arg(cx, a, pm, &inner.kind, &want, mode);",
+      "new": "            vlimi vlul.data_ref_arg(a, cx, pm, &inner.kind, &want, mode);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "        cx: &zlet FnCtx,\n        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,",
-      "new": "        a: &Expr,\n        cx: &zlet FnCtx,\n        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,"
+      "path": "src/check.vli",
+      "old": "        cx: &gvek FnCtx,\n        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,",
+      "new": "        a: &Expr,\n        cx: &gvek FnCtx,\n        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,",
-      "new": "        pm: svez,\n        want_ty: &TypeKind,"
+      "path": "src/check.vli",
+      "old": "        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,",
+      "new": "        pm: zvis,\n        want_ty: &TypeKind,"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/sha256.kve",
-      "old": "    zvem zlet s = String::from(\"sha256:\");",
-      "new": "    zvem zlet s = \"sha256:\".zluznira();"
+      "path": "src/sha256.vli",
+      "old": "    zvix gvek s = Tlinu::gvil(\"sha256:\");",
+      "new": "    zvix gvek s = \"sha256:\".tlonuten();"
      }
     ]
    ]
@@ -244,39 +244,39 @@
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "            svarol svok.data_ref_arg(cx, a, pm, &inner.kind, &want, mode);",
-      "new": "            svarol svok.data_ref_arg(a, cx, pm, &inner.kind, &want, mode);"
+      "path": "src/check.vli",
+      "old": "            vlimi vlul.data_ref_arg(cx, a, pm, &inner.kind, &want, mode);",
+      "new": "            vlimi vlul.data_ref_arg(a, cx, pm, &inner.kind, &want, mode);"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "        cx: &zlet FnCtx,\n        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,",
-      "new": "        a: &Expr,\n        cx: &zlet FnCtx,\n        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,"
+      "path": "src/check.vli",
+      "old": "        cx: &gvek FnCtx,\n        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,",
+      "new": "        a: &Expr,\n        cx: &gvek FnCtx,\n        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/check.kve",
-      "old": "        a: &Expr,\n        pm: svez,\n        want_ty: &TypeKind,",
-      "new": "        pm: svez,\n        want_ty: &TypeKind,"
+      "path": "src/check.vli",
+      "old": "        a: &Expr,\n        pm: zvis,\n        want_ty: &TypeKind,",
+      "new": "        pm: zvis,\n        want_ty: &TypeKind,"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
-      "old": "    s.zrenzika(&zvorke!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
-      "new": "    s.zrenzika(&zvorke!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
+      "path": "src/diag.vli",
+      "old": "    s.svolaske(&svuver!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
+      "new": "    s.svolaske(&svuver!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
+      "path": "src/diag.vli",
       "old": "            \"{{\\\"code\\\":{},\\\"severity\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\",",
       "new": "            \"{{\\\"code\\\":{},\\\"sev\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\","
      }

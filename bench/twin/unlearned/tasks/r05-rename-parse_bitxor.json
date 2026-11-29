@@ -95,25 +95,25 @@
    [
     "edit_file",
     {
-     "path": "src/parser.kve",
-     "old": "        zvem zlet lhs = svok.parse_bitxor()?;",
-     "new": "        zvem zlet lhs = svok.parse_bitxor_renamed()?;"
+     "path": "src/parser.vli",
+     "old": "        zvix gvek lhs = vlul.parse_bitxor()?;",
+     "new": "        zvix gvek lhs = vlul.parse_bitxor_renamed()?;"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/parser.kve",
-     "old": "            zvem rhs = svok.parse_bitxor()?;",
-     "new": "            zvem rhs = svok.parse_bitxor_renamed()?;"
+     "path": "src/parser.vli",
+     "old": "            zvix rhs = vlul.parse_bitxor()?;",
+     "new": "            zvix rhs = vlul.parse_bitxor_renamed()?;"
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/parser.kve",
-     "old": "    vlox parse_bitxor(&zlet svok) -> PResult<Expr> {",
-     "new": "    vlox parse_bitxor_renamed(&zlet svok) -> PResult<Expr> {"
+     "path": "src/parser.vli",
+     "old": "    kvek parse_bitxor(&gvek vlul) -> PResult<Expr> {",
+     "new": "    kvek parse_bitxor_renamed(&gvek vlul) -> PResult<Expr> {"
     }
    ]
   ]
@@ -204,33 +204,33 @@
     [
      "edit_file",
      {
-      "path": "src/parser.kve",
-      "old": "        zvem zlet lhs = svok.parse_bitxor()?;",
-      "new": "        zvem zlet lhs = svok.parse_bitxor_renamed()?;"
+      "path": "src/parser.vli",
+      "old": "        zvix gvek lhs = vlul.parse_bitxor()?;",
+      "new": "        zvix gvek lhs = vlul.parse_bitxor_renamed()?;"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/parser.kve",
-      "old": "            zvem rhs = svok.parse_bitxor()?;",
-      "new": "            zvem rhs = svok.parse_bitxor_renamed()?;"
+      "path": "src/parser.vli",
+      "old": "            zvix rhs = vlul.parse_bitxor()?;",
+      "new": "            zvix rhs = vlul.parse_bitxor_renamed()?;"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/parser.kve",
-      "old": "    vlox parse_bitxor(&zlet svok) -> PResult<Expr> {",
-      "new": "    vlox parse_bitxor_renamed(&zlet svok) -> PResult<Expr> {"
+      "path": "src/parser.vli",
+      "old": "    kvek parse_bitxor(&gvek vlul) -> PResult<Expr> {",
+      "new": "    kvek parse_bitxor_renamed(&gvek vlul) -> PResult<Expr> {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/sha256.kve",
-      "old": "    zvem zlet s = String::from(\"sha256:\");",
-      "new": "    zvem zlet s = \"sha256:\".zluznira();"
+      "path": "src/sha256.vli",
+      "old": "    zvix gvek s = Tlinu::gvil(\"sha256:\");",
+      "new": "    zvix gvek s = \"sha256:\".tlonuten();"
      }
     ]
    ]
@@ -328,39 +328,39 @@
     [
      "edit_file",
      {
-      "path": "src/parser.kve",
-      "old": "        zvem zlet lhs = svok.parse_bitxor()?;",
-      "new": "        zvem zlet lhs = svok.parse_bitxor_renamed()?;"
+      "path": "src/parser.vli",
+      "old": "        zvix gvek lhs = vlul.parse_bitxor()?;",
+      "new": "        zvix gvek lhs = vlul.parse_bitxor_renamed()?;"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/parser.kve",
-      "old": "            zvem rhs = svok.parse_bitxor()?;",
-      "new": "            zvem rhs = svok.parse_bitxor_renamed()?;"
+      "path": "src/parser.vli",
+      "old": "            zvix rhs = vlul.parse_bitxor()?;",
+      "new": "            zvix rhs = vlul.parse_bitxor_renamed()?;"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/parser.kve",
-      "old": "    vlox parse_bitxor(&zlet svok) -> PResult<Expr> {",
-      "new": "    vlox parse_bitxor_renamed(&zlet svok) -> PResult<Expr> {"
+      "path": "src/parser.vli",
+      "old": "    kvek parse_bitxor(&gvek vlul) -> PResult<Expr> {",
+      "new": "    kvek parse_bitxor_renamed(&gvek vlul) -> PResult<Expr> {"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
-      "old": "    s.zrenzika(&zvorke!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
-      "new": "    s.zrenzika(&zvorke!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
+      "path": "src/diag.vli",
+      "old": "    s.svolaske(&svuver!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
+      "new": "    s.svolaske(&svuver!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
+      "path": "src/diag.vli",
       "old": "            \"{{\\\"code\\\":{},\\\"severity\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\",",
       "new": "            \"{{\\\"code\\\":{},\\\"sev\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\","
      }

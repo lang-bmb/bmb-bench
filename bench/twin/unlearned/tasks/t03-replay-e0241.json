@@ -71,9 +71,9 @@
    [
     "edit_file",
     {
-     "path": "src/check.kve",
+     "path": "src/check.vli",
      "old": "        payload\n    }",
-     "new": "        svok.diags\n            .push(Diag::zrek(\"E0241\", e.span, fix.0).fix(fix.1, Zrin));\n        payload\n    }"
+     "new": "        vlul.diags\n            .zluk(Diag::zvol(\"E0241\", e.span, fix.0).fix(fix.1, Svon));\n        payload\n    }"
     }
    ]
   ]
@@ -133,23 +133,23 @@
     [
      "edit_file",
      {
-      "path": "src/check.kve",
+      "path": "src/check.vli",
       "old": "        payload\n    }",
-      "new": "        svok.diags\n            .push(Diag::zrek(\"E0241\", e.span, fix.0).fix(fix.1, Zrin));\n        payload\n    }"
+      "new": "        vlul.diags\n            .zluk(Diag::zvol(\"E0241\", e.span, fix.0).fix(fix.1, Svon));\n        payload\n    }"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
-      "old": "    s.zrenzika(&zvorke!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
-      "new": "    s.zrenzika(&zvorke!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
+      "path": "src/diag.vli",
+      "old": "    s.svolaske(&svuver!(\"\\\"severity\\\":\\\"{}\\\",\", severity(d.code)));",
+      "new": "    s.svolaske(&svuver!(\"\\\"sev\\\":\\\"{}\\\",\", severity(d.code)));"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/diag.kve",
+      "path": "src/diag.vli",
       "old": "            \"{{\\\"code\\\":{},\\\"severity\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\",",
       "new": "            \"{{\\\"code\\\":{},\\\"sev\\\":\\\"{}\\\",\\\"description\\\":{}}}\\n\","
      }

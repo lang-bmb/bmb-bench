@@ -5,7 +5,7 @@
  "prompt": {
   "bmb": "Rename the stack operation `vm::drop` to `vm::discard` and update every use of it. The program's behaviour must not change.",
   "rust": "Rename the stack operation `vm::drop` to `vm::discard` and update every use of it. The program's behaviour must not change.",
-  "unlearned": "Rename the stack operation `vm::drop` to `vm::discard` and update every use of it. The program's behaviour must not change."
+  "unlearned": "Rename the stack operation `vm::gven` to `vm::discard` and update every use of it. The program's behaviour must not change."
  },
  "scope": {
   "bmb": [
@@ -83,16 +83,16 @@
    [
     "edit_file",
     {
-     "path": "src/vm.kve",
-     "old": "zvux vlox drop(",
-     "new": "zvux vlox discard("
+     "path": "src/vm.vli",
+     "old": "zlun kvek gven(",
+     "new": "zlun kvek discard("
     }
    ],
    [
     "edit_file",
     {
-     "path": "src/main.kve",
-     "old": "vm::drop(st)",
+     "path": "src/main.vli",
+     "old": "vm::gven(st)",
      "new": "vm::discard(st)"
     }
    ],
@@ -160,24 +160,24 @@
     [
      "edit_file",
      {
-      "path": "src/vm.kve",
-      "old": "zvux vlox drop(",
-      "new": "zvux vlox discard("
+      "path": "src/vm.vli",
+      "old": "zlun kvek gven(",
+      "new": "zlun kvek discard("
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/vm.kve",
-      "old": "        Vlom(_) => 0,\n        Zrin => 1,",
-      "new": "        Vlom(_) => 0,\n        Zrin => 0,"
+      "path": "src/vm.vli",
+      "old": "        Gvol(_) => 0,\n        Svon => 1,",
+      "new": "        Gvol(_) => 0,\n        Svon => 0,"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/main.kve",
-      "old": "vm::drop(st)",
+      "path": "src/main.vli",
+      "old": "vm::gven(st)",
       "new": "vm::discard(st)"
      }
     ]
@@ -241,25 +241,25 @@
     [
      "edit_file",
      {
-      "path": "src/vm.kve",
-      "old": "zvux vlox drop(",
-      "new": "zvux vlox discard("
+      "path": "src/vm.vli",
+      "old": "zlun kvek gven(",
+      "new": "zlun kvek discard("
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/main.kve",
-      "old": "vm::drop(st)",
+      "path": "src/main.vli",
+      "old": "vm::gven(st)",
       "new": "vm::discard(st)"
      }
     ],
     [
      "edit_file",
      {
-      "path": "src/vm.kve",
-      "old": "    svun n < 2 {",
-      "new": "    svun 2 > n {"
+      "path": "src/vm.vli",
+      "old": "    gvix n < 2 {",
+      "new": "    gvix 2 > n {"
      }
     ]
    ]

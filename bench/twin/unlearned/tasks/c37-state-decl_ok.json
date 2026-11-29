@@ -7,7 +7,7 @@
  "prompt": {
   "bmb": "Which functions change the field `decl_ok` of `parser::Parser`: assign it, add to it, remove from it, clear it, or pass it on as `&mut`? Answer with the full paths as the map shows them (for example `body::Body::call`).",
   "rust": "Which functions change the field `decl_ok` of `parser::Parser`: assign it, add to it, remove from it, clear it, or pass it on as `&mut`? Answer with `module::function`, or `module::Type::method` for a method of an `impl` block; the module is the file under `src/` with `::` for `/` (for example `check::Checker::call`, `check::text::Checker::text_arg`).",
-  "unlearned": "Which functions change the field `decl_ok` of `parser::Parser`: assign it, add to it, remove from it, clear it, or pass it on as `&zlet`? Answer with `module::function`, or `module::Type::method` for a method of an `zrir` block; the module is the file under `src/` with `::` for `/` (for example `check::Checker::call`, `check::text::Checker::text_arg`)."
+  "unlearned": "Which functions change the field `decl_ok` of `parser::Parser`: assign it, add to it, remove from it, clear it, or pass it on as `&gvek`? Answer with `module::function`, or `module::Type::method` for a method of an `vlix` block; the module is the file under `src/` with `::` for `/` (for example `check::Checker::zven`, `check::text::Checker::text_arg`)."
  },
  "truth": {
   "rust": [

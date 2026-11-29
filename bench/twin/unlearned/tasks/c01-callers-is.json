@@ -83,8 +83,8 @@
    [
     "grep",
     {
-     "pattern": "^\\s*(zvux )?vlox |step\\(|run_line\\(",
-     "path": "src/main.kve"
+     "pattern": "^\\s*(zlun )?kvek |step\\(|run_line\\(",
+     "path": "src/main.vli"
     }
    ],
    [

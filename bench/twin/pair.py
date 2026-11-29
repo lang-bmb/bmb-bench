@@ -115,19 +115,20 @@ def task_cases(task):
     return cases
 
 
-def strip_comments(text, docs=False):
+def strip_comments(text, docs=False, inner=True):
     """Rust source without its comments (ADR-0106): `//` and `///` lines and
     tails, `/* */` blocks (nested) and `/** */`, except the module's inner
     doc `//!`, which mirrors the BMB unit's `#[summary]`. With `docs` the
     outer doc lines `///` stay too (ADR-0118: they mirror the definition
-    summaries of the BMB arm). Strings, byte
+    summaries of the BMB arm). Without `inner` the `//!` lines go as well
+    (the condition `bare`). Strings, byte
     strings, raw strings (`r#".."#`), chars and lifetimes are kept as they
     are. A line left empty by a removed comment goes; other lines lose
     their trailing spaces."""
     out, i, n = [], 0, len(text)
     while i < n:
         c = text[i]
-        if text.startswith("//!", i) or (docs and text.startswith("///", i) and not text.startswith("////", i)):
+        if (inner and text.startswith("//!", i)) or (docs and text.startswith("///", i) and not text.startswith("////", i)):
             j = text.find("\n", i)
             j = n if j < 0 else j
             out.append(text[i:j])
@@ -177,7 +178,7 @@ def strip_comments(text, docs=False):
     return "\n".join(lines)
 
 
-def strip_crate(crate, docs=False):
+def strip_crate(crate, docs=False, inner=True):
     """Every `.rs` file of `crate` through `strip_comments`."""
     for d, _, files in os.walk(crate):
         for f in files:
@@ -186,7 +187,7 @@ def strip_crate(crate, docs=False):
                 with open(p, encoding="utf-8") as h:
                     text = h.read()
                 with open(p, "w", encoding="utf-8") as h:
-                    h.write(strip_comments(text, docs))
+                    h.write(strip_comments(text, docs, inner))
 
 
 # The documentation condition (ADR-0118, ADR-0106):
@@ -195,12 +196,22 @@ def strip_crate(crate, docs=False):
 #   none     no definition documentation in either arm (the unit summaries
 #            and `//!` stay)
 #   all      the control: the Rust crate as written, the BMB arm as `summary`
+#   bare     `none` without the module documentation: no `//!` in the Rust
+#            crate, and each BMB unit's summary (which the language requires)
+#            is the unit's own name. The condition of the unlearned control
+#            set, whose `//!` lines name the language the arm hides
 #
 # The port twin's measured condition is `none` (ADR-0144: its summaries and
 # stage0's `///` are not the same text); `PAIR_DOCS` overrides either.
 DOCS = os.environ.get("PAIR_DOCS", "summary")
-if DOCS not in ("summary", "none", "all"):
-    raise SystemExit(f"PAIR_DOCS={DOCS!r}: summary, none or all")
+if DOCS not in ("summary", "none", "all", "bare"):
+    raise SystemExit(f"PAIR_DOCS={DOCS!r}: summary, none, all or bare")
+
+
+def strip_rust(crate, docs):
+    """The Rust crate in the documentation condition `docs`."""
+    if docs != "all":
+        strip_crate(crate, docs=docs == "summary", inner=docs != "bare")
 
 
 def docs_of(fixture):
@@ -210,20 +221,29 @@ def docs_of(fixture):
     return DOCS
 
 
-def strip_summaries(text):
+UNIT_SUMMARY = re.compile(r'^#\[summary\("(?:\\.|[^"\\])*"\)\]\n(mod ([A-Za-z_][A-Za-z0-9_]*) )', re.M)
+
+
+def strip_summaries(text, units=False):
     """BMB source without its definition summaries: the `///` lines go (a
     fixture writes them in that form, `doc_parity`) and the `#[summary(..)]`
     lines of definitions (the normal form's, as the port is written). A
-    unit's own summary, at the start of a line, stays."""
-    return "".join(ln for ln in text.splitlines(keepends=True)
+    unit's own summary, at the start of a line, stays; with `units` it says
+    only the unit's name (a unit without a summary does not check)."""
+    text = "".join(ln for ln in text.splitlines(keepends=True)
                    if not ln.lstrip().startswith("///") and not re.match(r"\s+#\[summary\(", ln))
+    if units:
+        text, n = UNIT_SUMMARY.subn(lambda m: f'#[summary("{m.group(2)}")]\n{m.group(1)}', text)
+        if n != len(re.findall(r"^mod ", text, re.M)):
+            raise RuntimeError("a unit whose summary is not one line above its `mod`")
+    return text
 
 
 def bmb_sources(src, dest, docs):
     """The fixture's `.bmb` files for condition `docs`: as written, or copies
     under `dest` without definition summaries."""
     files = sorted(f for f in os.listdir(src) if f.endswith(".bmb"))
-    if docs != "none":
+    if docs not in ("none", "bare"):
         return [os.path.join(src, f) for f in files]
     os.makedirs(dest, exist_ok=True)
     out = []
@@ -232,7 +252,7 @@ def bmb_sources(src, dest, docs):
             text = h.read()
         out.append(os.path.join(dest, f))
         with open(out[-1], "w", encoding="utf-8") as h:
-            h.write(strip_summaries(text))
+            h.write(strip_summaries(text, units=docs == "bare"))
     return out
 
 
@@ -259,8 +279,7 @@ def materialize(task, arm, dest):
             raise RuntimeError(f"bmb import failed: {r.stdout}{r.stderr}")
     else:
         shutil.copytree(src, dest, ignore=shutil.ignore_patterns("target"))
-        if DOCS != "all":
-            strip_crate(dest, docs=DOCS == "summary")
+        strip_rust(dest, DOCS)
     return dest
 
 
@@ -303,14 +322,12 @@ def materialize_repo(task, arm, dest, spec):
                 tar = subprocess.run(["git", "archive", task["commit"], rel], cwd=lang_bmb.root(), capture_output=True,
                                      check=True).stdout
                 subprocess.run(["tar", "-x", "-C", os.path.dirname(dest)], input=tar, check=True)
-            if docs != "all":
-                strip_crate(dest, docs=docs == "summary")
+            strip_rust(dest, docs)
         else:
             for f in spec["files"]:
                 os.makedirs(os.path.dirname(os.path.join(dest, f)), exist_ok=True)
                 shutil.copy(os.path.join(src, f), os.path.join(dest, f))
-            if docs != "all":
-                strip_crate(dest, docs=docs == "summary")
+            strip_rust(dest, docs)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return dest
@@ -919,7 +936,7 @@ def rust_defs(crate):
                 with open(os.path.join(d, f), encoding="utf-8", errors="replace") as h:
                     # Judged without comments: BMB's normal form drops those an
                     # agent writes, so neither arm's scope counts them (ADR-0106).
-                    out.update(rust_items(strip_comments(h.read()), rel))
+                    out.update(rust_items(strip_comments(h.read(), inner=DOCS != "bare"), rel))
     return out
 
 
@@ -1320,18 +1337,17 @@ def check_twins(fixture):
         arms = []
         # Each arm in every documentation condition (ADR-0106, ADR-0118): a
         # stripped source is a measured one and must be the same program.
-        for cond in ("summary", "none"):
+        for cond in ("summary", "none", "bare"):
             e = f"{exe}-{cond}"
             files = bmb_sources(src, os.path.join(work, f"bmb-{cond}"), cond)
             r = subprocess.run([bmb_bin(), "build", *files, "-o", e], capture_output=True, text=True)
             if r.returncode != 0:
                 return [f"{fixture}: bmb build (docs {cond}) failed: {r.stdout[-2000:]}"]
             arms.append((f"bmb (docs {cond})", e))
-        for cond in ("all", "summary", "none"):
+        for cond in ("all", "summary", "none", "bare"):
             crate = os.path.join(work, f"crate-{cond}")
             shutil.copytree(os.path.join(fixture_dir(fixture), "rust"), crate, ignore=shutil.ignore_patterns("target"))
-            if cond != "all":
-                strip_crate(crate, docs=cond == "summary")
+            strip_rust(crate, cond)
             tgt = os.path.join(work, f"target-{cond}")
             code, out = cargo(crate, tgt, ["build"])
             if code != 0:
@@ -1475,6 +1491,10 @@ def main():
     rn.add_argument("--only", nargs="*")
     rn.add_argument("--out")
     a = ap.parse_args()
+    if "unlearned" in a.arms or os.path.realpath(a.tasks) == os.path.realpath(os.path.join(HERE, "unlearned", "tasks")):
+        import unlearned
+        if DOCS != unlearned.DOCS or "PAIR_DOCS" not in os.environ:
+            raise SystemExit(f"the unlearned control and its task set are measured with PAIR_DOCS={unlearned.DOCS}, in every arm")
     {"check": cmd_check, "run": cmd_run}[a.cmd](a)
 
 

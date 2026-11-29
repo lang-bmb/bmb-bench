@@ -16,6 +16,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+os.environ["PAIR_DOCS"] = "bare"  # the set's documentation condition (`unlearned.DOCS`), read when `pair` is loaded
 import pair  # noqa: E402
 import unlearned  # noqa: E402
 
@@ -67,9 +68,12 @@ class Tokens(unittest.TestCase):
         self.assertGreaterEqual(set(t.fwd), set(unlearned.KEYWORDS) | set(unlearned.PRIMITIVES))
         for w in ("Vec", "Option", "Some", "None", "println", "derive", "std", "unwrap", "len", "new"):
             self.assertIn(w, t.fwd)
-        # A library name that every fixture using it declares as an item of its own stays (`String` is
-        # a variant of the compiler's own types).
-        self.assertNotIn("String", t.fwd)
+        # A name of the library's core vocabulary is renamed also where a fixture declares an item of
+        # that name (`String` is a variant of the compiler's own types, `push` a method of them); a name
+        # the library has outside that vocabulary (`thread::Builder::name`) stays the program's.
+        for w in ("String", "Box", "Result", "push", "map", "get"):
+            self.assertIn(w, t.fwd)
+        self.assertNotIn("name", t.fwd)
         src = " ".join(unlearned.sources().values())
         words = set(unlearned.re.findall(r"[A-Za-z_][A-Za-z0-9_]*", src))
         for w, s in t.fwd.items():
@@ -82,10 +86,18 @@ class Tokens(unittest.TestCase):
         src = ("use std::collections::HashMap;\n#[derive(Debug)]\nstruct Own { len: usize }\n"
                "impl Own { fn push(&self, last: u8) { let v: Vec<u8> = Vec::new(); v.iter().last(); self.push(last); "
                "println!(\"x\"); helper(v.len()) } }\nfn helper(n: usize) {}\n")
-        words, _ = unlearned.library_names({"a/x.rs": src}, {"a": "a"})
+        lib = {"types": ["String"], "methods": {}}
+        words, _ = unlearned.library_names({"a/x.rs": src}, {"a": "a"}, lib)
         self.assertEqual({w for w in words if w not in unlearned.KEYWORDS and w not in unlearned.PRIMITIVES},
                          {"std", "collections", "HashMap", "derive", "Debug", "Vec", "new", "iter", "last", "println"})
         # `len` and `push` are the fixture's own items; `last` is only its local, and the library's method.
+        # With the library's core vocabulary, an item of the fixture that is also a method of it (used after
+        # `.` or in a path) or one of its types is renamed, declaration and uses; `helper`, and a method the
+        # library has only outside that vocabulary, stay the program's.
+        lib = {"types": ["String"], "methods": {"push": ["Vec"], "len": ["Vec"], "helper2": ["Vec"]}}
+        more, _ = unlearned.library_names({"a/x.rs": src + "enum E { String, Name }\nfn name() {}\n"}, {"a": "a"}, lib)
+        self.assertEqual(set(more) - set(words), {"push", "len", "String"})
+        self.assertEqual((more["push"], more["String"]), ("function", "type"))
         self.assertEqual((words["std"], words["HashMap"], words["println"], words["derive"], words["last"]),
                          ("module", "type", "macro", "attribute", "function"))
 
@@ -131,6 +143,20 @@ class Frozen(unittest.TestCase):
         problems, n = unlearned.roundtrip()
         self.assertEqual(problems, [])
         self.assertGreaterEqual(n["files"], 45)
+        # A module whose name is renamed has its file renamed with it, and back.
+        t = unlearned.Table()
+        self.assertIn("fmt", t.fwd)
+        self.assertEqual(t.path("src/fmt.rs"), f"src/{t.fwd['fmt']}{t.ext}")
+        self.assertEqual(t.path(t.path("src/verify/text.rs"), forward=False), "src/verify/text.rs")
+        self.assertEqual(t.path(f"src/fn{t.ext}", forward=False), "src/fn__.rs")
+        # No comment is left in the set's documentation condition.
+        self.assertEqual(unlearned.leaks_report()[f"comments (docs {unlearned.DOCS})"], {})
+
+    def test_the_library_vocabulary_is_what_the_sources_give(self):
+        if unlearned.rust_src() is None:
+            self.skipTest("rust-src is not installed")
+        with open(unlearned.LIBRARY, encoding="utf-8") as h:
+            self.assertEqual(h.read(), unlearned.make_library())
 
     def test_the_set(self):
         tasks = pair.load_tasks(TASKS)

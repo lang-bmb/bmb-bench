@@ -10,6 +10,8 @@ print is mapped forward before the agent reads it.
 
     unlearned.py make [--check]       the table, the prompt, the task set and its
                                       MANIFEST (or: they are what `make` writes)
+    unlearned.py library [--check]    `unlearned/library.json` from the standard
+                                      library's sources (needs `rust-src`)
     unlearned.py roundtrip            every Rust file of the fixtures maps to the
                                       surface and back to its own bytes
     unlearned.py show FILE            a Rust file as the arm shows it
@@ -30,14 +32,27 @@ What is renamed (`table.json`, frozen; `make` generates it from the seed):
                 (lower case, before `::`), `function` (the rest: functions,
                 methods, fields). A fixture's local variable of that
                 name is renamed with it
+    shared      a name a fixture declares itself that is also a name of the
+                library's core vocabulary (`library.json`): a method of a
+                prelude type or trait, of a primitive type or of a collection
+                (`push`, `map`, `get`, `fmt`), used in the fixture after `.`
+                or in a path, or the name of one of those types and traits
+                (`String`, `Box`, `Result`: the compiler under change has
+                variants and types of these names). Declaration and uses are
+                renamed together, the program's and the library's alike: a
+                token has no type, and a model knows the word from the
+                library either way. A module of that name has its file
+                renamed with it
 
 What is not renamed, and why:
 
     the fixtures' own names   they are the program, the same in the Rust arm
-    a library name that every fixture using it also declares as an item
-    (`new`, `len`, `fmt`: the methods of its own types and of the traits
-    it implements)            a token has no type: the word cannot be split
-                              between the library's use and the crate's
+    a name the fixture declares that the library has outside its core
+    vocabulary (`name`: `thread::Builder::name`; `args`, `status`:
+    `process::Command`)       it is the program's word far more often than the
+                              library's (`name` 2,644 times in the compiler),
+                              and renaming it would take the program's own
+                              vocabulary, which the other arms read
     words inside string literals
                               they are the program's output, compared byte by
                               byte. The one exception is a name in braces
@@ -49,8 +64,8 @@ What is not renamed, and why:
                               the port twin has none
     punctuation and syntax    `->`, `::`, `&mut`'s `&`, `#[..]`, `'a`, `?`:
                               the arm renames words, it does not hide a grammar
-    file names                a module's file is the module's name; the
-                              extension `.rs` is replaced
+    file names                but for a module whose name is renamed (its
+                              file is the module's name) and the extension
 
 Renaming is by token (a lexer for Rust's tokens: nested block comments,
 strings, byte, C and raw strings, characters against lifetimes, raw
@@ -68,6 +83,7 @@ import os
 import random
 import re
 import shutil
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -76,6 +92,10 @@ import pair  # noqa: E402
 
 DIR = os.path.join(HERE, "unlearned")
 TABLE = os.path.join(DIR, "table.json")
+LIBRARY = os.path.join(DIR, "library.json")
+# The documentation condition the set is measured in (`pair.py`): no
+# comment at all. The module documentation `//!` names the language.
+DOCS = "bare"
 PROMPT = os.path.join(HERE, "prompt-unlearned.md")
 SEED = 20261128
 # The task set: the fixture `stk` whole, and from `gate-d` this many per
@@ -210,6 +230,7 @@ NUM = re.compile(r"(0x[0-9a-fA-F_]*?)([G-Zg-z][A-Za-z0-9_]*)?|"
                  r"(0[ob][0-9_]*|[0-9][0-9_]*(?:\.[0-9][0-9_]*)?(?:[eE][+-]?[0-9][0-9_]*)?)([A-Za-z][A-Za-z0-9_]*)?")
 
 
+IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 FORMAT = re.compile(r"(?<!\{)\{([A-Za-z_][A-Za-z0-9_]*)(?=[:}])")
 
 
@@ -268,15 +289,21 @@ class Table:
         return self.tokens(text, False)
 
     def path(self, p, forward=True):
+        """A source file's path on the other side: the extension, and each
+        name (but the top directory's, `src` or `tests`) as the module it is."""
         a, b = (".rs", self.ext) if forward else (self.ext, ".rs")
-        return p[:-len(a)] + b if p.endswith(a) else p
+        if not p.endswith(a):
+            return p
+        parts = p[:-len(a)].split("/")
+        keep = 1 if len(parts) > 1 and parts[0] in ("src", "tests") else 0
+        return "/".join(parts[:keep] + [self.word(x, forward) if IDENT.fullmatch(x) else x for x in parts[keep:]]) + b
 
     def message(self, text):
         """A sentence of the compiler or the test runner for the agent: file
         names get the surface's extension, what stands in backticks is
         mapped as code, and outside them the table's words that are not
         plain English (`telling`)."""
-        text = re.sub(r"\b([\w./-]+)\.rs\b", lambda m: m.group(1) + self.ext, text)
+        text = re.sub(r"\b[\w./-]+\.rs\b", lambda m: self.path(m.group(0)), text)
         parts = text.split("`")
         for k, part in enumerate(parts):
             if k % 2 and k < len(parts) - 1:
@@ -444,14 +471,127 @@ def packages():
     return out
 
 
-def library_names(srcs, pkgs):
+# The library's core vocabulary: the types and traits of the prelude, the
+# collections, and (in `library_methods`) the primitive types and slices.
+PRELUDE = ["Option", "Result", "String", "Vec", "Box", "ToString", "ToOwned", "Clone", "Copy", "Default", "Drop",
+           "Eq", "PartialEq", "Ord", "PartialOrd", "From", "Into", "TryFrom", "TryInto", "AsRef", "AsMut",
+           "Iterator", "IntoIterator", "DoubleEndedIterator", "ExactSizeIterator", "Extend", "FromIterator",
+           "Fn", "FnMut", "FnOnce"]
+COLLECTIONS = ["HashMap", "HashSet", "BTreeMap", "BTreeSet", "VecDeque"]
+VARIANTS = ["Some", "None", "Ok", "Err"]
+
+
+def rust_src():
+    """The standard library's sources of the pinned toolchain, or None."""
+    lang_bmb = pair.lang_bmb
+    r = subprocess.run(["rustc", "--print", "sysroot"], capture_output=True, text=True, cwd=lang_bmb.root())
+    d = os.path.join(r.stdout.strip(), "lib", "rustlib", "src", "rust", "library")
+    return d if r.returncode == 0 and os.path.isdir(os.path.join(d, "core", "src")) else None
+
+
+def self_type(head):
+    """The type an `impl` block is about, or the trait a `trait` block
+    declares, from the tokens between the keyword and the `{`: the last
+    name of the path after `for` (or of the whole head), outside angle
+    brackets; `[T]` for a slice."""
+    if "where" in head:
+        head = head[:head.index("where")]
+    depth, top = 0, []
+    for t in head:
+        if t == "<":
+            depth += 1
+        elif t == ">":
+            depth -= 1
+        elif depth == 0:
+            top.append(t)
+    if "for" in top:
+        top = top[top.index("for") + 1:]
+    top = [t for t in top if t not in ("&", "mut", "const", "unsafe", "!", "dyn")]
+    if top[:1] == ["["]:
+        return "[T]"
+    names = [t for t in top if IDENT.fullmatch(t)]
+    return names[-1] if names else None
+
+
+def library_methods(root):
+    """{name: [owners]} of the functions the library's sources (`core`,
+    `alloc`, `std`) declare in a block about one of the core types: a
+    `pub fn` of an `impl TYPE`, any `fn` of an `impl TRAIT for TYPE` or of
+    `trait TRAIT`. The integer types take their methods from two macros
+    (`core/src/num/int_macros.rs`, `uint_macros.rs`): owner `<integer>`."""
+    owners = set(PRELUDE) | set(COLLECTIONS) | set(PRIMITIVES) | {"[T]"}
+    out = {}
+    for lib in ("core", "alloc", "std"):
+        for d, dirs, files in os.walk(os.path.join(root, lib, "src")):
+            dirs.sort()
+            for f in sorted(files):
+                if not f.endswith(".rs"):
+                    continue
+                p = os.path.join(d, f)
+                with open(p, encoding="utf-8") as h:
+                    toks = [t for k, t in lex(h.read()) if k not in ("ws", "comment")]
+                integers = os.path.relpath(p, root) in ("core/src/num/int_macros.rs", "core/src/num/uint_macros.rs")
+                stack, depth, pending, n = [], 0, None, len(toks)
+                for i, t in enumerate(toks):
+                    if t in ("impl", "trait") and pending is None:
+                        j = i + 1
+                        while j < n and toks[j] not in ("{", ";", "("):
+                            j += 1
+                        if j < n and toks[j] == "{":
+                            head = toks[i + 1:j]
+                            pending = (self_type(head), t == "trait" or "for" in head)
+                    if t == "{":
+                        depth += 1
+                        if pending is not None:
+                            stack.append((depth,) + pending)
+                            pending = None
+                    elif t == "}":
+                        if stack and stack[-1][0] == depth:
+                            stack.pop()
+                        depth -= 1
+                    elif t == "fn" and i + 1 < n and IDENT.fullmatch(toks[i + 1]):
+                        a, public = i - 1, False
+                        while a >= 0 and toks[a] not in (";", "{", "}"):
+                            public |= toks[a] == "pub"
+                            a -= 1
+                        if stack and stack[-1][0] == depth and stack[-1][1] in owners and (public or stack[-1][2]):
+                            out.setdefault(toks[i + 1], set()).add(stack[-1][1])
+                        elif integers and public:
+                            out.setdefault(toks[i + 1], set()).add("<integer>")
+    return {w: sorted(o) for w, o in sorted(out.items())}
+
+
+def make_library():
+    root = rust_src()
+    if root is None:
+        raise SystemExit("the standard library's sources are missing: rustup component add rust-src")
+    lang_bmb = pair.lang_bmb
+    version = subprocess.run(["rustc", "--version"], capture_output=True, text=True, cwd=lang_bmb.root()).stdout.split()[1]
+    doc = {"about": "The library's core vocabulary for the unlearned control arm: the functions the standard "
+                    "library's sources declare for the prelude's types and traits, the collections, the primitive "
+                    "types and slices, with the blocks that declare them. Generated by `unlearned.py library` from "
+                    "the sources of the toolchain below (`rust-src`); do not edit.",
+           "toolchain": version, "types": PRELUDE + COLLECTIONS + VARIANTS, "methods": library_methods(root)}
+    return json.dumps(doc, indent=1, sort_keys=True) + "\n"
+
+
+def library():
+    with open(LIBRARY, encoding="utf-8") as h:
+        return json.load(h)
+
+
+def library_names(srcs, pkgs, lib=None):
     """{word: class} of the names the fixtures take from outside, and
     {word: reason} of those left as they are. A word is the library's when,
     in one fixture, it stands where only an outside name stands (before
     `!`, inside an attribute, in a path, after `.`) or is capitalised, and
     that fixture declares no item of that name. It is then renamed
     everywhere, also where another fixture's own item has the name (a
-    token has no type)."""
+    token has no type). A word the fixture declares is renamed all the
+    same when it is of the library's core vocabulary (`lib`,
+    `library.json`): one of its types, or a method of one that the fixture
+    uses after `.` or in a path."""
+    lib = library() if lib is None else lib
     words, kept = {}, {}
     for fx in sorted({name.split("/")[0] for name in srcs}):
         items, places = set(), {}
@@ -459,7 +599,9 @@ def library_names(srcs, pkgs):
             if name.startswith(fx + "/"):
                 survey(text, items, places)
         for w, where in places.items():
-            if w in items or w in KEYWORDS or w in PRIMITIVES or w in ("_", "main", pkgs.get(fx)):
+            if w in KEYWORDS or w in PRIMITIVES or w in ("_", "main", pkgs.get(fx)):
+                continue
+            if w in items and not (w in lib["types"] or (w in lib["methods"] and where & {"path", "member"})):
                 continue
             if not (where & {"macro", "attribute", "head", "path", "member"} or w[0].isupper()):
                 continue  # a local binding
@@ -857,7 +999,7 @@ def make():
 def manifest(files):
     lines = []
     for p in sorted(files, key=lambda p: (not p.startswith(DIR), p)) + [
-            os.path.join(HERE, "fixtures", "port-full", "fixture.json"), os.path.join(HERE, "prompt-bmb.md"),
+            LIBRARY, os.path.join(HERE, "fixtures", "port-full", "fixture.json"), os.path.join(HERE, "prompt-bmb.md"),
             os.path.join(HERE, "prompt-rust.md")]:
         data = files[p].encode() if p in files else open(p, "rb").read()
         lines.append(f"{hashlib.sha256(data).hexdigest()}  {os.path.relpath(p, DIR)}\n")
@@ -866,22 +1008,26 @@ def manifest(files):
 
 def roundtrip(table=None):
     """Every Rust file of the fixtures, as committed and in each
-    documentation condition, maps to the surface and back to its own bytes;
+    documentation condition, maps to the surface and back to its own bytes
+    (and its path to its own path);
     the surface has no word of the table in its code. Returns the problems
     and the numbers."""
     table = table or Table()
     problems, files, size, surface_size = [], 0, 0, 0
     for name, text in sources().items():
-        for cond, t in (("all", text), ("summary", pair.strip_comments(text, True)), ("none", pair.strip_comments(text))):
+        for cond, t in (("all", text), ("summary", pair.strip_comments(text, True)), ("none", pair.strip_comments(text)),
+                        ("bare", pair.strip_comments(text, inner=False))):
             s = table.to_surface(t)
             if table.to_rust(s) != t:
                 problems.append(f"{name} (docs {cond}): does not map back to its bytes")
             left = sorted({x for k, x in lex(s) if k == "ident" and x in table.fwd})
             if left:
                 problems.append(f"{name} (docs {cond}): the surface has {left[:5]}")
+            if table.path(table.path(name), forward=False) != name:
+                problems.append(f"{name}: its path does not map back")
             if s.count("\n") != t.count("\n"):
                 problems.append(f"{name} (docs {cond}): the surface has other lines")
-            if cond == "none":
+            if cond == DOCS:
                 size, surface_size = size + len(t.encode()), surface_size + len(s.encode())
         files += 1
     return problems, {"files": files, "bytes": size, "surface_bytes": surface_size}
@@ -892,9 +1038,11 @@ def leaks_report(table=None):
     that the surface of the fixtures still shows: in strings and in the
     comments of each documentation condition."""
     table = table or Table()
-    out = {"strings": {}, "comments (docs all)": {}, "comments (docs summary)": {}}
+    out = {"strings": {}, "comments (docs all)": {}, "comments (docs summary)": {}, "comments (docs none)": {},
+           "comments (docs bare)": {}}
     for text in sources().values():
-        for cond, t in (("all", text), ("summary", pair.strip_comments(text, True))):
+        for cond, t in (("all", text), ("summary", pair.strip_comments(text, True)), ("none", pair.strip_comments(text)),
+                        ("bare", pair.strip_comments(text, inner=False))):
             for k, x in lex(table.to_surface(t)):
                 where = "strings" if k == "str" and cond == "all" else f"comments (docs {cond})" if k == "comment" else None
                 if where:
@@ -926,12 +1074,23 @@ def main():
         if not bad:
             print(f"ok: the table, the prompt, {len(files) - 3} tasks and the MANIFEST are what `make` writes")
         return 1 if bad else 0
+    if cmd in (["library"], ["library", "--check"]):
+        text = make_library()
+        if cmd == ["library"]:
+            with open(LIBRARY, "w", encoding="utf-8") as h:
+                h.write(text)
+            print(f"wrote {len(json.loads(text)['methods'])} methods")
+            return 0
+        same = os.path.exists(LIBRARY) and open(LIBRARY, encoding="utf-8").read() == text
+        print("ok: library.json is what the standard library's sources give" if same
+              else "library.json differs from what `library` writes")
+        return 0 if same else 1
     if cmd == ["roundtrip"]:
         problems, n = roundtrip()
         for p in problems:
             print(p, file=sys.stderr)
         if not problems:
-            print(f"ok: {n['files']} files in three documentation conditions map back to their bytes; without comments "
+            print(f"ok: {n['files']} files in four documentation conditions map back to their bytes; without comments "
                   f"{n['bytes']} bytes are {n['surface_bytes']} in the surface")
         return 1 if problems else 0
     if cmd == ["leaks"]:
