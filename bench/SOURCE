@@ -287,3 +287,4 @@ added: bench/twin/results/3p-23-small/run.sh
 added: bench/twin/results/3p-23-small/sonnet-1-bmb.jsonl
 added: bench/twin/results/3p-23-small/sonnet-1-rust.jsonl
 added: bench/twin/results/3p-23-small/sonnet-1-unlearned.jsonl
+added: bench/twin/results/gate-d/run.sh
