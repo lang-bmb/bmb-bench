@@ -37,6 +37,13 @@ Fields:
     sites       which diagnostic codes are replayed: `one` (each side
                 reports the code in one statement) or `every` (in any
                 number of statements, all of which are removed)
+    examples    which examples a replay's statement shows: absent, two with
+                different messages from the code's whole corpus; `cases`,
+                one of every shape the step's own cases ask for
+                (`port_replay.shape`)
+    emit        the replay families written (absent: both): a set that
+                redoes one family of another keeps that set's seed and
+                counts, so the codes are the same
     first       what the replay candidates are spent on first when both
                 counts cannot be met: `replays` or `histories`
 
@@ -69,6 +76,17 @@ SETS = {
         "change": {"rename": 12, "swap": 8}, "hand": False, "conditions": ["port-rename"],
         "overlays": ["port-rename-both"],
         "replays": 30, "histories": 12, "steps": 5, "first": "histories", "sites": "every",
+    },
+    # The histories of `gate-d` again, with statements that show every
+    # wording their cases ask for. In run 1 of `gate-d` both arms failed
+    # all eight histories at the same steps: two examples were shown, and
+    # 34 of the 90 judged cases asked for wording that was in neither
+    # (results/gate-d/README.md). The other families are those of `gate-d`.
+    "gate-d-h2": {
+        "dir": "gate-d-h2", "fixture": "port-full", "seed": 20261128, "avoid": ["port"],
+        "comprehend": {}, "state": "derived", "change": {}, "hand": False, "conditions": [], "overlays": [],
+        "replays": 30, "histories": 12, "steps": 5, "first": "histories", "sites": "every",
+        "examples": "cases", "emit": ["history"],
     },
 }
 

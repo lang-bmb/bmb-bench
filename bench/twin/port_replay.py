@@ -373,15 +373,29 @@ def corpus_of(commit):
     return out
 
 
-def examples_of(files):
-    """Up to `EXAMPLES` examples with different messages."""
+def shape(row):
+    """What of a diagnostic row cannot be read off the source it points
+    at: its message and its fix's message with what stands between
+    backticks and every number taken out, and whether the fix replaces
+    text."""
+    def bare(text):
+        return re.sub(r"\d+", "N", re.sub(r"`[^`]*`", "`_`", text))
+    fix = row.get("fix") or {}
+    return (bare(row["message"]), bare(fix.get("message", "")), tuple(sorted(k for k in fix if k != "message")))
+
+
+def examples_of(files, every=False):
+    """Up to `EXAMPLES` examples with different messages; with `every`
+    (a set whose `examples` is `cases`), one example of every shape
+    (`shape`) the rows of `files` have, so that no judged row has wording
+    the statement did not show."""
     seen, out = set(), []
     for _, ex in files:
         for src, row in ex:
-            msg = json.loads(row)["message"]
-            if msg in seen or len(out) == EXAMPLES:
+            key = shape(json.loads(row)) if every else json.loads(row)["message"]
+            if key in seen or (not every and len(out) == EXAMPLES):
                 continue
-            seen.add(msg)
+            seen.add(key)
             out.append(f"    {src}\n    {row}")
     return "\n\n".join(out)
 
@@ -456,8 +470,14 @@ def case(src):
     return {"name": "replay-" + os.path.basename(src)[:-4], "args": ["check"], "files": [src]}
 
 
-def prompt_of(code, docs, corpus):
-    return PROMPT.format(code=code, doc=docs[code], subject=SOURCES[code][1], examples=examples_of(corpus[code]))
+def prompt_of(code, docs, corpus, cases=None):
+    """The statement of `code`. With `cases` (the sources a step is
+    judged on, of a set whose `examples` is `cases`): its examples are
+    one of every shape those sources ask for."""
+    if cases is None:
+        return PROMPT.format(code=code, doc=docs[code], subject=SOURCES[code][1], examples=examples_of(corpus[code]))
+    files = [(src, ex) for src, ex in corpus[code] if src in cases]
+    return PROMPT.format(code=code, doc=docs[code], subject=SOURCES[code][1], examples=examples_of(files, True))
 
 
 def source_of(code):
@@ -526,7 +546,9 @@ def make(commit, s):
     head = {"kind": "change", "fixture": s["fixture"], "commit": commit, "scope": "any"}
     spoil = lambda arm: ch.weak(arm, twin, "corpus")  # noqa: E731
     out = {}
-    for code in picked:
+    by_cases = s.get("examples") == "cases"
+    emit = s.get("emit", ["replay", "history"])
+    for code in picked if "replay" in emit else []:
         tid = f"t{len(out) + 1:02d}-replay-{code.lower()}"
         oracle = state.calls([code], [])
         task = {"id": tid, "family": "replay", **head, "source": source_of(code),
@@ -540,7 +562,7 @@ def make(commit, s):
     # A step's cases are the files that show its code and no other code of
     # the history; the last step also has the files left out so.
     n = 0
-    for codes in groups:
+    for codes in groups if "history" in emit else []:
         own = owned(codes)
         n += 1
         steps, used = [], set()
@@ -548,8 +570,10 @@ def make(commit, s):
             srcs = own[code]
             if k == STEPS - 1:
                 srcs = srcs + sorted({s for c in codes for s in files_of[c]} - {s for c in codes for s in own[c]})
-            steps.append({"source": source_of(code), "prompt": prompt_of(code, docs, corpus),
-                          "cases": [case(s) for s in srcs if s not in used],
+            mine = [s for s in srcs if s not in used]
+            steps.append({"source": source_of(code),
+                          "prompt": prompt_of(code, docs, corpus, mine if by_cases else None),
+                          "cases": [case(s) for s in mine],
                           "oracle": state.calls(codes[k:], codes[k + 1:])})
             used |= set(srcs)
         tid = f"h{n:02d}-history-{codes[0].lower()}"
