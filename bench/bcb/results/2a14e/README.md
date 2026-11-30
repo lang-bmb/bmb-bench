@@ -26,3 +26,10 @@
    - Outside the band the verdict is that of ADR-0042 §5.
    - The band applies to both sides alike. 0.9 to 1.0 is not called "supported" either.
 3. **G7 (ROADMAP) is read from the results above.** The criterion is "at or below the Rust twin with test selection and caching, and defect detection equal or better".
+
+## Record of the run
+
+Rows are in `rows/<history>.<arm>.jsonl`. The compiler is the build of `lang-bmb` `cb427293` (its hash is in each header line).
+
+- **2026-11-30, first stretch (about two hours, nothing else running on the machine).** Complete: `body-only-1k` (rust, b1), `body-heavy-1k` (rust, b1, b0, defects), `contract-heavy-1k` (rust). Cut off by the time limit of the session's background job inside `contract-heavy-1k` b1 (439 rows); `suite` continues from there. No stretch overlapped with compilation, the gate or `cargo test`.
+- Not a verdict (the verdict lines are at N = 10,000): at N = 1,000, C_B1/C_R1 is 0.394 on `body-only` (0.407 with 4 events) and 0.374 on `body-heavy` (0.388). Planted defects on `body-heavy`: B1 364 of 804, R2 236 of 804.
