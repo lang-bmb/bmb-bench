@@ -49,3 +49,4 @@ Rows are in `rows/<history>.<arm>.jsonl`. The compiler is the build of `lang-bmb
 - **2026-12-01, seventh stretch (two hours, nothing else running on this machine). `contract-heavy-10k` rust to row 625.**
 - **2026-12-01, eighth stretch: the process stopped after about 30 commits of `contract-heavy-10k` rust (it had been started outside the job runner and did not survive the shell); the rest of the two hours measured nothing. Resumed from the last whole row.**
 - **2026-12-01, ninth stretch (two hours, nothing else running on this machine). `contract-heavy-10k` rust complete, b1 to row 264.**
+- **2026-12-01, tenth stretch (two hours, nothing else running on this machine). `contract-heavy-10k` b1 and b0 complete; `body-only-10k` rust begun. `contract-heavy` at N = 10,000: C_R1 16,340.3 s, C_B1 7,947.2 s, C_B1/C_R1 0.486 (0.508 with 4 events).**
