@@ -69,3 +69,28 @@ Read mechanically from the rows above with `bcb.py table`; the host band of the 
 The verdict on H-AMORT is written when `body-only-10k` is complete. Seen along the way, not a condition: the ratio grows with size (0.37 to 0.56 on `body-heavy`), because B1's per-commit cost is a fixed cost of the command (keys computed for every definition each run), not re-proof; this compiler is the frozen copy and does not have the later fixes of that cost.
 - **2026-12-01, eleventh stretch (two hours; nothing heavy on this machine; commits of other files of this repository were cherry-picked onto main during it, see git log). `body-only-10k` rust to row 690.**
 - **2026-12-01/02, twelfth stretch (two hours, nothing else running on this machine). bcb suite: body-only-10k rust from commit 687;bcb suite: body-only-10k b1 from commit 0;**
+- **2026-12-01, thirteenth stretch.** `body-only-10k` b1 complete; `suite` reported the plan complete. `body-only` at N = 10,000: C_R1 11,117.6 s, C_B1 7,524.2 s, C_B1/C_R1 0.677 (0.707 with 4 events); B1 re-proofs per commit 0.42 against 40.07 definitions R2's tests execute.
+
+## Verdict (2026-12-01)
+
+Every refutation condition of ADR-0042 §5 was read on the complete plan, one run, without retry:
+
+| Condition | Scope | Value | Result |
+| --- | --- | --- | --- |
+| 1. C_B1 ≥ C_R1 at N = 10,000, K = 1,000, 0 events | `body-heavy` | 0.562 | not refuted |
+| | `contract-heavy` | 0.486 | not refuted |
+| 2. B1 re-proofs per commit ≥ definitions R2's tests execute, `body-only` | N = 1,000 | 0.50 against 36.06 | not refuted |
+| | N = 10,000 | 0.42 against 40.07 | not refuted |
+| 3. C_B1 > C_R1 at 4 events | `body-heavy` N = 1,000 / 10,000 | 0.388 / 0.586 | not refuted |
+| | `contract-heavy` | 0.350 / 0.508 | not refuted |
+| | `body-only` | 0.407 / 0.707 | not refuted |
+| 4. Defect detection, all profiles, B1 < R2 | N = 1,000 | B1 1,075 of 2,392, R2 693 of 2,392 | not refuted |
+
+No value fell inside the host band (0.9 to 1.1). **H-AMORT is not refuted in the scope of this corpus**, and G7 (at or below the Rust twin with test selection and caching, with defect detection equal or better) is met there.
+
+What the verdict does not say, recorded with it:
+
+- The corpus is generated (ADR-0042, Consequences): definitions without structs, lighter to prove and test than real code. The claim is made in this scope only.
+- The ratio grows with size: 0.374 to 0.562 (`body-heavy`), 0.337 to 0.486 (`contract-heavy`), 0.394 to 0.677 (`body-only`) from N = 1,000 to 10,000. Re-proofs per commit did not grow; B1's per-commit cost is a fixed cost of the command that grows with the program (every definition's keys computed on every run). Read as a trend only, a program a few times larger than N = 10,000 could reach the band with this compiler.
+- The compiler measured is the frozen copy (`lang-bmb` `cb427293`). Later commits remove part of that fixed cost (warm `verify --cache` about 40% less on a tree of 7,485 definitions); that is not measured here and changes nothing above.
+- The break-even k*(W) needs the write cost W of the BRB measurement and is not filled in here.
