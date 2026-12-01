@@ -461,7 +461,7 @@ class Slow(unittest.TestCase):
 
     def test_t_builds_what_it_accepts_through_the_cache(self):
         """Every accepted commit of T is built and charged; the proofs come
-        from the cache (the author's proof of the commit and T's re-proofs)."""
+        from the cache (the charged proof of the commit alone and T's re-proofs)."""
         for r in self.rows:
             if r["arm"] != "T" or r["status"] == "initial":
                 continue
@@ -470,10 +470,12 @@ class Slow(unittest.TestCase):
                 self.assertIs(r["built"], True, r)
                 self.assertEqual(r["cost"]["build"][0], 1, r)
                 # A definition can be encoded again (the cache keeps one
-                # entry per definition, and the author's proof of an older
+                # entry per definition, and the seed proof of an older
                 # neighbour replaced it), but no obligation is asked anew.
                 self.assertEqual(r["proof_misses"], 0, r)
                 self.assertAlmostEqual(r["cpu"], r["proof_cpu"] + r["cost"]["build"][1], places=3)
+                # The proof of the commit alone is charged, and shown apart.
+                self.assertEqual(r["cost"]["seed"], r["seed"]["seed"], r)
             elif r["status"] == "sent-back":
                 self.assertNotIn("build", r["cost"], r)
 
