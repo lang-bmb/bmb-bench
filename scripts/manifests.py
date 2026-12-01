@@ -25,7 +25,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # MANIFEST -> path prefix of entries that are regenerated, not tracked.
 # bench/bcb: `bcb.py manifest --histories DIR` writes the histories and
 # compares them with these lines (the `bench bcb` job runs it).
-GENERATED = {"bench/bcb/MANIFEST": "histories/"}
+# bench/trunk: `semantic.py check` writes the pair set and compares it with
+# its line (the trunk gate test runs it).
+GENERATED = {"bench/bcb/MANIFEST": "histories/", "bench/trunk/MANIFEST": "pairs/"}
 
 
 def manifests():
