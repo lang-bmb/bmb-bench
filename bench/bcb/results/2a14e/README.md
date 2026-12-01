@@ -68,3 +68,4 @@ Read mechanically from the rows above with `bcb.py table`; the host band of the 
 
 The verdict on H-AMORT is written when `body-only-10k` is complete. Seen along the way, not a condition: the ratio grows with size (0.37 to 0.56 on `body-heavy`), because B1's per-commit cost is a fixed cost of the command (keys computed for every definition each run), not re-proof; this compiler is the frozen copy and does not have the later fixes of that cost.
 - **2026-12-01, eleventh stretch (two hours; nothing heavy on this machine; commits of other files of this repository were cherry-picked onto main during it, see git log). `body-only-10k` rust to row 690.**
+- **2026-12-01/02, twelfth stretch (two hours, nothing else running on this machine). bcb suite: body-only-10k rust from commit 687;bcb suite: body-only-10k b1 from commit 0;**
