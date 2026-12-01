@@ -50,3 +50,20 @@ Rows are in `rows/<history>.<arm>.jsonl`. The compiler is the build of `lang-bmb
 - **2026-12-01, eighth stretch: the process stopped after about 30 commits of `contract-heavy-10k` rust (it had been started outside the job runner and did not survive the shell); the rest of the two hours measured nothing. Resumed from the last whole row.**
 - **2026-12-01, ninth stretch (two hours, nothing else running on this machine). `contract-heavy-10k` rust complete, b1 to row 264.**
 - **2026-12-01, tenth stretch (two hours, nothing else running on this machine). `contract-heavy-10k` b1 and b0 complete; `body-only-10k` rust begun. `contract-heavy` at N = 10,000: C_R1 16,340.3 s, C_B1 7,947.2 s, C_B1/C_R1 0.486 (0.508 with 4 events).**
+
+## The registered conditions, read on 2026-12-01 (not final)
+
+Read mechanically from the rows above with `bcb.py table`; the host band of the Verdict section applies to conditions 1 and 3.
+
+| Condition (ADR-0042 §5) | Scope | Value | Reading |
+| --- | --- | --- | --- |
+| 1. C_B1 ≥ C_R1 at N = 10,000, K = 1,000, 0 events | `body-heavy` | 0.562 | not refuted (outside the band) |
+| 1. | `contract-heavy` | 0.486 | not refuted (outside the band) |
+| 2. B1 re-proofs per commit ≥ definitions R2's tests execute, `body-only` | N = 1,000 | 0.50 against 36.06 | not refuted |
+| 2. | N = 10,000 | — | `body-only-10k` still running |
+| 3. C_B1 > C_R1 at 4 events, per profile | `body-heavy` N = 1,000 / 10,000 | 0.388 / 0.586 | not refuted |
+| 3. | `contract-heavy` N = 1,000 / 10,000 | 0.350 / 0.508 | not refuted |
+| 3. | `body-only` N = 1,000 / 10,000 | 0.407 / — | N = 10,000 still running |
+| 4. Defect detection, all profiles combined, B1 < R2 | N = 1,000 (the plan's defect runs) | B1 1,075 of 2,392, R2 693 of 2,392 | not refuted |
+
+The verdict on H-AMORT is written when `body-only-10k` is complete. Seen along the way, not a condition: the ratio grows with size (0.37 to 0.56 on `body-heavy`), because B1's per-commit cost is a fixed cost of the command (keys computed for every definition each run), not re-proof; this compiler is the frozen copy and does not have the later fixes of that cost.
