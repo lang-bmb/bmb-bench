@@ -44,3 +44,4 @@ Rows are in `rows/<history>.<arm>.jsonl`. The compiler is the build of `lang-bmb
 
   B0 (a new cache at every sampled commit, estimated over the history): 7,851.7 s on `body-heavy`, 6,607.6 s on `contract-heavy`.
 - **2026-12-01, third stretch (two hours, nothing else running).** `body-heavy-10k` rust from row 71 to 680.
+- **2026-12-01, fourth stretch (two hours, nothing else running). `body-heavy-10k`: bcb suite: body-heavy-10k rust from commit 677;bcb suite: body-heavy-10k b1 from commit 0;**
