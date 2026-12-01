@@ -383,7 +383,7 @@ class Table(unittest.TestCase):
         head = {"header": True, "bench": "trunk", "mode": "run", "history": "body-heavy-1k.jsonl", "window": 2,
                 "variant": "world", "f_gate": "build", "truth": "cache", "upto": None, "defs": 1000,
                 "machine": {"harness": "frozen", "dirty": False}}
-        rows = [row("T", 1, "accepted", 2.0, how="independent", truth=True, truth_merge=True),
+        rows = [row("T", 1, "accepted", 2.0, how="independent", truth=True, truth_merge=True, proof_cpu=1.5),
                 row("F", 1, "accepted", 4.0, how="gate", truth=True, truth_merge=True),
                 row("G", 1, "sent-back", 8.0, reason="text-conflict", truth=True, truth_merge=True)]
         with tempfile.TemporaryDirectory() as d:
@@ -392,7 +392,10 @@ class Table(unittest.TestCase):
                 f.write("".join(json.dumps(x) + "\n" for x in [head] + rows))
             text = trunk.table([p])
             self.assertIn("Verdict lines (registered cells):", text)
-            self.assertIn("| body-heavy-1k.jsonl | 1000 | 2 | T | 1 | 1 | 1 | 0 (0) | 0 | 0 | 0 | 2.0s | 0.0s | 1 (1.000) |", text)
+            self.assertIn("| body-heavy-1k.jsonl | 1000 | 2 | T | 1 | 1 | 1 | 0 (0) | 0 | 0 | 0 | 2.0s | 1.5s | 0.0s | 1 (1.000) |",
+                          text)
+            # The registered comparison takes T's charged cost (with the build); the proof alone is shown beside it.
+            self.assertIn("C_T 2.0s (proof only 1.5s), C_F 4.0s", text)
             self.assertIn("C_T/C_G = 0.250", text)
             self.assertIn("to be opened", text)
             with open(p, "a") as f:
@@ -455,6 +458,24 @@ class Slow(unittest.TestCase):
             self.assertIn(r["how"], ("independent", "reproved"))
             self.assertIn("reads", r["cost"])
             self.assertEqual(r["cost"]["reads"][0], 3)
+
+    def test_t_builds_what_it_accepts_through_the_cache(self):
+        """Every accepted commit of T is built and charged; the proofs come
+        from the cache (the author's proof of the commit and T's re-proofs)."""
+        for r in self.rows:
+            if r["arm"] != "T" or r["status"] == "initial":
+                continue
+            self.assertIn("proof_cpu", r if r["status"] != "orphaned" else {"proof_cpu": 0}, r)
+            if r["status"] == "accepted":
+                self.assertIs(r["built"], True, r)
+                self.assertEqual(r["cost"]["build"][0], 1, r)
+                # A definition can be encoded again (the cache keeps one
+                # entry per definition, and the author's proof of an older
+                # neighbour replaced it), but no obligation is asked anew.
+                self.assertEqual(r["proof_misses"], 0, r)
+                self.assertAlmostEqual(r["cpu"], r["proof_cpu"] + r["cost"]["build"][1], places=3)
+            elif r["status"] == "sent-back":
+                self.assertNotIn("build", r["cost"], r)
 
     def test_oracle_never_fails_what_is_proved(self):
         """The oracle checks the contracts the proof establishes: a tree the
