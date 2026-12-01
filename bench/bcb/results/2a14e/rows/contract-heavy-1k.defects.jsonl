@@ -1,0 +1,1001 @@
+{"header": true, "defects": true, "history": "contract-heavy-1k.jsonl", "profile": "contract-heavy", "defs": 1000, "upto": null, "from": 0, "machine": {"cpus": 4, "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz", "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)", "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)", "z3": "Z3 version 4.15.4 - 64 bit", "commit": "d9b35879b9bdf7e8b6bca77fe2d6527bbcaeba1c", "dirty": false, "manifest": "3e78df48d125a0bc7bb4ca1c78153fa9f1611f5f33689e3fced41a9a76dcaadb", "bmb": "/tmp/claude-0/-home-user/4f3d8589-0584-5f3e-834b-a8e05bf82fbb/scratchpad/bcb/w/bin/bmb", "bmb_sha": "1241740d2b86372d2484b68c5e8b232bb2e19b681e2420b693eaa6aa6dec6e09", "history_sha": "7a0efa44c4da950c25ec4ca8e14bbeaa29d6d7acded759a4d30dcb0257cb1941"}}
+{"k": 1, "def": "m42::shift_1", "mutant": 6, "mutants": 7, "site": "x + 150 -> x + 151", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 2, "def": "m1::clamp_1", "mutant": 6, "mutants": 12, "site": "0 - 819 -> 0 + 819", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 3, "def": "m20::clamp_1", "mutant": 8, "mutants": 12, "site": "0 - 31 -> 0 - 32", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 4, "def": "m46::shift_5", "mutant": 0, "mutants": 7, "site": "x > 919 -> !(x > 919)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 5, "def": "m33::clamp_9", "mutant": 1, "mutants": 12, "site": "x > 531 -> x >= 531", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 6, "def": "m23::shift_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 7, "def": "m24::clamp_5", "mutant": 4, "mutants": 12, "site": "x < 0 - 244 -> !(x < 0 - 244)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 8, "def": "m11::abs_17", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 9, "skipped": "no edited executable definition with a mutant"}
+{"k": 10, "def": "m49::clamp_9", "mutant": 6, "mutants": 12, "site": "0 - 791 -> 0 + 791", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 11, "skipped": "no edited executable definition with a mutant"}
+{"k": 12, "skipped": "no edited executable definition with a mutant"}
+{"k": 13, "def": "m24::clamp_5", "mutant": 4, "mutants": 12, "site": "x < 0 - 244 -> !(x < 0 - 244)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 14, "def": "m16::shift_5", "mutant": 1, "mutants": 12, "site": "x > 143 -> x >= 143", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 15, "def": "m33::clamp_9", "mutant": 3, "mutants": 12, "site": "531 -> 532", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 16, "def": "m41::clamp_1", "mutant": 6, "mutants": 12, "site": "0 - 820 -> 0 + 820", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 17, "skipped": "no edited executable definition with a mutant"}
+{"k": 18, "def": "m39::mix_8", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 19, "skipped": "no edited executable definition with a mutant"}
+{"k": 20, "skipped": "no edited executable definition with a mutant"}
+{"k": 21, "def": "m19::mix_6", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 22, "def": "m37::peak_11", "mutant": 2, "mutants": 9, "site": "k < a.len() -> k <= a.len()", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 23, "def": "m36::mix_8", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 24, "def": "m22::halve_15", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 25, "def": "m20::mix_4", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 26, "def": "m15::clamp_1", "mutant": 1, "mutants": 12, "site": "x > 628 -> x >= 628", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 27, "def": "m1::shift_5", "mutant": 0, "mutants": 7, "site": "x > 159 -> !(x > 159)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 28, "def": "m49::mix_6", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 29, "def": "m32::remap_12", "mutant": 2, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 30, "def": "m18::shift_16", "mutant": 4, "mutants": 7, "site": "x - 447 -> x - 448", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 31, "def": "m32::clamp_15", "mutant": 11, "mutants": 12, "site": "0 - 325 -> 0 - 326", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 32, "def": "m26::shift_5", "mutant": 4, "mutants": 7, "site": "x - 511 -> x - 512", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 33, "def": "m21::halve_16", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 34, "def": "m0::clamp_15", "mutant": 0, "mutants": 12, "site": "x > 873 -> !(x > 873)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 35, "def": "m36::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 36, "def": "m46::shift_5", "mutant": 2, "mutants": 7, "site": "x > 919 -> x > 920", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 37, "def": "m42::shift_1", "mutant": 4, "mutants": 7, "site": "x - 150 -> x - 151", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 38, "def": "m46::shift_5", "mutant": 2, "mutants": 7, "site": "x > 919 -> x > 920", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 39, "def": "m41::clamp_1", "mutant": 10, "mutants": 12, "site": "0 - 820 -> 1 - 820", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 40, "def": "m30::clamp_5", "mutant": 6, "mutants": 12, "site": "0 - 936 -> 0 + 936", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 41, "skipped": "no edited executable definition with a mutant"}
+{"k": 42, "def": "m0::clamp_1", "mutant": 2, "mutants": 12, "site": "x > 276 -> x > 277", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 43, "def": "m44::clamp_9", "mutant": 4, "mutants": 12, "site": "x < 0 - 896 -> !(x < 0 - 896)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 44, "def": "m35::abs_16", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 45, "skipped": "no edited executable definition with a mutant"}
+{"k": 46, "def": "m16::halve_9", "mutant": 6, "mutants": 7, "site": "x + 379 -> x + 380", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 47, "def": "m1::clamp_1", "mutant": 1, "mutants": 12, "site": "x > 819 -> x >= 819", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 48, "def": "m24::abs_1", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 49, "def": "m39::shift_1", "mutant": 2, "mutants": 7, "site": "x > 420 -> x > 421", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 50, "def": "m34::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 51, "def": "m47::abs_1", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 52, "def": "m24::remap_12", "mutant": 2, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 53, "def": "m2::shift_1", "mutant": 6, "mutants": 7, "site": "x + 366 -> x + 367", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 54, "def": "m8::clamp_16", "mutant": 9, "mutants": 12, "site": "0 - 569 -> 0 + 569", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 55, "skipped": "no edited executable definition with a mutant"}
+{"k": 56, "skipped": "no edited executable definition with a mutant"}
+{"k": 57, "def": "m35::clamp_1", "mutant": 0, "mutants": 12, "site": "x > 162 -> !(x > 162)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 58, "def": "m42::shift_9", "mutant": 6, "mutants": 7, "site": "x + 215 -> x + 216", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 59, "def": "m4::abs_5", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 60, "def": "m22::abs_5", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 61, "skipped": "no edited executable definition with a mutant"}
+{"k": 62, "def": "m1::clamp_1", "mutant": 7, "mutants": 12, "site": "0 - 819 -> 1 - 819", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 63, "def": "m7::halve_16", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 64, "skipped": "no edited executable definition with a mutant"}
+{"k": 65, "def": "m17::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 66, "skipped": "no edited executable definition with a mutant"}
+{"k": 67, "def": "m37::abs_16", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 68, "def": "m30::mix_6", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 69, "def": "m5::halve_5", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 70, "def": "m9::clamp_9", "mutant": 0, "mutants": 12, "site": "x > 477 -> !(x > 477)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 71, "def": "m29::shift_15", "mutant": 4, "mutants": 7, "site": "x - 563 -> x - 564", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 72, "def": "m33::shift_1", "mutant": 0, "mutants": 7, "site": "x > 583 -> !(x > 583)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 73, "def": "m33::shift_1", "mutant": 6, "mutants": 7, "site": "x + 583 -> x + 584", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 74, "def": "m6::abs_5", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 75, "def": "m37::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 76, "def": "m36::shift_16", "mutant": 4, "mutants": 7, "site": "x - 717 -> x - 718", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 77, "def": "m40::halve_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 78, "def": "m20::shift_5", "mutant": 1, "mutants": 7, "site": "x > 582 -> x >= 582", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 79, "def": "m44::mix_7", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 80, "def": "m37::clamp_1", "mutant": 2, "mutants": 12, "site": "x > 359 -> x > 360", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 81, "skipped": "no edited executable definition with a mutant"}
+{"k": 82, "skipped": "no edited executable definition with a mutant"}
+{"k": 83, "def": "m33::clamp_16", "mutant": 0, "mutants": 12, "site": "x > 322 -> !(x > 322)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 84, "def": "m49::clamp_17", "mutant": 6, "mutants": 12, "site": "0 - 318 -> 0 + 318", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 85, "def": "m32::abs_1", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 86, "def": "m41::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 87, "def": "m15::clamp_16", "mutant": 5, "mutants": 12, "site": "x < 0 - 691 -> x <= 0 - 691", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 88, "skipped": "no edited executable definition with a mutant"}
+{"k": 89, "def": "m20::mix_2", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 90, "skipped": "no edited executable definition with a mutant"}
+{"k": 91, "skipped": "no edited executable definition with a mutant"}
+{"k": 92, "skipped": "no edited executable definition with a mutant"}
+{"k": 93, "def": "m41::halve_18", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 94, "def": "m43::halve_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 95, "def": "m17::peak_12", "mutant": 7, "mutants": 9, "site": "k + 1 -> k - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 96, "def": "m47::shift_5", "mutant": 6, "mutants": 7, "site": "x + 74 -> x + 75", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 97, "def": "m37::clamp_17", "mutant": 1, "mutants": 12, "site": "x > 997 -> x >= 997", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 98, "def": "m33::mix_3", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 99, "skipped": "no edited executable definition with a mutant"}
+{"k": 100, "def": "m21::abs_1", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 101, "def": "m36::mix_8", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 102, "def": "m15::mix_7", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 103, "def": "m43::halve_16", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 104, "def": "m46::shift_17", "mutant": 6, "mutants": 7, "site": "x + 427 -> x + 428", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 105, "def": "m24::mix_3", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 106, "skipped": "no edited executable definition with a mutant"}
+{"k": 107, "def": "m27::abs_1", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 108, "skipped": "no edited executable definition with a mutant"}
+{"k": 109, "def": "m39::shift_1", "mutant": 0, "mutants": 7, "site": "x > 420 -> !(x > 420)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 110, "def": "m35::shift_5", "mutant": 5, "mutants": 7, "site": "x + 679 -> x - 679", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 111, "skipped": "no edited executable definition with a mutant"}
+{"k": 112, "def": "m8::clamp_5", "mutant": 4, "mutants": 12, "site": "x < 0 - 735 -> !(x < 0 - 735)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 113, "def": "m47::shift_9", "mutant": 2, "mutants": 7, "site": "x > 187 -> x > 188", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 114, "def": "m44::remap_13", "mutant": 6, "mutants": 8, "site": "k + 1 -> k - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 115, "def": "m6::mix_4", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 116, "def": "m48::clamp_15", "mutant": 6, "mutants": 12, "site": "0 - 197 -> 0 + 197", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 117, "def": "m32::mix_6", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 118, "def": "m1::clamp_1", "mutant": 1, "mutants": 12, "site": "x > 819 -> x >= 819", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 119, "def": "m23::peak_12", "mutant": 8, "mutants": 9, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 120, "def": "m44::shift_5", "mutant": 1, "mutants": 7, "site": "x > 506 -> x >= 506", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 121, "def": "m2::clamp_5", "mutant": 3, "mutants": 7, "site": "x - 318 -> x + 318", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 122, "def": "m15::clamp_16", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 123, "def": "m26::abs_16", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 124, "def": "m7::halve_5", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 125, "def": "m0::clamp_1", "mutant": 10, "mutants": 12, "site": "0 - 276 -> 1 - 276", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 126, "def": "m17::remap_14", "mutant": 4, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 127, "skipped": "no edited executable definition with a mutant"}
+{"k": 128, "def": "m19::halve_15", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 129, "def": "m29::clamp_16", "mutant": 8, "mutants": 12, "site": "0 - 420 -> 0 - 421", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 130, "def": "m33::peak_11", "mutant": 7, "mutants": 9, "site": "k + 1 -> k - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 131, "def": "m48::abs_16", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 132, "def": "m34::clamp_16", "mutant": 10, "mutants": 12, "site": "0 - 610 -> 1 - 610", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 133, "def": "m19::halve_16", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 134, "def": "m33::shift_1", "mutant": 0, "mutants": 7, "site": "x > 583 -> !(x > 583)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 135, "def": "m23::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 136, "def": "m15::clamp_17", "mutant": 6, "mutants": 12, "site": "0 - 528 -> 0 + 528", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 137, "def": "m48::mix_4", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 138, "def": "m29::clamp_17", "mutant": 1, "mutants": 12, "site": "x > 654 -> x >= 654", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 139, "def": "m31::shift_1", "mutant": 0, "mutants": 7, "site": "x > 832 -> !(x > 832)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 140, "def": "m7::clamp_9", "mutant": 0, "mutants": 12, "site": "x > 438 -> !(x > 438)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 141, "def": "m2::clamp_5", "mutant": 6, "mutants": 7, "site": "x + 318 -> x + 319", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 142, "def": "m34::halve_9", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 143, "def": "m9::abs_16", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 144, "def": "m49::abs_19", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 145, "skipped": "no edited executable definition with a mutant"}
+{"k": 146, "def": "m30::mix_2", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 147, "skipped": "no edited executable definition with a mutant"}
+{"k": 148, "skipped": "no edited executable definition with a mutant"}
+{"k": 149, "def": "m26::shift_9", "mutant": 6, "mutants": 7, "site": "x + 718 -> x + 719", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 150, "def": "m32::clamp_15", "mutant": 1, "mutants": 12, "site": "x > 325 -> x >= 325", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 151, "def": "m39::count_above_9", "mutant": 5, "mutants": 16, "site": "a[k] > t -> a[k] >= t", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 152, "def": "m4::abs_1", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 153, "def": "m19::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 154, "def": "m30::mix_8", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 155, "def": "m46::shift_17", "mutant": 2, "mutants": 7, "site": "x > 427 -> x > 428", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 156, "def": "m32::abs_1", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 157, "def": "m16::peak_12", "mutant": 2, "mutants": 9, "site": "k < a.len() -> k <= a.len()", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 158, "def": "m40::mix_6", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 159, "def": "m34::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 160, "def": "m19::halve_15", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 161, "def": "m22::halve_15", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 162, "skipped": "no edited executable definition with a mutant"}
+{"k": 163, "def": "m33::clamp_9", "mutant": 10, "mutants": 12, "site": "0 - 531 -> 1 - 531", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 164, "skipped": "no edited executable definition with a mutant"}
+{"k": 165, "def": "m27::abs_1", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 166, "skipped": "no edited executable definition with a mutant"}
+{"k": 167, "def": "m16::abs_18", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 168, "def": "m32::abs_1", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 169, "def": "m10::halve_16", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 170, "def": "m10::halve_16", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 171, "def": "m5::mix_2", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 172, "def": "m40::halve_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 173, "def": "m3::abs_5", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 174, "def": "m2::shift_1", "mutant": 0, "mutants": 7, "site": "x > 366 -> !(x > 366)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 175, "def": "m36::peak_11", "mutant": 5, "mutants": 9, "site": "v > m -> !(v > m)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 176, "def": "m37::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 177, "def": "m32::abs_5", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 178, "def": "m39::shift_1", "mutant": 0, "mutants": 7, "site": "x > 420 -> !(x > 420)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 179, "def": "m38::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 180, "def": "m9::clamp_9", "mutant": 8, "mutants": 12, "site": "0 - 477 -> 0 - 478", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 181, "skipped": "no edited executable definition with a mutant"}
+{"k": 182, "def": "m21::abs_5", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 183, "def": "m31::abs_9", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 184, "def": "m38::mix_3", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 185, "def": "m21::abs_1", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 186, "def": "m6::mix_2", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 187, "def": "m17::clamp_18", "mutant": 5, "mutants": 12, "site": "x < 0 - 883 -> x <= 0 - 883", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 188, "def": "m48::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 189, "def": "m20::clamp_1", "mutant": 7, "mutants": 12, "site": "0 - 31 -> 1 - 31", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 190, "skipped": "no edited executable definition with a mutant"}
+{"k": 191, "def": "m20::shift_5", "mutant": 5, "mutants": 7, "site": "x + 582 -> x - 582", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 192, "def": "m18::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 193, "def": "m7::mix_2", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 194, "def": "m43::mix_6", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 195, "def": "m25::abs_17", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 196, "def": "m35::mix_2", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 197, "def": "m1::shift_5", "mutant": 1, "mutants": 7, "site": "x > 159 -> x >= 159", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 198, "def": "m24::abs_1", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 199, "def": "m12::mix_7", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 200, "skipped": "no edited executable definition with a mutant"}
+{"k": 201, "def": "m39::shift_1", "mutant": 4, "mutants": 7, "site": "x - 420 -> x - 421", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 202, "def": "m14::mix_8", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 203, "def": "m40::shift_1", "mutant": 0, "mutants": 7, "site": "x > 992 -> !(x > 992)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 204, "def": "m42::shift_1", "mutant": 0, "mutants": 7, "site": "x > 150 -> !(x > 150)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 205, "def": "m26::shift_9", "mutant": 3, "mutants": 7, "site": "x - 718 -> x + 718", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 206, "def": "m21::mix_4", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 207, "skipped": "no edited executable definition with a mutant"}
+{"k": 208, "skipped": "no edited executable definition with a mutant"}
+{"k": 209, "def": "m27::clamp_5", "mutant": 1, "mutants": 12, "site": "x > 533 -> x >= 533", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 210, "def": "m43::clamp_5", "mutant": 4, "mutants": 12, "site": "x < 0 - 487 -> !(x < 0 - 487)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 211, "def": "m19::mix_8", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 212, "def": "m25::abs_1", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 213, "skipped": "no edited executable definition with a mutant"}
+{"k": 214, "def": "m45::abs_15", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 215, "def": "m10::abs_15", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 216, "def": "m4::clamp_15", "mutant": 0, "mutants": 12, "site": "x > 656 -> !(x > 656)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 217, "def": "m22::clamp_1", "mutant": 8, "mutants": 12, "site": "0 - 133 -> 0 - 134", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 218, "def": "m49::shift_1", "mutant": 0, "mutants": 7, "site": "x > 533 -> !(x > 533)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 219, "def": "m23::clamp_1", "mutant": 5, "mutants": 12, "site": "x < 0 - 351 -> x <= 0 - 351", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 220, "def": "m18::clamp_18", "mutant": 8, "mutants": 12, "site": "0 - 775 -> 0 - 776", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 221, "def": "m41::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 222, "skipped": "no edited executable definition with a mutant"}
+{"k": 223, "def": "m37::mix_6", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 224, "skipped": "no edited executable definition with a mutant"}
+{"k": 225, "def": "m4::clamp_15", "mutant": 2, "mutants": 12, "site": "x > 656 -> x > 657", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 226, "skipped": "no edited executable definition with a mutant"}
+{"k": 227, "def": "m41::mix_2", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 228, "def": "m37::remap_13", "mutant": 2, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 229, "def": "m34::mix_6", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 230, "def": "m33::clamp_9", "mutant": 4, "mutants": 12, "site": "x < 0 - 531 -> !(x < 0 - 531)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 231, "def": "m40::shift_1", "mutant": 2, "mutants": 7, "site": "x > 992 -> x > 993", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 232, "def": "m48::abs_17", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 233, "skipped": "no edited executable definition with a mutant"}
+{"k": 234, "def": "m27::mix_7", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 235, "def": "m33::clamp_5", "mutant": 8, "mutants": 12, "site": "0 - 130 -> 0 - 131", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 236, "def": "m28::shift_5", "mutant": 5, "mutants": 7, "site": "x + 714 -> x - 714", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 237, "def": "m2::clamp_16", "mutant": 4, "mutants": 12, "site": "x < 0 - 474 -> !(x < 0 - 474)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 238, "def": "m46::shift_18", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 239, "def": "m41::peak_12", "mutant": 5, "mutants": 9, "site": "v > m -> !(v > m)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 240, "def": "m4::clamp_15", "mutant": 1, "mutants": 12, "site": "x > 656 -> x >= 656", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 241, "def": "m35::clamp_9", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 242, "def": "m46::shift_18", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 243, "def": "m33::mix_7", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 244, "def": "m19::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 245, "def": "m9::clamp_17", "mutant": 2, "mutants": 12, "site": "x > 60 -> x > 61", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 246, "def": "m47::shift_5", "mutant": 6, "mutants": 7, "site": "x + 38 -> x + 39", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 247, "skipped": "no edited executable definition with a mutant"}
+{"k": 248, "def": "m23::clamp_1", "mutant": 1, "mutants": 12, "site": "x > 351 -> x >= 351", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 249, "def": "m6::remap_13", "mutant": 0, "mutants": 8, "site": "0 -> 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 250, "def": "m49::clamp_20", "mutant": 9, "mutants": 12, "site": "0 - 283 -> 0 + 283", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 251, "def": "m12::abs_9", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 252, "def": "m37::remap_13", "mutant": 3, "mutants": 8, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 253, "def": "m35::clamp_9", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 254, "def": "m37::remap_13", "mutant": 3, "mutants": 8, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 255, "def": "m3::abs_5", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 256, "def": "m49::shift_1", "mutant": 5, "mutants": 7, "site": "x + 533 -> x - 533", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 257, "def": "m12::mix_2", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 258, "def": "m35::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 259, "def": "m34::halve_9", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 260, "def": "m10::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 261, "def": "m9::shift_18", "mutant": 2, "mutants": 7, "site": "x > 36 -> x > 37", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 262, "def": "m9::shift_18", "mutant": 2, "mutants": 7, "site": "x > 36 -> x > 37", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 263, "skipped": "no edited executable definition with a mutant"}
+{"k": 264, "def": "m41::clamp_1", "mutant": 4, "mutants": 12, "site": "x < 0 - 820 -> !(x < 0 - 820)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 265, "def": "m31::peak_11", "mutant": 8, "mutants": 9, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 266, "def": "m34::halve_5", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 267, "skipped": "no edited executable definition with a mutant"}
+{"k": 268, "def": "m16::remap_14", "mutant": 3, "mutants": 8, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 269, "def": "m22::mix_4", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 270, "def": "m9::shift_18", "mutant": 1, "mutants": 7, "site": "x > 36 -> x >= 36", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 271, "def": "m3::mix_6", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 272, "def": "m39::shift_1", "mutant": 4, "mutants": 7, "site": "x - 420 -> x - 421", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 273, "def": "m44::clamp_16", "mutant": 7, "mutants": 12, "site": "0 - 162 -> 1 - 162", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 274, "def": "m14::shift_5", "mutant": 5, "mutants": 7, "site": "x + 280 -> x - 280", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 275, "def": "m10::clamp_1", "mutant": 5, "mutants": 12, "site": "x < 0 - 400 -> x <= 0 - 400", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 276, "def": "m33::clamp_5", "mutant": 9, "mutants": 12, "site": "0 - 130 -> 0 + 130", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 277, "def": "m7::clamp_9", "mutant": 6, "mutants": 12, "site": "0 - 438 -> 0 + 438", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 278, "def": "m16::halve_9", "mutant": 3, "mutants": 7, "site": "x - 379 -> x + 379", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 279, "def": "m8::shift_9", "mutant": 3, "mutants": 7, "site": "x - 904 -> x + 904", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 280, "def": "m43::halve_16", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 281, "def": "m9::abs_20", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 282, "def": "m38::halve_1", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 283, "def": "m18::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 284, "def": "m31::shift_1", "mutant": 0, "mutants": 7, "site": "x > 832 -> !(x > 832)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": false}
+{"k": 285, "def": "m16::shift_5", "mutant": 10, "mutants": 12, "site": "0 - 143 -> 1 - 143", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 286, "def": "m4::clamp_15", "mutant": 11, "mutants": 12, "site": "0 - 648 -> 0 - 649", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 287, "def": "m2::mix_7", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 288, "def": "m47::shift_16", "mutant": 5, "mutants": 7, "site": "x + 971 -> x - 971", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 289, "def": "m27::mix_2", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 290, "skipped": "no edited executable definition with a mutant"}
+{"k": 291, "def": "m38::count_above_10", "mutant": 6, "mutants": 16, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 292, "skipped": "no edited executable definition with a mutant"}
+{"k": 293, "def": "m2::shift_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 294, "def": "m2::abs_18", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 295, "def": "m3::clamp_9", "mutant": 3, "mutants": 12, "site": "110 -> 111", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 296, "def": "m2::shift_19", "mutant": 5, "mutants": 7, "site": "x + 266 -> x - 266", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 297, "def": "m27::clamp_5", "mutant": 0, "mutants": 12, "site": "x > 533 -> !(x > 533)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 298, "def": "m31::count_above_10", "mutant": 3, "mutants": 16, "site": "a[k] > t && a[k] != 913 -> !(a[k] > t && a[k] != 913)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 299, "skipped": "no edited executable definition with a mutant"}
+{"k": 300, "def": "m23::clamp_1", "mutant": 9, "mutants": 12, "site": "0 - 351 -> 0 + 351", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 301, "def": "m22::clamp_1", "mutant": 3, "mutants": 12, "site": "133 -> 134", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 302, "def": "m34::halve_9", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 303, "def": "m26::count_above_10", "mutant": 7, "mutants": 16, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 304, "def": "m10::mix_6", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 305, "def": "m5::abs_17", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 306, "skipped": "no edited executable definition with a mutant"}
+{"k": 307, "def": "m26::shift_9", "mutant": 5, "mutants": 7, "site": "x + 718 -> x - 718", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 308, "def": "m17::clamp_19", "mutant": 5, "mutants": 12, "site": "x < 0 - 336 -> x <= 0 - 336", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 309, "def": "m39::abs_5", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 310, "def": "m14::shift_5", "mutant": 0, "mutants": 7, "site": "x > 520 -> !(x > 520)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 311, "def": "m34::abs_1", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 312, "def": "m29::clamp_16", "mutant": 7, "mutants": 12, "site": "0 - 420 -> 1 - 420", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 313, "def": "m13::clamp_1", "mutant": 1, "mutants": 12, "site": "x > 879 -> x >= 879", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 314, "def": "m43::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 315, "def": "m13::clamp_1", "mutant": 11, "mutants": 12, "site": "0 - 273 -> 0 - 274", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 316, "def": "m26::abs_16", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 317, "def": "m14::abs_16", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 318, "def": "m7::clamp_1", "mutant": 4, "mutants": 12, "site": "x < 0 - 548 -> !(x < 0 - 548)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 319, "def": "m21::shift_17", "mutant": 0, "mutants": 7, "site": "x > 414 -> !(x > 414)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 320, "def": "m24::clamp_15", "mutant": 6, "mutants": 12, "site": "0 - 853 -> 0 + 853", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 321, "def": "m8::clamp_5", "mutant": 8, "mutants": 12, "site": "0 - 735 -> 0 - 736", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 322, "skipped": "no edited executable definition with a mutant"}
+{"k": 323, "def": "m38::shift_16", "mutant": 5, "mutants": 7, "site": "x + 176 -> x - 176", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 324, "def": "m45::mix_2", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 325, "def": "m31::abs_9", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 326, "def": "m27::clamp_15", "mutant": 3, "mutants": 12, "site": "679 -> 680", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 327, "skipped": "no edited executable definition with a mutant"}
+{"k": 328, "def": "m4::abs_1", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 329, "def": "m47::shift_5", "mutant": 1, "mutants": 7, "site": "x > 38 -> x >= 38", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 330, "def": "m36::clamp_18", "mutant": 6, "mutants": 12, "site": "0 - 423 -> 0 + 423", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 331, "def": "m35::abs_18", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 332, "def": "m19::shift_18", "mutant": 3, "mutants": 7, "site": "x - 160 -> x + 160", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 333, "def": "m27::clamp_5", "mutant": 11, "mutants": 12, "site": "0 - 533 -> 0 - 534", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 334, "def": "m19::shift_18", "mutant": 0, "mutants": 7, "site": "x > 61 -> !(x > 61)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 335, "def": "m27::clamp_15", "mutant": 7, "mutants": 12, "site": "0 - 679 -> 1 - 679", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 336, "def": "m49::count_above_10", "mutant": 3, "mutants": 16, "site": "a[k] > t && a[k] != 722 -> !(a[k] > t && a[k] != 722)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 337, "def": "m25::shift_9", "mutant": 4, "mutants": 7, "site": "x - 11 -> x - 12", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 338, "def": "m39::abs_15", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 339, "def": "m34::clamp_16", "mutant": 5, "mutants": 12, "site": "x < 0 - 610 -> x <= 0 - 610", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 340, "def": "m19::shift_18", "mutant": 4, "mutants": 7, "site": "x - 61 -> x - 62", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 341, "def": "m3::mix_4", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 342, "def": "m30::mix_7", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 343, "def": "m15::mix_6", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 344, "def": "m29::clamp_16", "mutant": 9, "mutants": 12, "site": "0 - 420 -> 0 + 420", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 345, "def": "m15::clamp_17", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 346, "def": "m40::shift_1", "mutant": 5, "mutants": 7, "site": "x + 992 -> x - 992", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 347, "def": "m44::clamp_9", "mutant": 8, "mutants": 12, "site": "0 - 896 -> 0 - 897", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 348, "def": "m32::shift_17", "mutant": 6, "mutants": 7, "site": "x + 379 -> x + 380", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 349, "def": "m24::clamp_5", "mutant": 3, "mutants": 12, "site": "244 -> 245", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 350, "skipped": "no edited executable definition with a mutant"}
+{"k": 351, "skipped": "no edited executable definition with a mutant"}
+{"k": 352, "def": "m37::count_above_10", "mutant": 10, "mutants": 16, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 353, "skipped": "no edited executable definition with a mutant"}
+{"k": 354, "def": "m47::shift_9", "mutant": 6, "mutants": 7, "site": "x + 187 -> x + 188", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 355, "def": "m43::clamp_18", "mutant": 0, "mutants": 12, "site": "x > 977 -> !(x > 977)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 356, "def": "m41::count_above_11", "mutant": 8, "mutants": 16, "site": "a[k] != 610 -> a[k] == 610", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 357, "def": "m22::abs_17", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 358, "def": "m37::mix_7", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 359, "def": "m44::shift_5", "mutant": 2, "mutants": 7, "site": "x > 487 -> x > 488", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 360, "def": "m19::shift_18", "mutant": 3, "mutants": 7, "site": "x - 61 -> x + 61", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 361, "def": "m25::abs_17", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 362, "def": "m7::clamp_17", "mutant": 7, "mutants": 12, "site": "0 - 194 -> 1 - 194", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 363, "skipped": "no edited executable definition with a mutant"}
+{"k": 364, "skipped": "no edited executable definition with a mutant"}
+{"k": 365, "skipped": "no edited executable definition with a mutant"}
+{"k": 366, "def": "m1::count_above_9", "mutant": 9, "mutants": 16, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 367, "def": "m5::abs_17", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 368, "def": "m14::shift_17", "mutant": 4, "mutants": 7, "site": "x - 182 -> x - 183", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 369, "def": "m32::shift_17", "mutant": 3, "mutants": 7, "site": "x - 379 -> x + 379", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 370, "def": "m24::abs_1", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 371, "def": "m36::peak_11", "mutant": 5, "mutants": 9, "site": "v > m -> !(v > m)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 372, "def": "m17::halve_20", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 373, "def": "m29::clamp_16", "mutant": 1, "mutants": 12, "site": "x > 420 -> x >= 420", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 374, "def": "m44::clamp_16", "mutant": 0, "mutants": 12, "site": "x > 162 -> !(x > 162)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 375, "def": "m11::abs_9", "mutant": 1, "mutants": 7, "site": "x > 771 -> x >= 771", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 376, "def": "m1::remap_12", "mutant": 2, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 377, "def": "m35::abs_16", "mutant": 5, "mutants": 7, "site": "x + 552 -> x - 552", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 378, "def": "m4::mix_4", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 379, "skipped": "no edited executable definition with a mutant"}
+{"k": 380, "def": "m26::shift_5", "mutant": 3, "mutants": 7, "site": "x - 511 -> x + 511", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 381, "skipped": "no edited executable definition with a mutant"}
+{"k": 382, "def": "m1::count_above_9", "mutant": 3, "mutants": 16, "site": "a[k] > t && a[k] != 163 -> !(a[k] > t && a[k] != 163)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 383, "def": "m45::peak_10", "mutant": 7, "mutants": 9, "site": "k + 1 -> k - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 384, "def": "m6::mix_6", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 385, "def": "m12::clamp_18", "mutant": 8, "mutants": 12, "site": "0 - 59 -> 0 - 60", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 386, "def": "m33::clamp_5", "mutant": 8, "mutants": 12, "site": "0 - 130 -> 0 - 131", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 387, "def": "m32::clamp_15", "mutant": 9, "mutants": 12, "site": "0 - 325 -> 0 + 325", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 388, "skipped": "no edited executable definition with a mutant"}
+{"k": 389, "def": "m3::clamp_9", "mutant": 8, "mutants": 12, "site": "0 - 110 -> 0 - 111", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 390, "def": "m4::abs_5", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 391, "def": "m5::halve_5", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 392, "def": "m39::count_above_9", "mutant": 15, "mutants": 16, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 393, "def": "m38::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 394, "def": "m8::abs_1", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 395, "def": "m19::shift_18", "mutant": 0, "mutants": 7, "site": "x > 61 -> !(x > 61)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 396, "def": "m18::mix_6", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 397, "def": "m10::halve_17", "mutant": 0, "mutants": 7, "site": "x > 39 -> !(x > 39)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 398, "skipped": "no edited executable definition with a mutant"}
+{"k": 399, "def": "m49::shift_21", "mutant": 1, "mutants": 7, "site": "x > 764 -> x >= 764", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 400, "def": "m29::shift_15", "mutant": 2, "mutants": 7, "site": "x > 563 -> x > 564", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 401, "def": "m44::shift_5", "mutant": 3, "mutants": 7, "site": "x - 487 -> x + 487", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 402, "skipped": "no edited executable definition with a mutant"}
+{"k": 403, "def": "m46::clamp_9", "mutant": 7, "mutants": 12, "site": "0 - 785 -> 1 - 785", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 404, "def": "m33::shift_1", "mutant": 0, "mutants": 7, "site": "x > 583 -> !(x > 583)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 405, "def": "m41::abs_9", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 406, "def": "m31::abs_9", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 407, "skipped": "no edited executable definition with a mutant"}
+{"k": 408, "def": "m24::clamp_5", "mutant": 3, "mutants": 12, "site": "251 -> 252", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 409, "def": "m45::clamp_16", "mutant": 2, "mutants": 12, "site": "x > 935 -> x > 936", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 410, "skipped": "no edited executable definition with a mutant"}
+{"k": 411, "def": "m34::abs_1", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 412, "skipped": "no edited executable definition with a mutant"}
+{"k": 413, "def": "m18::halve_19", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 414, "def": "m14::abs_16", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 415, "def": "m0::clamp_5", "mutant": 0, "mutants": 12, "site": "x > 108 -> !(x > 108)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 416, "def": "m17::mix_8", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 417, "def": "m17::abs_21", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 418, "def": "m17::halve_22", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 419, "skipped": "no edited executable definition with a mutant"}
+{"k": 420, "def": "m25::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 421, "def": "m29::clamp_16", "mutant": 3, "mutants": 12, "site": "90 -> 91", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 422, "def": "m14::mix_4", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 423, "def": "m47::mix_6", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 424, "skipped": "no edited executable definition with a mutant"}
+{"k": 425, "def": "m45::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 426, "def": "m26::shift_5", "mutant": 6, "mutants": 7, "site": "x + 511 -> x + 512", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 427, "def": "m6::abs_9", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 428, "def": "m35::mix_4", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 429, "def": "m38::remap_13", "mutant": 4, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 430, "def": "m11::mix_3", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 431, "def": "m12::halve_1", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 432, "skipped": "no edited executable definition with a mutant"}
+{"k": 433, "skipped": "no edited executable definition with a mutant"}
+{"k": 434, "def": "m45::mix_8", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 435, "def": "m37::clamp_19", "mutant": 5, "mutants": 7, "site": "x + 342 -> x - 342", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 436, "def": "m39::abs_5", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 437, "def": "m36::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 438, "def": "m30::shift_9", "mutant": 2, "mutants": 7, "site": "x > 486 -> x > 487", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 439, "def": "m6::abs_1", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 440, "def": "m8::clamp_5", "mutant": 10, "mutants": 12, "site": "0 - 735 -> 1 - 735", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 441, "def": "m40::shift_1", "mutant": 5, "mutants": 7, "site": "x + 992 -> x - 992", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 442, "def": "m28::shift_1", "mutant": 4, "mutants": 7, "site": "x - 370 -> x - 371", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 443, "def": "m43::abs_19", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 444, "def": "m6::shift_16", "mutant": 2, "mutants": 7, "site": "x > 148 -> x > 149", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 445, "def": "m24::clamp_15", "mutant": 4, "mutants": 12, "site": "x < 0 - 853 -> !(x < 0 - 853)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 446, "def": "m40::halve_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 447, "def": "m29::abs_18", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 448, "def": "m25::abs_17", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 449, "def": "m17::abs_21", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 450, "def": "m7::clamp_9", "mutant": 0, "mutants": 12, "site": "x > 438 -> !(x > 438)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 451, "def": "m38::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 452, "def": "m2::abs_20", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 453, "skipped": "no edited executable definition with a mutant"}
+{"k": 454, "def": "m23::clamp_1", "mutant": 3, "mutants": 12, "site": "351 -> 352", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 455, "def": "m34::clamp_16", "mutant": 3, "mutants": 12, "site": "610 -> 611", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 456, "def": "m48::clamp_15", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 457, "def": "m9::clamp_9", "mutant": 2, "mutants": 12, "site": "x > 477 -> x > 478", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 458, "def": "m27::abs_1", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 459, "def": "m42::count_above_10", "mutant": 1, "mutants": 16, "site": "0 -> 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 460, "def": "m49::shift_1", "mutant": 6, "mutants": 7, "site": "x + 533 -> x + 534", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 461, "skipped": "no edited executable definition with a mutant"}
+{"k": 462, "def": "m40::shift_1", "mutant": 2, "mutants": 7, "site": "x > 992 -> x > 993", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 463, "def": "m22::clamp_1", "mutant": 0, "mutants": 12, "site": "x > 133 -> !(x > 133)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 464, "def": "m46::shift_5", "mutant": 5, "mutants": 7, "site": "x + 919 -> x - 919", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 465, "def": "m30::abs_1", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 466, "skipped": "no edited executable definition with a mutant"}
+{"k": 467, "def": "m49::clamp_17", "mutant": 0, "mutants": 12, "site": "x > 318 -> !(x > 318)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 468, "def": "m26::shift_5", "mutant": 4, "mutants": 7, "site": "x - 412 -> x - 413", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 469, "skipped": "no edited executable definition with a mutant"}
+{"k": 470, "def": "m36::mix_3", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 471, "def": "m32::clamp_15", "mutant": 11, "mutants": 12, "site": "0 - 325 -> 0 - 326", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 472, "skipped": "no edited executable definition with a mutant"}
+{"k": 473, "def": "m10::clamp_18", "mutant": 11, "mutants": 12, "site": "0 - 391 -> 0 - 392", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 474, "def": "m37::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 475, "def": "m19::shift_18", "mutant": 4, "mutants": 7, "site": "x - 61 -> x - 62", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 476, "def": "m41::clamp_1", "mutant": 2, "mutants": 12, "site": "x > 820 -> x > 821", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 477, "def": "m33::clamp_5", "mutant": 4, "mutants": 12, "site": "x < 0 - 26 -> !(x < 0 - 26)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 478, "def": "m0::clamp_1", "mutant": 10, "mutants": 12, "site": "0 - 276 -> 1 - 276", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 479, "def": "m19::shift_18", "mutant": 4, "mutants": 7, "site": "x - 61 -> x - 62", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 480, "skipped": "no edited executable definition with a mutant"}
+{"k": 481, "def": "m32::shift_17", "mutant": 2, "mutants": 7, "site": "x > 379 -> x > 380", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 482, "skipped": "no edited executable definition with a mutant"}
+{"k": 483, "def": "m0::mix_4", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 484, "def": "m26::shift_5", "mutant": 3, "mutants": 7, "site": "x - 412 -> x + 412", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 485, "def": "m36::clamp_19", "mutant": 11, "mutants": 12, "site": "0 - 377 -> 0 - 378", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 486, "def": "m6::count_above_10", "mutant": 3, "mutants": 16, "site": "a[k] > t && a[k] != 864 -> !(a[k] > t && a[k] != 864)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 487, "def": "m33::shift_18", "mutant": 6, "mutants": 7, "site": "x + 109 -> x + 110", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 488, "skipped": "no edited executable definition with a mutant"}
+{"k": 489, "def": "m41::peak_12", "mutant": 7, "mutants": 9, "site": "k + 1 -> k - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 490, "def": "m22::shift_18", "mutant": 5, "mutants": 7, "site": "x + 257 -> x - 257", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 491, "def": "m42::clamp_5", "mutant": 2, "mutants": 12, "site": "x > 116 -> x > 117", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 492, "def": "m32::abs_5", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 493, "def": "m44::clamp_9", "mutant": 6, "mutants": 12, "site": "0 - 896 -> 0 + 896", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 494, "def": "m32::shift_17", "mutant": 2, "mutants": 7, "site": "x > 379 -> x > 380", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 495, "def": "m12::clamp_19", "mutant": 7, "mutants": 12, "site": "0 - 249 -> 1 - 249", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 496, "def": "m22::halve_16", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 497, "def": "m40::shift_1", "mutant": 1, "mutants": 7, "site": "x > 992 -> x >= 992", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 498, "def": "m36::halve_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 499, "skipped": "no edited executable definition with a mutant"}
+{"k": 500, "def": "m8::shift_9", "mutant": 5, "mutants": 7, "site": "x + 904 -> x - 904", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 501, "def": "m0::clamp_1", "mutant": 7, "mutants": 12, "site": "0 - 276 -> 1 - 276", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 502, "def": "m10::shift_19", "mutant": 3, "mutants": 7, "site": "x - 512 -> x + 512", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 503, "def": "m23::clamp_1", "mutant": 3, "mutants": 12, "site": "351 -> 352", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 504, "def": "m15::shift_20", "mutant": 3, "mutants": 7, "site": "x - 106 -> x + 106", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 505, "def": "m27::clamp_5", "mutant": 4, "mutants": 12, "site": "x < 0 - 515 -> !(x < 0 - 515)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 506, "def": "m15::clamp_1", "mutant": 11, "mutants": 12, "site": "0 - 389 -> 0 - 390", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 507, "def": "m18::remap_13", "mutant": 2, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 508, "def": "m3::halve_1", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 509, "def": "m20::clamp_1", "mutant": 3, "mutants": 12, "site": "31 -> 32", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 510, "def": "m38::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 511, "def": "m44::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 512, "def": "m19::abs_19", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 513, "def": "m24::clamp_15", "mutant": 10, "mutants": 12, "site": "0 - 853 -> 1 - 853", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 514, "def": "m49::mix_7", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 515, "def": "m26::shift_9", "mutant": 1, "mutants": 7, "site": "x > 718 -> x >= 718", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 516, "def": "m37::abs_16", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 517, "def": "m8::peak_11", "mutant": 3, "mutants": 9, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 518, "def": "m5::mix_3", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 519, "def": "m26::peak_11", "mutant": 0, "mutants": 9, "site": "897 -> 898", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 520, "def": "m37::count_above_10", "mutant": 8, "mutants": 16, "site": "a[k] != 776 -> a[k] == 776", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 521, "def": "m42::clamp_5", "mutant": 8, "mutants": 12, "site": "0 - 83 -> 0 - 84", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 522, "def": "m27::shift_16", "mutant": 5, "mutants": 7, "site": "x + 515 -> x - 515", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 523, "def": "m2::shift_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 524, "def": "m30::shift_9", "mutant": 5, "mutants": 7, "site": "x + 66 -> x - 66", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 525, "def": "m45::mix_3", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 526, "def": "m9::abs_20", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 527, "def": "m40::shift_1", "mutant": 6, "mutants": 7, "site": "x + 992 -> x + 993", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 528, "def": "m43::clamp_1", "mutant": 5, "mutants": 12, "site": "x < 0 - 401 -> x <= 0 - 401", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 529, "def": "m38::mix_2", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 530, "def": "m29::clamp_17", "mutant": 10, "mutants": 12, "site": "0 - 654 -> 1 - 654", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 531, "def": "m10::halve_17", "mutant": 3, "mutants": 7, "site": "x - 39 -> x + 39", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 532, "def": "m41::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 533, "def": "m8::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 534, "def": "m2::mix_8", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 535, "def": "m0::halve_16", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 536, "def": "m44::count_above_10", "mutant": 13, "mutants": 16, "site": "c + 1 -> c + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 537, "skipped": "no edited executable definition with a mutant"}
+{"k": 538, "def": "m0::abs_17", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 539, "def": "m38::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 540, "def": "m39::clamp_16", "mutant": 3, "mutants": 12, "site": "158 -> 159", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 541, "def": "m43::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 542, "def": "m18::abs_20", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 543, "def": "m36::mix_2", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 544, "def": "m31::shift_1", "mutant": 6, "mutants": 7, "site": "x + 415 -> x + 416", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 545, "skipped": "no edited executable definition with a mutant"}
+{"k": 546, "def": "m34::clamp_16", "mutant": 10, "mutants": 12, "site": "0 - 610 -> 1 - 610", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 547, "skipped": "no edited executable definition with a mutant"}
+{"k": 548, "def": "m32::shift_17", "mutant": 2, "mutants": 7, "site": "x > 379 -> x > 380", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 549, "def": "m26::abs_17", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 550, "skipped": "no edited executable definition with a mutant"}
+{"k": 551, "def": "m9::shift_21", "mutant": 0, "mutants": 7, "site": "x > 718 -> !(x > 718)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 552, "def": "m42::peak_11", "mutant": 0, "mutants": 9, "site": "758 -> 759", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 553, "def": "m25::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 554, "def": "m13::clamp_1", "mutant": 7, "mutants": 12, "site": "0 - 307 -> 1 - 307", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 555, "def": "m27::clamp_5", "mutant": 6, "mutants": 12, "site": "0 - 108 -> 0 + 108", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 556, "def": "m28::shift_1", "mutant": 1, "mutants": 7, "site": "x > 370 -> x >= 370", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 557, "def": "m14::shift_5", "mutant": 5, "mutants": 7, "site": "x + 520 -> x - 520", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 558, "def": "m46::shift_5", "mutant": 4, "mutants": 7, "site": "x - 919 -> x - 920", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 559, "def": "m33::shift_18", "mutant": 3, "mutants": 7, "site": "x - 109 -> x + 109", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 560, "def": "m2::shift_19", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 561, "def": "m46::shift_5", "mutant": 5, "mutants": 7, "site": "x + 919 -> x - 919", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": false}
+{"k": 562, "def": "m12::halve_20", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 563, "def": "m4::clamp_17", "mutant": 11, "mutants": 12, "site": "0 - 694 -> 0 - 695", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 564, "def": "m37::mix_7", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 565, "def": "m17::peak_12", "mutant": 1, "mutants": 9, "site": "0 -> 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 566, "skipped": "no edited executable definition with a mutant"}
+{"k": 567, "def": "m34::halve_9", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 568, "def": "m4::mix_6", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 569, "def": "m1::clamp_1", "mutant": 9, "mutants": 12, "site": "0 - 819 -> 0 + 819", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 570, "def": "m20::clamp_1", "mutant": 5, "mutants": 12, "site": "x < 0 - 18 -> x <= 0 - 18", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 571, "def": "m14::abs_16", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 572, "def": "m20::shift_5", "mutant": 0, "mutants": 7, "site": "x > 582 -> !(x > 582)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 573, "def": "m17::halve_20", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 574, "def": "m6::abs_9", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 575, "skipped": "no edited executable definition with a mutant"}
+{"k": 576, "def": "m21::shift_18", "mutant": 2, "mutants": 7, "site": "x > 699 -> x > 700", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 577, "def": "m13::remap_13", "mutant": 3, "mutants": 8, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 578, "def": "m34::halve_5", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 579, "def": "m41::abs_9", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 580, "def": "m25::remap_13", "mutant": 7, "mutants": 8, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 581, "def": "m3::remap_13", "mutant": 7, "mutants": 8, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 582, "def": "m18::abs_20", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 583, "def": "m47::shift_9", "mutant": 6, "mutants": 7, "site": "x + 187 -> x + 188", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 584, "def": "m11::abs_9", "mutant": 1, "mutants": 7, "site": "x > 771 -> x >= 771", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 585, "skipped": "no edited executable definition with a mutant"}
+{"k": 586, "def": "m26::shift_9", "mutant": 2, "mutants": 7, "site": "x > 564 -> x > 565", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 587, "def": "m7::clamp_1", "mutant": 1, "mutants": 12, "site": "x > 548 -> x >= 548", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 588, "def": "m17::mix_2", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 589, "def": "m36::mix_8", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 590, "def": "m1::clamp_1", "mutant": 8, "mutants": 12, "site": "0 - 819 -> 0 - 820", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 591, "def": "m40::shift_1", "mutant": 3, "mutants": 7, "site": "x - 992 -> x + 992", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 592, "def": "m27::mix_4", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 593, "def": "m31::mix_7", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 594, "def": "m33::clamp_9", "mutant": 6, "mutants": 12, "site": "0 - 531 -> 0 + 531", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 595, "def": "m46::shift_19", "mutant": 1, "mutants": 7, "site": "x > 251 -> x >= 251", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 596, "def": "m18::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 597, "def": "m5::mix_7", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 598, "def": "m11::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 599, "def": "m8::shift_9", "mutant": 5, "mutants": 7, "site": "x + 904 -> x - 904", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 600, "def": "m2::shift_1", "mutant": 6, "mutants": 7, "site": "x + 366 -> x + 367", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 601, "def": "m4::shift_18", "mutant": 2, "mutants": 7, "site": "x > 995 -> x > 996", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 602, "def": "m48::halve_5", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 603, "skipped": "no edited executable definition with a mutant"}
+{"k": 604, "def": "m40::halve_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 605, "def": "m45::clamp_17", "mutant": 4, "mutants": 12, "site": "x < 0 - 141 -> !(x < 0 - 141)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 606, "skipped": "no edited executable definition with a mutant"}
+{"k": 607, "def": "m26::count_above_10", "mutant": 2, "mutants": 16, "site": "k < a.len() -> k <= a.len()", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 608, "def": "m47::mix_7", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 609, "skipped": "no edited executable definition with a mutant"}
+{"k": 610, "def": "m26::shift_5", "mutant": 2, "mutants": 7, "site": "x > 412 -> x > 413", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 611, "def": "m2::abs_18", "mutant": 5, "mutants": 12, "site": "x < 0 - 994 -> x <= 0 - 994", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 612, "def": "m12::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 613, "def": "m3::mix_8", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 614, "def": "m16::shift_5", "mutant": 6, "mutants": 12, "site": "0 - 143 -> 0 + 143", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 615, "skipped": "no edited executable definition with a mutant"}
+{"k": 616, "def": "m24::shift_16", "mutant": 6, "mutants": 7, "site": "x + 624 -> x + 625", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 617, "def": "m21::abs_5", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 618, "skipped": "no edited executable definition with a mutant"}
+{"k": 619, "def": "m19::halve_1", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 620, "def": "m19::remap_12", "mutant": 4, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 621, "def": "m27::clamp_17", "mutant": 4, "mutants": 12, "site": "x < 0 - 504 -> !(x < 0 - 504)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 622, "def": "m33::mix_8", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 623, "def": "m7::clamp_1", "mutant": 6, "mutants": 12, "site": "0 - 548 -> 0 + 548", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 624, "def": "m27::peak_10", "mutant": 4, "mutants": 9, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 625, "def": "m16::mix_4", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 626, "def": "m15::mix_7", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 627, "def": "m22::mix_4", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 628, "def": "m7::clamp_17", "mutant": 11, "mutants": 12, "site": "0 - 67 -> 0 - 68", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 629, "def": "m37::clamp_1", "mutant": 6, "mutants": 12, "site": "0 - 359 -> 0 + 359", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 630, "def": "m2::shift_19", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 631, "def": "m31::abs_9", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 632, "def": "m22::shift_18", "mutant": 2, "mutants": 7, "site": "x > 257 -> x > 258", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 633, "def": "m34::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 634, "skipped": "no edited executable definition with a mutant"}
+{"k": 635, "def": "m48::clamp_18", "mutant": 4, "mutants": 12, "site": "x < 0 - 531 -> !(x < 0 - 531)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 636, "def": "m5::count_above_10", "mutant": 1, "mutants": 16, "site": "0 -> 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 637, "def": "m29::clamp_17", "mutant": 1, "mutants": 12, "site": "x > 654 -> x >= 654", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 638, "def": "m36::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 639, "def": "m20::shift_5", "mutant": 6, "mutants": 7, "site": "x + 582 -> x + 583", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 640, "def": "m43::mix_8", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 641, "def": "m40::count_above_10", "mutant": 2, "mutants": 16, "site": "k < a.len() -> k <= a.len()", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 642, "def": "m7::peak_11", "mutant": 7, "mutants": 9, "site": "k + 1 -> k - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 643, "def": "m22::shift_18", "mutant": 1, "mutants": 7, "site": "x > 257 -> x >= 257", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 644, "def": "m46::shift_19", "mutant": 2, "mutants": 7, "site": "x > 251 -> x > 252", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 645, "def": "m17::abs_24", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 646, "def": "m3::clamp_16", "mutant": 0, "mutants": 12, "site": "x > 237 -> !(x > 237)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 647, "skipped": "no edited executable definition with a mutant"}
+{"k": 648, "def": "m34::halve_9", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 649, "def": "m25::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 650, "def": "m32::shift_18", "mutant": 4, "mutants": 7, "site": "x - 864 -> x - 865", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 651, "def": "m33::clamp_9", "mutant": 10, "mutants": 12, "site": "0 - 531 -> 1 - 531", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 652, "def": "m14::shift_17", "mutant": 1, "mutants": 7, "site": "x > 182 -> x >= 182", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 653, "def": "m2::shift_1", "mutant": 3, "mutants": 7, "site": "x - 366 -> x + 366", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 654, "def": "m13::shift_16", "mutant": 1, "mutants": 7, "site": "x > 274 -> x >= 274", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 655, "def": "m10::mix_7", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 656, "def": "m46::mix_6", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 657, "def": "m36::count_above_10", "mutant": 14, "mutants": 16, "site": "k + 1 -> k - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 658, "def": "m46::shift_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 659, "def": "m16::shift_19", "mutant": 3, "mutants": 7, "site": "x - 59 -> x + 59", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 660, "def": "m27::shift_16", "mutant": 4, "mutants": 7, "site": "x - 515 -> x - 516", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 661, "def": "m28::clamp_17", "mutant": 10, "mutants": 12, "site": "0 - 336 -> 1 - 336", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 662, "def": "m24::abs_1", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 663, "skipped": "no edited executable definition with a mutant"}
+{"k": 664, "def": "m41::abs_20", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 665, "def": "m22::remap_12", "mutant": 5, "mutants": 8, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 666, "def": "m41::halve_21", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 667, "def": "m3::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 668, "skipped": "no edited executable definition with a mutant"}
+{"k": 669, "def": "m20::shift_5", "mutant": 3, "mutants": 7, "site": "x - 582 -> x + 582", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 670, "def": "m45::clamp_17", "mutant": 2, "mutants": 12, "site": "x > 141 -> x > 142", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 671, "def": "m46::shift_19", "mutant": 3, "mutants": 7, "site": "x - 251 -> x + 251", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 672, "skipped": "no edited executable definition with a mutant"}
+{"k": 673, "def": "m45::clamp_18", "mutant": 3, "mutants": 12, "site": "554 -> 555", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 674, "def": "m20::remap_12", "mutant": 5, "mutants": 8, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 675, "def": "m22::abs_5", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 676, "def": "m6::clamp_18", "mutant": 3, "mutants": 12, "site": "195 -> 196", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 677, "def": "m39::shift_18", "mutant": 4, "mutants": 7, "site": "x - 26 -> x - 27", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 678, "def": "m1::clamp_1", "mutant": 7, "mutants": 12, "site": "0 - 819 -> 1 - 819", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 679, "def": "m8::clamp_5", "mutant": 0, "mutants": 12, "site": "x > 735 -> !(x > 735)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 680, "def": "m1::shift_5", "mutant": 4, "mutants": 7, "site": "x - 159 -> x - 160", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 681, "skipped": "no edited executable definition with a mutant"}
+{"k": 682, "def": "m49::clamp_9", "mutant": 5, "mutants": 12, "site": "x < 0 - 373 -> x <= 0 - 373", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 683, "def": "m22::shift_19", "mutant": 4, "mutants": 7, "site": "x - 629 -> x - 630", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 684, "def": "m9::shift_18", "mutant": 2, "mutants": 7, "site": "x > 36 -> x > 37", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 685, "def": "m32::shift_17", "mutant": 3, "mutants": 7, "site": "x - 379 -> x + 379", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 686, "skipped": "no edited executable definition with a mutant"}
+{"k": 687, "def": "m31::shift_17", "mutant": 5, "mutants": 7, "site": "x + 723 -> x - 723", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 688, "def": "m5::mix_4", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 689, "def": "m39::abs_19", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 690, "def": "m15::shift_18", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 691, "def": "m40::count_above_10", "mutant": 13, "mutants": 16, "site": "c + 1 -> c + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 692, "def": "m46::mix_7", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 693, "def": "m29::abs_19", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 694, "def": "m23::clamp_18", "mutant": 11, "mutants": 12, "site": "0 - 830 -> 0 - 831", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 695, "def": "m13::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 696, "def": "m15::clamp_19", "mutant": 7, "mutants": 12, "site": "0 - 740 -> 1 - 740", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 697, "def": "m25::clamp_5", "mutant": 10, "mutants": 12, "site": "0 - 807 -> 1 - 807", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 698, "def": "m22::shift_19", "mutant": 5, "mutants": 12, "site": "x < 0 - 110 -> x <= 0 - 110", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 699, "def": "m14::shift_17", "mutant": 4, "mutants": 7, "site": "x - 182 -> x - 183", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 700, "def": "m33::shift_1", "mutant": 2, "mutants": 7, "site": "x > 560 -> x > 561", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 701, "def": "m19::shift_18", "mutant": 0, "mutants": 7, "site": "x > 61 -> !(x > 61)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": false}
+{"k": 702, "def": "m20::abs_15", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 703, "def": "m44::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 704, "def": "m42::clamp_16", "mutant": 7, "mutants": 12, "site": "0 - 917 -> 1 - 917", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 705, "def": "m19::halve_16", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 706, "skipped": "no edited executable definition with a mutant"}
+{"k": 707, "def": "m8::clamp_5", "mutant": 9, "mutants": 12, "site": "0 - 735 -> 0 + 735", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 708, "def": "m27::abs_18", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 709, "def": "m39::clamp_16", "mutant": 10, "mutants": 12, "site": "0 - 74 -> 1 - 74", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 710, "def": "m32::abs_16", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 711, "skipped": "no edited executable definition with a mutant"}
+{"k": 712, "skipped": "no edited executable definition with a mutant"}
+{"k": 713, "def": "m38::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 714, "def": "m20::abs_15", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 715, "def": "m30::clamp_5", "mutant": 10, "mutants": 12, "site": "0 - 727 -> 1 - 727", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 716, "def": "m19::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 717, "def": "m38::halve_18", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 718, "def": "m36::abs_5", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 719, "def": "m30::shift_9", "mutant": 6, "mutants": 7, "site": "x + 66 -> x + 67", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 720, "def": "m30::clamp_16", "mutant": 8, "mutants": 12, "site": "0 - 258 -> 0 - 259", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 721, "def": "m46::shift_20", "mutant": 5, "mutants": 7, "site": "x + 785 -> x - 785", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 722, "def": "m11::halve_5", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 723, "skipped": "no edited executable definition with a mutant"}
+{"k": 724, "def": "m44::clamp_9", "mutant": 2, "mutants": 12, "site": "x > 896 -> x > 897", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 725, "def": "m43::abs_20", "mutant": 10, "mutants": 12, "site": "0 - 669 -> 1 - 669", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 726, "def": "m18::halve_19", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 727, "def": "m8::abs_1", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 728, "def": "m6::abs_17", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 729, "def": "m1::shift_5", "mutant": 4, "mutants": 7, "site": "x - 159 -> x - 160", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 730, "def": "m48::shift_20", "mutant": 5, "mutants": 7, "site": "x + 917 -> x - 917", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 731, "def": "m23::halve_20", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 732, "def": "m8::shift_18", "mutant": 1, "mutants": 7, "site": "x > 856 -> x >= 856", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 733, "def": "m7::halve_5", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 734, "def": "m10::abs_15", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 735, "def": "m16::clamp_20", "mutant": 10, "mutants": 12, "site": "0 - 226 -> 1 - 226", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 736, "def": "m33::clamp_5", "mutant": 7, "mutants": 12, "site": "0 - 105 -> 1 - 105", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 737, "def": "m35::abs_16", "mutant": 0, "mutants": 7, "site": "x > 552 -> !(x > 552)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 738, "def": "m28::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 739, "def": "m15::remap_13", "mutant": 1, "mutants": 8, "site": "k < a.len() -> k <= a.len()", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 740, "def": "m14::shift_5", "mutant": 2, "mutants": 7, "site": "x > 42 -> x > 43", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 741, "def": "m30::clamp_5", "mutant": 9, "mutants": 12, "site": "0 - 727 -> 0 + 727", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 742, "def": "m4::mix_7", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 743, "def": "m38::halve_1", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 744, "skipped": "no edited executable definition with a mutant"}
+{"k": 745, "def": "m8::shift_18", "mutant": 2, "mutants": 7, "site": "x > 457 -> x > 458", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 746, "def": "m48::clamp_15", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 747, "skipped": "no edited executable definition with a mutant"}
+{"k": 748, "skipped": "no edited executable definition with a mutant"}
+{"k": 749, "def": "m48::halve_5", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 750, "def": "m15::halve_21", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 751, "def": "m1::clamp_15", "mutant": 7, "mutants": 12, "site": "0 - 714 -> 1 - 714", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 752, "def": "m41::clamp_1", "mutant": 8, "mutants": 12, "site": "0 - 820 -> 0 - 821", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 753, "def": "m34::shift_17", "mutant": 0, "mutants": 7, "site": "x > 32 -> !(x > 32)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 754, "def": "m5::clamp_18", "mutant": 6, "mutants": 12, "site": "0 - 756 -> 0 + 756", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 755, "def": "m27::abs_18", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 756, "def": "m0::clamp_1", "mutant": 5, "mutants": 12, "site": "x < 0 - 276 -> x <= 0 - 276", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 757, "def": "m16::count_above_11", "mutant": 9, "mutants": 16, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 758, "skipped": "no edited executable definition with a mutant"}
+{"k": 759, "def": "m28::halve_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 760, "def": "m15::remap_13", "mutant": 6, "mutants": 8, "site": "k + 1 -> k - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 761, "def": "m1::clamp_16", "mutant": 1, "mutants": 12, "site": "x > 841 -> x >= 841", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 762, "def": "m17::halve_23", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 763, "def": "m48::halve_21", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 764, "def": "m9::clamp_9", "mutant": 3, "mutants": 12, "site": "477 -> 478", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 765, "def": "m16::halve_9", "mutant": 5, "mutants": 7, "site": "x + 526 -> x - 526", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 766, "def": "m18::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 767, "def": "m3::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 768, "def": "m24::clamp_5", "mutant": 2, "mutants": 12, "site": "x > 251 -> x > 252", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 769, "def": "m2::count_above_10", "mutant": 9, "mutants": 16, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 770, "def": "m19::count_above_9", "mutant": 9, "mutants": 16, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 771, "skipped": "no edited executable definition with a mutant"}
+{"k": 772, "def": "m44::shift_18", "mutant": 0, "mutants": 7, "site": "x > 376 -> !(x > 376)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 773, "def": "m11::abs_18", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 774, "def": "m30::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 775, "def": "m4::count_above_9", "mutant": 11, "mutants": 16, "site": "a[k] != 406 -> a[k] != 407", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 776, "skipped": "no edited executable definition with a mutant"}
+{"k": 777, "def": "m44::abs_19", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 778, "def": "m45::abs_1", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 779, "def": "m22::halve_16", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 780, "skipped": "no edited executable definition with a mutant"}
+{"k": 781, "def": "m33::clamp_9", "mutant": 7, "mutants": 12, "site": "0 - 531 -> 1 - 531", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 782, "skipped": "no edited executable definition with a mutant"}
+{"k": 783, "skipped": "no edited executable definition with a mutant"}
+{"k": 784, "def": "m21::shift_18", "mutant": 4, "mutants": 7, "site": "x - 699 -> x - 700", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 785, "def": "m44::peak_11", "mutant": 8, "mutants": 9, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 786, "def": "m13::abs_9", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 787, "def": "m25::halve_18", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 788, "def": "m14::abs_18", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 789, "def": "m46::clamp_21", "mutant": 6, "mutants": 12, "site": "0 - 740 -> 0 + 740", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 790, "def": "m12::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 791, "def": "m45::abs_1", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 792, "def": "m37::mix_7", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 793, "def": "m11::mix_7", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 794, "def": "m18::mix_7", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 795, "def": "m30::shift_9", "mutant": 4, "mutants": 7, "site": "x - 66 -> x - 67", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 796, "def": "m22::shift_19", "mutant": 11, "mutants": 12, "site": "0 - 974 -> 0 - 975", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 797, "def": "m33::shift_18", "mutant": 4, "mutants": 7, "site": "x - 109 -> x - 110", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 798, "def": "m4::clamp_17", "mutant": 4, "mutants": 12, "site": "x < 0 - 694 -> !(x < 0 - 694)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 799, "def": "m16::mix_8", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 800, "def": "m7::shift_19", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 801, "def": "m26::abs_17", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 802, "skipped": "no edited executable definition with a mutant"}
+{"k": 803, "def": "m7::clamp_17", "mutant": 11, "mutants": 12, "site": "0 - 97 -> 0 - 98", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 804, "skipped": "no edited executable definition with a mutant"}
+{"k": 805, "def": "m40::halve_16", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 806, "skipped": "no edited executable definition with a mutant"}
+{"k": 807, "def": "m36::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 808, "skipped": "no edited executable definition with a mutant"}
+{"k": 809, "skipped": "no edited executable definition with a mutant"}
+{"k": 810, "def": "m47::shift_9", "mutant": 2, "mutants": 7, "site": "x > 187 -> x > 188", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 811, "def": "m48::count_above_9", "mutant": 2, "mutants": 16, "site": "k < a.len() -> k <= a.len()", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 812, "def": "m29::count_above_9", "mutant": 4, "mutants": 16, "site": "a[k] > t && a[k] != 999 -> a[k] > t || a[k] != 999", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 813, "def": "m11::mix_10", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 814, "def": "m10::peak_10", "mutant": 6, "mutants": 9, "site": "v > m -> v >= m", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 815, "def": "m48::shift_22", "mutant": 4, "mutants": 7, "site": "x - 524 -> x - 525", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 816, "skipped": "no edited executable definition with a mutant"}
+{"k": 817, "def": "m28::shift_1", "mutant": 5, "mutants": 7, "site": "x + 370 -> x - 370", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 818, "def": "m22::shift_18", "mutant": 0, "mutants": 7, "site": "x > 257 -> !(x > 257)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": false}
+{"k": 819, "def": "m13::clamp_1", "mutant": 2, "mutants": 12, "site": "x > 307 -> x > 308", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 820, "def": "m46::peak_12", "mutant": 8, "mutants": 9, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 821, "def": "m5::peak_11", "mutant": 8, "mutants": 9, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 822, "def": "m13::shift_16", "mutant": 0, "mutants": 7, "site": "x > 274 -> !(x > 274)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 823, "def": "m31::shift_17", "mutant": 0, "mutants": 7, "site": "x > 293 -> !(x > 293)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 824, "def": "m43::abs_19", "mutant": 7, "mutants": 12, "site": "0 - 482 -> 1 - 482", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 825, "def": "m4::abs_5", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 826, "def": "m10::clamp_18", "mutant": 6, "mutants": 12, "site": "0 - 391 -> 0 + 391", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 827, "def": "m40::clamp_17", "mutant": 5, "mutants": 12, "site": "x < 0 - 441 -> x <= 0 - 441", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 828, "skipped": "no edited executable definition with a mutant"}
+{"k": 829, "skipped": "no edited executable definition with a mutant"}
+{"k": 830, "def": "m4::clamp_17", "mutant": 9, "mutants": 12, "site": "0 - 694 -> 0 + 694", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 831, "def": "m22::clamp_1", "mutant": 2, "mutants": 12, "site": "x > 130 -> x > 131", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 832, "def": "m32::clamp_15", "mutant": 11, "mutants": 12, "site": "0 - 325 -> 0 - 326", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 833, "def": "m24::abs_1", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 834, "def": "m12::shift_21", "mutant": 0, "mutants": 7, "site": "x > 225 -> !(x > 225)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 835, "def": "m41::abs_22", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 836, "def": "m14::shift_19", "mutant": 2, "mutants": 7, "site": "x > 684 -> x > 685", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 837, "def": "m28::halve_18", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 838, "def": "m43::clamp_5", "mutant": 11, "mutants": 12, "site": "0 - 487 -> 0 - 488", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 839, "def": "m44::shift_5", "mutant": 6, "mutants": 7, "site": "x + 487 -> x + 488", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 840, "def": "m37::shift_22", "mutant": 5, "mutants": 7, "site": "x + 476 -> x - 476", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 841, "def": "m16::clamp_20", "mutant": 11, "mutants": 12, "site": "0 - 226 -> 0 - 227", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 842, "def": "m40::halve_16", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 843, "def": "m48::clamp_23", "mutant": 1, "mutants": 12, "site": "x > 427 -> x >= 427", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 844, "def": "m3::clamp_9", "mutant": 3, "mutants": 12, "site": "177 -> 178", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 845, "def": "m22::shift_19", "mutant": 9, "mutants": 12, "site": "0 - 974 -> 0 + 974", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 846, "def": "m19::abs_19", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 847, "def": "m33::shift_18", "mutant": 5, "mutants": 7, "site": "x + 109 -> x - 109", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 848, "def": "m48::halve_19", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 849, "def": "m45::clamp_19", "mutant": 8, "mutants": 12, "site": "0 - 743 -> 0 - 744", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 850, "def": "m38::shift_9", "mutant": 0, "mutants": 7, "site": "x > 340 -> !(x > 340)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 851, "def": "m45::clamp_18", "mutant": 9, "mutants": 12, "site": "0 - 554 -> 0 + 554", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 852, "def": "m7::shift_20", "mutant": 1, "mutants": 7, "site": "x > 473 -> x >= 473", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 853, "def": "m35::clamp_9", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 854, "def": "m35::count_above_10", "mutant": 12, "mutants": 16, "site": "c + 1 -> c - 1", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 855, "def": "m48::clamp_23", "mutant": 0, "mutants": 12, "site": "x > 594 -> !(x > 594)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 856, "def": "m7::mix_4", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 857, "def": "m48::mix_2", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 858, "skipped": "no edited executable definition with a mutant"}
+{"k": 859, "def": "m7::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 860, "def": "m17::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 861, "def": "m21::abs_5", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 862, "skipped": "no edited executable definition with a mutant"}
+{"k": 863, "def": "m12::clamp_19", "mutant": 5, "mutants": 12, "site": "x < 0 - 249 -> x <= 0 - 249", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 864, "def": "m18::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 865, "def": "m48::shift_24", "mutant": 0, "mutants": 7, "site": "x > 529 -> !(x > 529)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 866, "skipped": "no edited executable definition with a mutant"}
+{"k": 867, "def": "m43::clamp_18", "mutant": 11, "mutants": 12, "site": "0 - 977 -> 0 - 978", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 868, "skipped": "no edited executable definition with a mutant"}
+{"k": 869, "def": "m4::mix_3", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 870, "def": "m39::count_above_9", "mutant": 4, "mutants": 16, "site": "a[k] > t && a[k] != 62 -> a[k] > t || a[k] != 62", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 871, "def": "m22::shift_18", "mutant": 0, "mutants": 7, "site": "x > 257 -> !(x > 257)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 872, "def": "m17::halve_1", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 873, "def": "m37::halve_9", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 874, "def": "m27::clamp_17", "mutant": 0, "mutants": 12, "site": "x > 834 -> !(x > 834)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 875, "def": "m24::abs_17", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 876, "def": "m44::shift_20", "mutant": 6, "mutants": 7, "site": "x + 158 -> x + 159", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 877, "def": "m37::count_above_10", "mutant": 8, "mutants": 16, "site": "a[k] != 826 -> a[k] == 826", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 878, "def": "m10::peak_10", "mutant": 8, "mutants": 9, "site": "k + 1 -> k + 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 879, "def": "m22::clamp_1", "mutant": 8, "mutants": 12, "site": "0 - 130 -> 0 - 131", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 880, "def": "m37::halve_9", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 881, "def": "m10::shift_19", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 882, "def": "m16::halve_23", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 883, "def": "m42::shift_1", "mutant": 2, "mutants": 7, "site": "x > 150 -> x > 151", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 884, "skipped": "no edited executable definition with a mutant"}
+{"k": 885, "def": "m25::clamp_5", "mutant": 2, "mutants": 12, "site": "x > 807 -> x > 808", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 886, "def": "m13::clamp_1", "mutant": 1, "mutants": 12, "site": "x > 307 -> x >= 307", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 887, "def": "m11::mix_4", "mutant": 2, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 888, "def": "m40::peak_11", "mutant": 4, "mutants": 9, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 889, "skipped": "no edited executable definition with a mutant"}
+{"k": 890, "def": "m0::clamp_5", "mutant": 6, "mutants": 12, "site": "0 - 108 -> 0 + 108", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 891, "def": "m35::abs_16", "mutant": 2, "mutants": 7, "site": "x > 552 -> x > 553", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 892, "def": "m5::abs_17", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 893, "def": "m29::clamp_17", "mutant": 10, "mutants": 12, "site": "0 - 654 -> 1 - 654", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 894, "def": "m12::mix_6", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 895, "def": "m29::abs_18", "mutant": 3, "mutants": 5, "site": "0 - x -> 0 + x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 896, "def": "m16::abs_24", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 897, "def": "m10::halve_17", "mutant": 2, "mutants": 7, "site": "x > 320 -> x > 321", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 898, "def": "m47::shift_9", "mutant": 4, "mutants": 7, "site": "x - 283 -> x - 284", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 899, "def": "m30::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 900, "def": "m12::mix_6", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 901, "def": "m35::abs_19", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 902, "def": "m9::clamp_5", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 903, "def": "m6::abs_5", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 904, "def": "m15::clamp_19", "mutant": 10, "mutants": 12, "site": "0 - 919 -> 1 - 919", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 905, "def": "m28::halve_19", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 906, "def": "m14::mix_6", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 907, "def": "m17::halve_17", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 908, "def": "m32::clamp_15", "mutant": 8, "mutants": 12, "site": "0 - 325 -> 0 - 326", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 909, "def": "m48::halve_25", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 910, "skipped": "no edited executable definition with a mutant"}
+{"k": 911, "def": "m1::peak_10", "mutant": 3, "mutants": 9, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 912, "def": "m20::remap_12", "mutant": 3, "mutants": 8, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 913, "skipped": "no edited executable definition with a mutant"}
+{"k": 914, "def": "m8::abs_20", "mutant": 2, "mutants": 5, "site": "x < 0 -> x < 1", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 915, "skipped": "no edited executable definition with a mutant"}
+{"k": 916, "def": "m29::abs_19", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 917, "def": "m49::shift_18", "mutant": 6, "mutants": 7, "site": "x + 544 -> x + 545", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 918, "def": "m4::clamp_17", "mutant": 1, "mutants": 12, "site": "x > 694 -> x >= 694", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 919, "def": "m27::shift_16", "mutant": 0, "mutants": 7, "site": "x > 174 -> !(x > 174)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 920, "def": "m15::shift_9", "mutant": 0, "mutants": 7, "site": "x > 460 -> !(x > 460)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 921, "def": "m37::clamp_1", "mutant": 3, "mutants": 12, "site": "933 -> 934", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 922, "def": "m6::shift_16", "mutant": 3, "mutants": 7, "site": "x - 148 -> x + 148", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 923, "skipped": "no edited executable definition with a mutant"}
+{"k": 924, "skipped": "no edited executable definition with a mutant"}
+{"k": 925, "def": "m13::shift_16", "mutant": 3, "mutants": 7, "site": "x - 274 -> x + 274", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 926, "def": "m1::count_above_9", "mutant": 5, "mutants": 16, "site": "a[k] > t -> a[k] >= t", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 927, "def": "m23::shift_17", "mutant": 6, "mutants": 7, "site": "x + 446 -> x + 447", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 928, "def": "m22::abs_17", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 929, "def": "m38::shift_16", "mutant": 4, "mutants": 7, "site": "x - 176 -> x - 177", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 930, "def": "m46::clamp_21", "mutant": 4, "mutants": 12, "site": "x < 0 - 740 -> !(x < 0 - 740)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 931, "def": "m0::shift_18", "mutant": 3, "mutants": 7, "site": "x - 311 -> x + 311", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 932, "def": "m37::clamp_1", "mutant": 6, "mutants": 12, "site": "0 - 933 -> 0 + 933", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 933, "def": "m38::peak_11", "mutant": 6, "mutants": 9, "site": "v > m -> v >= m", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 934, "def": "m27::halve_19", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 935, "def": "m0::mix_6", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 936, "def": "m46::shift_20", "mutant": 6, "mutants": 7, "site": "x + 785 -> x + 786", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 937, "def": "m41::abs_22", "mutant": 4, "mutants": 7, "site": "x - 92 -> x - 93", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 938, "def": "m35::shift_20", "mutant": 0, "mutants": 7, "site": "x > 82 -> !(x > 82)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 939, "def": "m45::clamp_16", "mutant": 11, "mutants": 12, "site": "0 - 935 -> 0 - 936", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 940, "skipped": "no edited executable definition with a mutant"}
+{"k": 941, "def": "m12::abs_17", "mutant": 0, "mutants": 5, "site": "x < 0 -> !(x < 0)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 942, "def": "m28::shift_5", "mutant": 2, "mutants": 7, "site": "x > 714 -> x > 715", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 943, "def": "m40::clamp_17", "mutant": 0, "mutants": 12, "site": "x > 441 -> !(x > 441)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 944, "skipped": "no edited executable definition with a mutant"}
+{"k": 945, "def": "m18::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 946, "def": "m35::shift_20", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 947, "def": "m42::remap_13", "mutant": 1, "mutants": 8, "site": "k < a.len() -> k <= a.len()", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 948, "def": "m37::abs_20", "mutant": 3, "mutants": 12, "site": "385 -> 386", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 949, "def": "m21::shift_18", "mutant": 4, "mutants": 7, "site": "x - 699 -> x - 700", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 950, "skipped": "no edited executable definition with a mutant"}
+{"k": 951, "def": "m35::shift_21", "mutant": 1, "mutants": 7, "site": "x > 633 -> x >= 633", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 952, "def": "m14::abs_16", "mutant": 1, "mutants": 5, "site": "x < 0 -> x <= 0", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 953, "def": "m41::clamp_23", "mutant": 10, "mutants": 12, "site": "0 - 190 -> 1 - 190", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 954, "def": "m20::clamp_1", "mutant": 10, "mutants": 12, "site": "0 - 11 -> 1 - 11", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 955, "def": "m41::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 956, "def": "m30::clamp_16", "mutant": 6, "mutants": 12, "site": "0 - 349 -> 0 + 349", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 957, "def": "m35::peak_11", "mutant": 6, "mutants": 9, "site": "v > m -> v >= m", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 958, "def": "m41::halve_17", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 959, "def": "m29::clamp_17", "mutant": 7, "mutants": 12, "site": "0 - 654 -> 1 - 654", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 960, "def": "m47::mix_4", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 961, "def": "m5::count_above_10", "mutant": 2, "mutants": 16, "site": "k < a.len() -> k <= a.len()", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 962, "def": "m28::shift_1", "mutant": 2, "mutants": 7, "site": "x > 370 -> x > 371", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 963, "def": "m38::halve_1", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 964, "skipped": "no edited executable definition with a mutant"}
+{"k": 965, "def": "m26::mix_4", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 966, "def": "m0::shift_18", "mutant": 2, "mutants": 7, "site": "x > 311 -> x > 312", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 967, "def": "m48::halve_21", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 968, "def": "m48::remap_12", "mutant": 4, "mutants": 8, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 969, "def": "m28::mix_2", "mutant": 1, "mutants": 3, "site": "(x + v1) -> (x - v1)", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 970, "def": "m24::clamp_15", "mutant": 7, "mutants": 12, "site": "0 - 486 -> 1 - 486", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 971, "def": "m26::shift_9", "mutant": 1, "mutants": 7, "site": "x > 564 -> x >= 564", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 972, "def": "m23::clamp_1", "mutant": 5, "mutants": 12, "site": "x < 0 - 623 -> x <= 0 - 623", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 973, "def": "m16::halve_25", "mutant": 1, "mutants": 2, "site": "x / 2 -> x / 3", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 974, "skipped": "no edited executable definition with a mutant"}
+{"k": 975, "def": "m0::clamp_1", "mutant": 6, "mutants": 12, "site": "0 - 111 -> 0 + 111", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 976, "def": "m40::clamp_17", "mutant": 4, "mutants": 12, "site": "x < 0 - 441 -> !(x < 0 - 441)", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 977, "def": "m16::count_above_11", "mutant": 10, "mutants": 16, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 978, "def": "m9::remap_13", "mutant": 3, "mutants": 8, "site": "a[k] -> a[k - 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 979, "def": "m3::clamp_9", "mutant": 1, "mutants": 12, "site": "x > 10 -> x >= 10", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 980, "def": "m20::clamp_1", "mutant": 2, "mutants": 12, "site": "x > 11 -> x > 12", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 981, "def": "m4::mix_7", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 982, "def": "m26::halve_18", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 983, "def": "m40::clamp_18", "mutant": 3, "mutants": 12, "site": "296 -> 297", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 984, "def": "m29::clamp_5", "mutant": 5, "mutants": 12, "site": "x < 0 - 966 -> x <= 0 - 966", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 985, "def": "m41::clamp_23", "mutant": 4, "mutants": 5, "site": "0 - x -> 1 - x", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 986, "def": "m40::clamp_17", "mutant": 5, "mutants": 12, "site": "x < 0 - 432 -> x <= 0 - 432", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 987, "def": "m26::count_above_10", "mutant": 5, "mutants": 16, "site": "a[k] > t -> a[k] >= t", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 988, "def": "m38::shift_16", "mutant": 2, "mutants": 7, "site": "x > 176 -> x > 177", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 989, "def": "m0::clamp_5", "mutant": 2, "mutants": 12, "site": "x > 108 -> x > 109", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 990, "skipped": "no edited executable definition with a mutant"}
+{"k": 991, "def": "m31::mix_8", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 992, "skipped": "no edited executable definition with a mutant"}
+{"k": 993, "def": "m38::shift_9", "mutant": 4, "mutants": 7, "site": "x - 340 -> x - 341", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 994, "def": "m8::clamp_21", "mutant": 1, "mutants": 12, "site": "x > 9 -> x >= 9", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 995, "def": "m7::clamp_9", "mutant": 11, "mutants": 12, "site": "0 - 438 -> 0 - 439", "proof": false, "B1": false, "B1_tests": false, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}
+{"k": 996, "def": "m18::peak_11", "mutant": 3, "mutants": 9, "site": "a[k] -> a[k + 1]", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 997, "def": "m5::shift_16", "mutant": 0, "mutants": 7, "site": "x > 789 -> !(x > 789)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 998, "def": "m5::halve_19", "mutant": 0, "mutants": 2, "site": "x / 2 -> x % 2", "proof": false, "B1": false, "B1_tests": false, "B0": false, "B0_tests": false, "R0": false, "R1": false, "R2": false}
+{"k": 999, "def": "m14::shift_17", "mutant": 0, "mutants": 7, "site": "x > 96 -> !(x > 96)", "proof": true, "B1": true, "B1_tests": false, "B0": true, "B0_tests": false, "R0": true, "R1": true, "R2": true}
+{"k": 1000, "def": "m34::mix_2", "mutant": 0, "mutants": 3, "site": "(x + v1) / 2 -> (x + v1) % 2", "proof": false, "B1": true, "B1_tests": true, "B0": true, "B0_tests": true, "R0": false, "R1": false, "R2": false}

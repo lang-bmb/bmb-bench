@@ -33,3 +33,13 @@ Rows are in `rows/<history>.<arm>.jsonl`. The compiler is the build of `lang-bmb
 
 - **2026-11-30, first stretch (about two hours, nothing else running on the machine).** Complete: `body-only-1k` (rust, b1), `body-heavy-1k` (rust, b1, b0, defects), `contract-heavy-1k` (rust). Cut off by the time limit of the session's background job inside `contract-heavy-1k` b1 (439 rows); `suite` continues from there. No stretch overlapped with compilation, the gate or `cargo test`.
 - Not a verdict (the verdict lines are at N = 10,000): at N = 1,000, C_B1/C_R1 is 0.394 on `body-only` (0.407 with 4 events) and 0.374 on `body-heavy` (0.388). Planted defects on `body-heavy`: B1 364 of 804, R2 236 of 804.
+- **2026-11-30 to 12-01, second stretch (two hours, nothing else running).** The part at N = 1,000 is complete: `contract-heavy-1k` (b1 from row 437, b0, defects), `body-only-1k` defects, `body-heavy-1k` at depths 2 and 6 (rust, b1). `body-heavy-10k` rust had begun and has no row yet. During this stretch two commits were made to this repository (a draft task set and a draft harness, neither read by `bcb.py`); the header line of each file names the commit it started under.
+- N = 1,000, not a verdict:
+
+  | History | C_R1 | C_B1 | C_B1/C_R1 | with 4 events | Planted defects caught: B1, R2 |
+  | --- | ---: | ---: | ---: | ---: | --- |
+  | `body-only` | 1,240.9 s | 488.4 s | 0.394 | 0.407 | 351 of 722, 183 of 722 |
+  | `body-heavy` | 1,381.2 s | 516.1 s | 0.374 | 0.388 | 364 of 804, 236 of 804 |
+  | `contract-heavy` | see `bcb.py table` | 483.3 s | 0.337 | 0.350 | 360 of 866, 274 of 866 |
+
+  B0 (a new cache at every sampled commit, estimated over the history): 7,851.7 s on `body-heavy`, 6,607.6 s on `contract-heavy`.
