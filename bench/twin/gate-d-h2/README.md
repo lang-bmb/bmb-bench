@@ -23,3 +23,7 @@ Only the statements. The codes, the set-up, the cases and the reference solution
 - The history rows of run 1 of `gate-d` are left out of the verdict, with this reason. The rows stay in the results as they are.
 - The other families of run 1 stand (64 tasks).
 - Runs 2 and 3 take their histories from this set. Whether the two arms differ on it has not been measured.
+
+## Not examined
+
+- For one task (`h02`) it was reported that, after the set-up, wording of the removed diagnostics is still in the BMB side's remaining code and not in the Rust side's. This was not checked line by line, and the other tasks were not looked at for the same. With the statements complete both arms are shown the wording their cases ask for, so what is left in the code matters less than it did; it is still a difference between the arms' conditions, and it is looked at before the freeze.
