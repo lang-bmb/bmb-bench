@@ -16,8 +16,8 @@ own trunk and decides, per commit, whether it enters:
      three versions. Independent: it enters. Conflicting with disjoint write
      sets: the overlapping readers are re-proved on the definition-level
      merge, and it enters when they prove. Otherwise it is sent back. An
-     accepted commit is built (the B1 command through the arm's cache, its
-     author's proof put there first, uncharged); the build is charged.
+     accepted commit is built (the B1 command through the arm's cache, the
+     commit's own proof put there first); both are charged.
   F  BMB, the whole gate at every merge: the definition-level merge is built
      and proved whole through the kept incremental cache (the B1 command of
      bench/bcb: `bmb build --cache`, then the remaining tests).
@@ -551,12 +551,12 @@ class TArm(Arm):
     B1 command through the arm's kept cache, as F builds), so that the
     trunk has an executable of every head whichever arm took it; its cost
     is in the row (kind `build`), and `proof_cpu` is the row's CPU without
-    it. The proofs of what the commit wrote come with it: its author proved
-    it on its base, and that proof is put into the arm's cache before the
-    build, not charged: it is the proof the commit was written with (a
-    commit carries its proof, ADR-0169), while F proves what the commit
-    wrote again in its gate. Its cost is `seed` on the row. The tests are
-    not run: T's decision is the verdict."""
+    it. Before the build, the commit alone on its base is proved into the
+    arm's cache (kind `seed`), so the build's proofs hit the cache. It is
+    charged, as F is charged for proving what a commit wrote in its gate
+    and G and Q for running its tests; `seed` on the row repeats its cost
+    so that its share can be read. The tests are not run: T's decision is
+    the verdict."""
     tag = "T"
 
     def setup(self, fresh, cost):
@@ -577,15 +577,17 @@ class TArm(Arm):
         return os.path.join(d, "bmb", "src")
 
     def build(self, o, cand, cost):
-        """The build of an accepted candidate: the author's proof of the
-        commit on its base into the cache, then B1 on the candidate."""
+        """The build of an accepted candidate: the proof of the commit
+        alone on its base into the cache, then B1 on the candidate; both
+        charged to `cost`."""
         seed = {}
         ws = os.path.join(self.dir, "seed")
         bcb.sync_tree(o.theirs, ws, ws + "-rust-unused")
         bcb.write_tests(ws, o.theirs)
         code, _, cpu, wall = judge.call([self.ctx.bmb, "verify", "--cache", self.bmb.cache,
                                          os.path.join(ws, "src"), os.path.join(ws, "tests")])
-        judge.add_cost(seed, "verify", 1, cpu, wall)
+        judge.add_cost(seed, "seed", 1, cpu, wall)
+        judge.add_cost(cost, "seed", 1, cpu, wall)
         changed = sorted({e["unit"] for e in o.edits})
         history.write_tree(cand, self.ws, self.ws + "-rust-unused", changed)
         bcb.write_tests(self.ws, cand)
@@ -602,10 +604,9 @@ class TArm(Arm):
             merge = (lambda: self.src("m", cand)) if cand is not None else None
             o.result, cost = t_step(self.bmb, self.src("o", o.base), self.src("a", self.head),
                                     self.src("b", o.theirs), merge, self.ctx.variant, self.bmb.cache)
-            proof = total(cost, 1)
             if o.result["status"] == "accepted":
                 o.result.update(self.build(o, cand, cost))
-            o.result["proof_cpu"] = proof
+            o.result["proof_cpu"] = round(total(cost, 1) - cost.get("build", [0, 0.0])[1], 4)
         self.ctx.emit([self.record(o, cost)])
 
 
