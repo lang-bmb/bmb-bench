@@ -46,3 +46,4 @@ Rows are in `rows/<history>.<arm>.jsonl`. The compiler is the build of `lang-bmb
 - **2026-12-01, third stretch (two hours, nothing else running).** `body-heavy-10k` rust from row 71 to 680.
 - **2026-12-01, fourth stretch (two hours, nothing else running). `body-heavy-10k`: bcb suite: body-heavy-10k rust from commit 677;bcb suite: body-heavy-10k b1 from commit 0;**
 - **2026-12-01, fifth and sixth stretches (two hours each, nothing else running). `body-heavy-10k` b1 complete, b0 begun, `contract-heavy-10k` rust begun. `body-heavy` at N = 10,000: C_R1 13,596.1 s, C_B1 7,642.2 s, C_B1/C_R1 0.562 (0.586 with 4 events).**
+- **2026-12-01, seventh stretch (two hours, nothing else running on this machine). `contract-heavy-10k` rust to row 625.**
