@@ -15,7 +15,9 @@ own trunk and decides, per commit, whether it enters:
      the commit the other; judge.py gives the commutation verdict from the
      three versions. Independent: it enters. Conflicting with disjoint write
      sets: the overlapping readers are re-proved on the definition-level
-     merge, and it enters when they prove. Otherwise it is sent back.
+     merge, and it enters when they prove. Otherwise it is sent back. An
+     accepted commit is built (the B1 command through the arm's cache, its
+     author's proof put there first, uncharged); the build is charged.
   F  BMB, the whole gate at every merge: the definition-level merge is built
      and proved whole through the kept incremental cache (the B1 command of
      bench/bcb: `bmb build --cache`, then the remaining tests).
@@ -522,17 +524,75 @@ def t_step(bmb, src_o, src_a, src_b, merge, variant, cache):
     return out, cost
 
 
+def b1(bmb, ws, cache, selected, cost, kind):
+    """The B1 command of bench/bcb on workspace `ws` (src, tests, the driver
+    of the `selected` tests): (exit code, definitions encoded again, proof
+    cache misses, the executable). Tests and the driver are not counted
+    among the definitions; the misses are the obligations of all of them
+    the solver was asked (None without `--stats`)."""
+    stats = os.path.join(ws, "stats.json")
+    if os.path.exists(stats):
+        os.unlink(stats)
+    bcb.write_if_changed(os.path.join(ws, "driver", "bcb_main.bmb"), bcb.driver(selected))
+    exe = os.path.join(ws, "bcb_tests")
+    code, _, cpu, wall = judge.call([bmb, "build", "--cache", cache, "--stats", stats, os.path.join(ws, "src"),
+                                     os.path.join(ws, "tests"), os.path.join(ws, "driver"), "-o", exe])
+    judge.add_cost(cost, kind, 1, cpu, wall)
+    encoded, misses = 0, None
+    if os.path.exists(stats):
+        st = json.loads("".join(read_lines(stats)))
+        encoded = len([d for d in st["encoded"] if not d.startswith(("t", "bcb_main"))])
+        misses = st.get("proof_cache_misses")
+    return code, encoded, misses, exe
+
+
 class TArm(Arm):
-    """BMB, by verdict (judge.py)."""
+    """BMB, by verdict (judge.py). Every accepted commit is also built (the
+    B1 command through the arm's kept cache, as F builds), so that the
+    trunk has an executable of every head whichever arm took it; its cost
+    is in the row (kind `build`), and `proof_cpu` is the row's CPU without
+    it. The proofs of what the commit wrote come with it: its author proved
+    it on its base, and that proof is put into the arm's cache before the
+    build, not charged: it is the proof the commit was written with (a
+    commit carries its proof, ADR-0169), while F proves what the commit
+    wrote again in its gate. Its cost is `seed` on the row. The tests are
+    not run: T's decision is the verdict."""
     tag = "T"
 
     def setup(self, fresh, cost):
         self.bmb = judge.Bmb(self.ctx.bmb, os.path.join(self.dir, "cache"))
+        self.ws = os.path.join(self.dir, "ws")
+        bcb.sync_tree(self.head, self.ws, self.ws + "-rust-unused")
+        bcb.write_tests(self.ws, self.head)
+        self.sel = bcb.BmbSelect()
+        selected = self.sel.step(self.head, set(range(self.head.n_units)), True)[1]
+        if fresh:
+            code, _, _, _ = b1(self.ctx.bmb, self.ws, self.bmb.cache, selected, cost, "build")
+            if code != 0:
+                sys.exit("trunk: the initial BMB tree does not build (arm T)")
 
     def src(self, name, tree):
         d = os.path.join(self.dir, name)
         bcb.sync_tree(tree, os.path.join(d, "bmb"), os.path.join(d, "rust-unused"))
         return os.path.join(d, "bmb", "src")
+
+    def build(self, o, cand, cost):
+        """The build of an accepted candidate: the author's proof of the
+        commit on its base into the cache, then B1 on the candidate."""
+        seed = {}
+        ws = os.path.join(self.dir, "seed")
+        bcb.sync_tree(o.theirs, ws, ws + "-rust-unused")
+        bcb.write_tests(ws, o.theirs)
+        code, _, cpu, wall = judge.call([self.ctx.bmb, "verify", "--cache", self.bmb.cache,
+                                         os.path.join(ws, "src"), os.path.join(ws, "tests")])
+        judge.add_cost(seed, "verify", 1, cpu, wall)
+        changed = sorted({e["unit"] for e in o.edits})
+        history.write_tree(cand, self.ws, self.ws + "-rust-unused", changed)
+        bcb.write_tests(self.ws, cand)
+        tests, selected = self.sel.step(cand, changed, False)
+        code, encoded, misses, _ = b1(self.ctx.bmb, self.ws, self.bmb.cache, selected, cost, "build")
+        return {"built": code == 0, "encoded": encoded, "proof_misses": misses, "tests": len(selected),
+                "tests_of": len(tests), "seed": rounded(seed)}
 
     def offer(self, k, b, edits):
         o = self.prepare(k, b, edits)
@@ -542,6 +602,10 @@ class TArm(Arm):
             merge = (lambda: self.src("m", cand)) if cand is not None else None
             o.result, cost = t_step(self.bmb, self.src("o", o.base), self.src("a", self.head),
                                     self.src("b", o.theirs), merge, self.ctx.variant, self.bmb.cache)
+            proof = total(cost, 1)
+            if o.result["status"] == "accepted":
+                o.result.update(self.build(o, cand, cost))
+            o.result["proof_cpu"] = proof
         self.ctx.emit([self.record(o, cost)])
 
 
@@ -568,27 +632,21 @@ class FArm(Arm):
     def gate(self, tree, selected, cost):
         """The gate on the workspace as written: (passed, reason, definitions
         proved again)."""
-        stats = os.path.join(self.ws, "stats.json")
-        if os.path.exists(stats):
-            os.unlink(stats)
-        src = os.path.join(self.ws, "src")
         if self.ctx.f_gate == "verify":
-            cmd = [self.ctx.bmb, "verify", "--cache", self.cache, "--stats", stats, src]
-        else:
-            bcb.write_if_changed(os.path.join(self.ws, "driver", "bcb_main.bmb"), bcb.driver(selected))
-            exe = os.path.join(self.ws, "bcb_tests")
-            cmd = [self.ctx.bmb, "build", "--cache", self.cache, "--stats", stats, src,
-                   os.path.join(self.ws, "tests"), os.path.join(self.ws, "driver"), "-o", exe]
-        code, _, cpu, wall = judge.call(cmd)
-        judge.add_cost(cost, "gate", 1, cpu, wall)
-        encoded = 0
-        if os.path.exists(stats):
-            encoded = len([d for d in json.loads("".join(read_lines(stats)))["encoded"]
-                           if not d.startswith(("t", "bcb_main"))])
+            stats = os.path.join(self.ws, "stats.json")
+            if os.path.exists(stats):
+                os.unlink(stats)
+            code, _, cpu, wall = judge.call([self.ctx.bmb, "verify", "--cache", self.cache, "--stats", stats,
+                                             os.path.join(self.ws, "src")])
+            judge.add_cost(cost, "gate", 1, cpu, wall)
+            encoded = 0
+            if os.path.exists(stats):
+                encoded = len([d for d in json.loads("".join(read_lines(stats)))["encoded"]
+                               if not d.startswith(("t", "bcb_main"))])
+            return (True, None, encoded) if code == 0 else (False, "gate-failed", encoded)
+        code, encoded, _, exe = b1(self.ctx.bmb, self.ws, self.cache, selected, cost, "gate")
         if code != 0:
             return False, "gate-failed", encoded
-        if self.ctx.f_gate == "verify":
-            return True, None, encoded
         code, printed, cpu, wall = judge.call([exe])
         judge.add_cost(cost, "tests", 1, cpu, wall)
         if code != 0 or printed != bcb.expected_output(tree, selected):
@@ -1026,6 +1084,7 @@ def tally(rows):
             "text_conflicts": len(conflicts),
             "false_text_conflicts": sum(1 for r in conflicts if r.get("truth_merge") is True),
             "cpu": sum(r["cpu"] for r in rows if r["status"] != "initial"),
+            "proof_cpu": sum(r.get("proof_cpu", r["cpu"]) for r in rows if r["status"] != "initial"),
             "initial_cpu": sum(r["cpu"] for r in rows if r["status"] == "initial")}
 
 
@@ -1080,7 +1139,8 @@ def line_gate(cells):
     out = [f"2. H-TRUNK, second clause (C_T >= C_F refutes a cell): {len(refuted)} of {len(both)} cells refuted - "
            + ("REFUTED (a majority)." if 2 * len(refuted) > len(both) else "not refuted.")]
     for k, c in sorted(both.items()):
-        out.append(f"   - {label(k)}: C_T {c['T']['cpu']:.1f}s, C_F {c['F']['cpu']:.1f}s"
+        out.append(f"   - {label(k)}: C_T {c['T']['cpu']:.1f}s (proof only {c['T']['proof_cpu']:.1f}s), "
+                   f"C_F {c['F']['cpu']:.1f}s"
                    + (" (refuted)" if k in refuted else ""))
     return out
 
@@ -1094,7 +1154,8 @@ def line_rust(cells):
             continue
         ratio = c["T"]["cpu"] / c[r]["cpu"]
         fail = "T <= Rust holds" if c["T"]["failures"] <= c[r]["failures"] else "T <= Rust FAILS"
-        out.append(f"   - {label(k)}: C_T/C_{r} = {ratio:.3f}: {band(ratio)}; integration failures "
+        out.append(f"   - {label(k)}: C_T/C_{r} = {ratio:.3f}: {band(ratio)} (proof only "
+                   f"{c['T']['proof_cpu'] / c[r]['cpu']:.3f}, not a verdict); integration failures "
                    f"T {c['T']['failures']}, {r} {c[r]['failures']}: {fail}")
     head = "3. ADR-0154 comparison (T against the cheaper of G and Q; 0.9 to 1.1 cannot be judged):"
     return [head] + out if out else [head + " no cell has T and a Rust arm."]
@@ -1149,8 +1210,8 @@ def is_registered(head):
 def table(paths):
     loaded = load(paths)
     lines = ["| History | N | W | Arm | Commits | Offered | Accepted | Sent back (false) | Integration failures | "
-             "Orphaned | Skipped | CPU | Warm-up CPU | Accepted by verdict alone |",
-             "| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+             "Orphaned | Skipped | CPU | Proof-only CPU | Warm-up CPU | Accepted by verdict alone |",
+             "| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     cells, registered, pair_cell, notes = {}, {}, None, []
     for (mode, name, window), (head, by_arm) in sorted(loaded.items()):
         cell = {arm: tally(rows) for arm, rows in by_arm.items()}
@@ -1168,9 +1229,10 @@ def table(paths):
                 continue
             t = cell[arm]
             alone = f"{t['independent']} ({share(t['independent'], offered(t)):.3f})" if arm == "T" else ""
+            proof = f"{t['proof_cpu']:.1f}s" if arm == "T" else ""
             lines.append(f"| {name} | {head.get('defs', '')} | {window} | {arm} | {t['commits']} | {offered(t)} | "
                          f"{t['accepted']} | {t['sent_back']} ({t['false_sent_back']}) | {t['failures']} | "
-                         f"{t['orphaned']} | {t['skipped']} | {t['cpu']:.1f}s | {t['initial_cpu']:.1f}s | {alone} |")
+                         f"{t['orphaned']} | {t['skipped']} | {t['cpu']:.1f}s | {proof} | {t['initial_cpu']:.1f}s | {alone} |")
     use = registered or cells
     title = "Verdict lines (registered cells):" if registered else \
         "Verdict lines over cells that are NOT the registered ones (not a verdict):"
