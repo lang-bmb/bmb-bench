@@ -43,3 +43,4 @@ Rows are in `rows/<history>.<arm>.jsonl`. The compiler is the build of `lang-bmb
   | `contract-heavy` | see `bcb.py table` | 483.3 s | 0.337 | 0.350 | 360 of 866, 274 of 866 |
 
   B0 (a new cache at every sampled commit, estimated over the history): 7,851.7 s on `body-heavy`, 6,607.6 s on `contract-heavy`.
+- **2026-12-01, third stretch (two hours, nothing else running).** `body-heavy-10k` rust from row 71 to 680.
