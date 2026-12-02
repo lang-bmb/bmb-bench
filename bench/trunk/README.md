@@ -15,7 +15,7 @@ A commit history of BCB (`bench/bcb`) is replayed as a trunk. Commit k is taken 
 | `MANIFEST` | SHA-256 of the pair set; of the harness files once frozen |
 
 ```
-python3 bench/trunk/trunk.py run H.jsonl --work W --out R.jsonl --window 4      # arms t,f,g,q; the same command continues a stopped run
+python3 bench/trunk/trunk.py run H.jsonl --work W --out R.jsonl --window 4      # arms t,f,g,q (--arms t,f,fq,g,q adds FQ); the same command continues a stopped run
 python3 bench/trunk/trunk.py pairs --work W --out P.jsonl                       # the pair set, arms T and G
 python3 bench/trunk/trunk.py table R1.jsonl R2.jsonl .. P.jsonl                 # counts, cumulative CPU, the verdict lines
 python3 bench/trunk/trunk.py manifest                                           # check MANIFEST
@@ -40,8 +40,10 @@ TRUNK_SLOW=1 python3 bench/trunk/test_trunk.py                                  
 | **F** (BMB, the whole gate at every merge) | The definition-level merge is built and proved whole through the kept incremental cache. No merge exists when both sides wrote one definition (`write-overlap`). Sent back with `gate-failed` or `tests-failed` | the B1 command of BCB: `bmb build --cache C --stats S src tests driver -o exe`, then the remaining tests the R2 rule selects |
 | **G** (Rust, branch and merge) | `git merge-file` per unit file of the twin. A conflict sends the commit back (`text-conflict`). A clean merge is built and tested; sent back with `build-failed` or `tests-failed` | `git merge-file`, `cargo build`, `cargo test --no-run`, the tests the R2 rule of BCB selects |
 | **Q** (Rust, merge queue) | As G, but W commits are merged one after another and tested as one batch. A failing batch is split in halves and each half is settled in turn. A candidate that already failed in the batch is not built again (after the first half has entered whole, the second half on top of it is the candidate that failed) | per tested candidate, the same commands as G |
+| **FQ** (BMB, merge queue; added after a pilot, not in the registered design) | The BMB counterpart of Q. W commits are merged at definition level onto the trunk one after another; a commit whose merge onto the batch so far does not exist is sent back (`write-overlap`, as by F). The batch is gated once with F's gate; a failing batch is bisected exactly as by Q (same batching rule, a failed candidate not built again, the batch's cost on its last row). Truth, orphans and send-backs are counted as for F. At W = 1 it makes F's decisions (a test) | per gated candidate, F's command (B1 through the arm's kept cache, then the remaining tests the R2 rule selects against the trunk's head) |
 
 - F is the baseline that the refutation condition of H-TRUNK names; G and Q are the baselines ADR-0154 names. Q is there for fairness: a merge queue is how a Rust team puts many commits on one trunk.
+- FQ is there for the same fairness on the BMB side: the registered design gave only Rust a merge queue. A pilot (body-heavy-1k, W = 4, 40 commits, compiler lang-bmb `deec6f77`, not registered) gave cumulative CPU T 64.2 s (45.5 s without the builds), F 20.0 s, G 50.2 s, Q 15.2 s, with no send-back and no integration failure in any arm: T's verdict commands each recompute every key, and only Rust had a merge queue, so the comparison of the best arm of each language was missing. FQ runs only when named in `--arms`; the default arms stay T, F, G, Q until the registration is decided.
 - A trunk has an executable of every head, whichever arm took it. T is therefore charged an incremental build of each commit it accepts: the B1 command (`bmb build --cache C --stats S src tests driver -o exe`, the driver of the tests the R2 rule selects, as F) through the arm's kept cache. The tests are not run: T's decision is the verdict. Before the build, the commit alone on its base is proved into the same cache (`bmb verify --cache` of the commit with its tests, cost kind `seed`), so the build's proofs hit the cache (`proof_misses` 0 in every accepted row of the slow test). Both are charged: F is charged for proving what a commit wrote in its gate and G and Q for running its tests, so T is charged for proving it too; the `seed` field repeats that cost so its share can be read. A definition can still be encoded again (`encoded`): the cache keeps one entry per definition, and the seed proof of an older neighbour can replace the head's; its obligations then hit the obligation cache. `proof_cpu` is the row's CPU without the build (the verdict, the re-proofs and the seed proof).
 - Commit 0 is the warm-up (`"status": "initial"`): T and F prove and build the initial tree, G and Q build it and run every test. The warm-up is in the rows and is not part of the cumulative CPU.
 - A batch of Q closes early when the next commit's base is a commit still in the queue. A batch's rows are written together when it is settled; its cost is on its last row (`batch` is the first and last commit of the batch).
@@ -53,7 +55,7 @@ One header line per run (machine, toolchain, this repository's commit, the BCB m
 
 | Field | Meaning |
 | --- | --- |
-| `arm`, `k`, `window` | the arm (`T`, `F`, `G`, `Q`), the commit, W |
+| `arm`, `k`, `window` | the arm (`T`, `F`, `FQ`, `G`, `Q`), the commit, W |
 | `base`, `stale`, `behind` | the base commit after the dependence walk, the staleness left (k-1-base), the commits that entered this arm's trunk after the base |
 | `status` | `accepted`, `sent-back`, `orphaned`, `skipped`, `initial` |
 | `how` | for `accepted`: `independent`, `reproved` (T), `gate` (F), `tests` (G), `batch` (Q); `text-merge` (G in `pairs`) |
@@ -63,6 +65,7 @@ One header line per run (machine, toolchain, this repository's commit, the BCB m
 | `proof_cpu` | T: the CPU of the row without the build (the verdict, the re-proofs and the seed proof) |
 | `built`, `encoded`, `proof_misses`, `tests`, `tests_of`, `seed` | T, accepted: whether the build passed, definitions it encoded again, obligations it asked the solver (cache misses), the tests its driver calls and of how many, and the cost of proving the commit alone into the cache (`[calls, CPU, wall]`; also in `cost` as kind `seed` and in `cpu`) |
 | `encoded`, `tests`, `tests_of` | F: definitions the gate proved again, remaining tests selected, of how many |
+| `encoded`, `tests`, `gates`, `batch` | FQ (on the batch's last row): definitions its gates proved again, remaining tests selected, candidates gated; the batch |
 | `tests`, `gates`, `text_conflicts`, `batch` | G, Q: tests run and candidates tested (on the batch's last row), unit files in conflict, the batch |
 | `merge` | whether the definition-level merge exists: the commit's edits apply to the head and no definition was written by both (write sets by the BMB text of the definitions) |
 | `truth` | the truth check on the tree the commit makes on this trunk (the head with the commit's edits): BMB arms, the whole proof; Rust arms, the oracle. `null` when the edits do not apply to the head |
@@ -105,6 +108,8 @@ The pair set is generated, with families built to contain semantic conflicts, so
 - **Q with W = 1 is G.** It is run all the same; the two rows of a commit then differ only by host variation.
 
 ## Verdict lines (registered before the first run)
+
+**Under revision.** After the pilot above, the lines below are being reconsidered: line 3 compares T alone with the cheaper Rust arm, while the cheaper BMB arm may be F or FQ. The registered text is kept as it was. `table` prints, beside line 3, a line `3b` marked "proposed, not registered": the cheapest of T, F and FQ against the cheapest of G and Q, with the same host band and the same integration-failure comparison. It decides nothing until a revised registration says so.
 
 1. **First clause of H-TRUNK (no integration failure).** One integration failure of T refutes it. On the pair set, T letting in one of the pairs whose merge fails the truth check (58 expected) refutes it.
 2. **Second clause of H-TRUNK (cost).** For the two BCB histories and each W, the cell is refuted when C_T >= C_F. The clause is refuted when a majority of the cells is. C_T is T's charged cost: with the seed proof and the build of each accepted commit. The proof-only cost is printed beside it and judges nothing.

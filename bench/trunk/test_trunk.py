@@ -285,6 +285,76 @@ class Bookkeeping(unittest.TestCase):
                          {k: t.digest() for k, t in arm.snaps.items()})
 
 
+    def bmb_arm(self, cls, window, bad=()):
+        """F or FQ with a scripted gate: a candidate fails when its digest is
+        in `bad`. The workspace is written as by a run; no process starts."""
+        ctx = FakeCtx(os.path.join(self.tmp.name, cls.__name__ + str(window)), window)
+        arm = cls(ctx)
+        arm.start(self.seq[0])
+        os.makedirs(arm.dir, exist_ok=True)
+        arm.setup(False, {})
+        arm.live, gated = True, []
+
+        def gate(tree, selected, cost):
+            gated.append(tree.digest())
+            ok = tree.digest() not in bad
+            return ok, None if ok else "gate-failed", 0
+        arm.gate = gate
+        return ctx, arm, gated
+
+    def test_fq_at_window_one_decides_as_f(self):
+        """FQ with batches of one makes F's decisions, commit by commit, also
+        with a commit the gate refuses and the commits it leaves orphaned."""
+        bad = {trunk.apply(self.seq[2], self.edits(3))[0].digest()}
+        rows = {}
+        for cls in (trunk.FArm, trunk.FQArm):
+            ctx, arm, _ = self.bmb_arm(cls, 1, bad)
+            for k in range(1, len(self.seq)):
+                arm.offer(k, max(0, k - 2), self.edits(k))
+            arm.close()
+            rows[cls] = [(r["k"], r["status"], r.get("reason"), r.get("how")) for r in ctx.rows]
+        self.assertEqual(rows[trunk.FArm], rows[trunk.FQArm])
+        self.assertIn((3, "sent-back", "gate-failed", None), rows[trunk.FArm])
+
+    def test_fq_batch_bisects_to_the_failing_commit(self):
+        """As Q's: four commits on one base, the gate fails on every candidate
+        that holds the third; it is sent back alone, the failed candidate is
+        not built again, and the batch's gates are on its last row."""
+        four, units = [], set()
+        for c in self.commits:
+            us = {e["unit"] for e in c["edits"]}
+            if trunk.apply(self.seq[0], c["edits"])[0] is not None and not us & units and len(four) < 4:
+                four.append(c["edits"])
+                units |= us
+        self.assertEqual(len(four), 4, "the test history has no four independent commits")
+        ctx, arm, gated = self.bmb_arm(trunk.FQArm, 4)
+        mark = four[2]
+
+        def holds_third(tree):
+            return trunk.effective(tree, mark) == []
+        base_gate = arm.gate
+
+        def gate(tree, selected, cost):
+            gated.append(tree.digest())
+            ok = not holds_third(tree)
+            return ok, None if ok else "gate-failed", 0
+        arm.gate = gate
+        for k in (1, 2, 3, 4):
+            arm.offer(k, 0, four[k - 1])
+        self.assertIsNot(base_gate, gate)
+        self.assertEqual({r["k"]: r["status"] for r in ctx.rows},
+                         {1: "accepted", 2: "accepted", 3: "sent-back", 4: "accepted"})
+        self.assertEqual({r["k"]: r.get("how") for r in ctx.rows if r["status"] == "accepted"},
+                         {1: "batch", 2: "batch", 4: "batch"})
+        self.assertTrue(all(r["batch"] == [1, 4] for r in ctx.rows))
+        self.assertEqual(len(gated), 4)
+        self.assertEqual(ctx.rows[-1]["gates"], 4)
+        want = self.seq[0]
+        for k in (1, 2, 4):
+            want = trunk.apply(want, four[k - 1])[0]
+        self.assertEqual(arm.head.digest(), want.digest())
+
+
 class Resume(unittest.TestCase):
     def test_cut_batch_is_dropped(self):
         rows = [{"arm": "T", "k": 1}, {"arm": "Q", "k": 1, "batch": [1, 2]}, {"arm": "Q", "k": 2, "batch": [1, 2]},
@@ -427,7 +497,8 @@ class Slow(unittest.TestCase):
         cls.work = os.path.join(cls.tmp.name, "work")
         cls.hist = gen_history(cls.tmp.name, 20, "contract-heavy", 100)
         cls.out = os.path.join(cls.tmp.name, "r.jsonl")
-        trunk.main(["run", cls.hist, "--work", cls.work, "--out", cls.out, "--window", "2"])
+        trunk.main(["run", cls.hist, "--work", cls.work, "--out", cls.out, "--window", "2",
+                    "--arms", "t,f,fq,g,q"])
         cls.heads, cls.rows = trunk.read_rows(cls.out)
 
     @classmethod
@@ -435,7 +506,7 @@ class Slow(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_every_arm_has_every_commit(self):
-        for arm in "TFGQ":
+        for arm in ("T", "F", "FQ", "G", "Q"):
             rows = [r for r in self.rows if r["arm"] == arm]
             self.assertEqual([r["k"] for r in rows], list(range(21)), arm)
             self.assertEqual(rows[0]["status"], "initial")
@@ -448,7 +519,7 @@ class Slow(unittest.TestCase):
                 self.assertGreaterEqual(r["cpu"], 0.0)
 
     def test_bmb_arms_let_nothing_failing_in(self):
-        for arm in "TF":
+        for arm in ("T", "F", "FQ"):
             self.assertEqual(trunk.tally([r for r in self.rows if r["arm"] == arm])["failures"], 0, arm)
 
     def test_t_spends_on_queries_only_where_it_must(self):
@@ -489,11 +560,14 @@ class Slow(unittest.TestCase):
     def test_table_and_continuation(self):
         text = trunk.table([self.out])
         self.assertIn("NOT the registered ones", text)
-        trunk.main(["run", self.hist, "--work", self.work, "--out", self.out, "--window", "2"])
+        self.assertIn("| FQ |", text)
+        self.assertIn("3b. Proposed, not registered", text)
+        trunk.main(["run", self.hist, "--work", self.work, "--out", self.out, "--window", "2",
+                    "--arms", "t,f,fq,g,q"])
         heads, rows = trunk.read_rows(self.out)
         self.assertEqual(len(heads), 2)
         self.assertEqual(rows, self.rows, "a complete run measured again")
-        self.assertEqual(heads[1]["from"], {a: 21 for a in "TFGQ"})
+        self.assertEqual(heads[1]["from"], {a: 21 for a in ("T", "F", "FQ", "G", "Q")})
 
     def test_pairs(self):
         out = os.path.join(self.tmp.name, "p.jsonl")
