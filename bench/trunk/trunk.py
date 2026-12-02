@@ -26,7 +26,7 @@ own trunk and decides, per commit, whether it enters:
      bench/bcb selects are run.
   Q  Rust, merge queue: as G, but W commits are merged and tested as one
      batch; a failing batch is bisected.
-  FQ BMB, merge queue (named with --arms only): as Q, with F's merge and
+  FQ BMB, merge queue: as Q, with F's merge and
      gate: W commits merged at definition level, gated once, bisected.
 
 A commit that is sent back is not on that arm's trunk afterwards. A later
@@ -40,7 +40,7 @@ large input set, `rtests.strong_cases`), from which integration failures and
 false send-backs are counted. README.md has the row fields.
 
   trunk.py run HISTORY.jsonl --work DIR --out R.jsonl --window W
-               [--arms t,f,g,q|t,f,fq,g,q] [--upto N] [--variant world|none]
+               [--arms t,f,fq,g,q] [--upto N] [--variant world|none]
                [--f-gate build|verify] [--truth cache|cold]
            (the same command continues a stopped run)
   trunk.py pairs --work DIR --out R.jsonl [--limit N]
@@ -71,7 +71,7 @@ import judge  # noqa: E402
 import lang_bmb  # noqa: E402
 import semantic  # noqa: E402
 
-ARMS = ("t", "f", "g", "q")  # the default arms (the registered design)
+ARMS = ("t", "f", "fq", "g", "q")  # the default arms (the registered design, revised 2026-12-02)
 ALL_ARMS = ("t", "f", "fq", "g", "q")
 WINDOWS = (1, 2, 4, 8, 16)
 REGISTERED = ("body-heavy-1k.jsonl", "contract-heavy-1k.jsonl")  # the cells of the verdict lines
@@ -1271,7 +1271,8 @@ def line_rust(cells):
         out.append(f"   - {label(k)}: C_T/C_{r} = {ratio:.3f}: {band(ratio)} (proof only "
                    f"{c['T']['proof_cpu'] / c[r]['cpu']:.3f}, not a verdict); integration failures "
                    f"T {c['T']['failures']}, {r} {c[r]['failures']}: {fail}")
-    head = "3. ADR-0154 comparison (T against the cheaper of G and Q; 0.9 to 1.1 cannot be judged):"
+    head = ("3a. As first registered and superseded on 2026-12-02 (T alone against the cheaper of G and Q); "
+            "not a verdict:")
     return [head] + out if out else [head + " no cell has T and a Rust arm."]
 
 
@@ -1282,10 +1283,9 @@ def bmb_arm(cell):
 
 
 def line_best(cells):
-    """Proposed, not registered: the cheapest BMB arm (T, F, FQ) against the
-    cheapest Rust arm (G, Q), with the host band, and their integration
-    failures. The registered line 3 stays as it is while the verdict lines
-    are under revision."""
+    """Line 3 (registered 2026-12-02, before the first registered row): the
+    cheapest BMB arm (T, F, FQ) against the cheapest Rust arm (G, Q), with
+    the host band, and their integration failures."""
     out = []
     for k, c in sorted(cells.items()):
         b, r = bmb_arm(c), rust_arm(c)
@@ -1296,8 +1296,8 @@ def line_best(cells):
         fail = "BMB <= Rust holds" if c[b]["failures"] <= c[r]["failures"] else "BMB <= Rust FAILS"
         out.append(f"   - {label(k)}: C_{b}/C_{r} = {ratio:.3f}: {verdict}; integration failures "
                    f"{b} {c[b]['failures']}, {r} {c[r]['failures']}: {fail}")
-    head = ("3b. Proposed, not registered: the best BMB arm (cheapest of T, F, FQ) against the best Rust arm "
-            "(cheapest of G, Q):")
+    head = ("3. ADR-0154 comparison (the cheapest of T, F, FQ against the cheapest of G, Q; 0.9 to 1.1 cannot "
+            "be judged):")
     return [head] + out if out else [head + " no cell has a BMB arm and a Rust arm."]
 
 
@@ -1338,7 +1338,7 @@ def line_model(cells):
 def verdicts(cells, pair_cell=None):
     """The registered verdict lines over `cells` ({(history, window): {arm:
     tally}}) and the pair set's tallies ({arm: tally} or None)."""
-    return ([line_failures(cells, pair_cell)] + line_gate(cells) + line_rust(cells) + line_best(cells)
+    return ([line_failures(cells, pair_cell)] + line_gate(cells) + line_best(cells) + line_rust(cells)
             + [line_send_backs(cells), line_model(cells)])
 
 

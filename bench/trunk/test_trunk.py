@@ -561,7 +561,8 @@ class Slow(unittest.TestCase):
         text = trunk.table([self.out])
         self.assertIn("NOT the registered ones", text)
         self.assertIn("| FQ |", text)
-        self.assertIn("3b. Proposed, not registered", text)
+        self.assertIn("3. ADR-0154 comparison (the cheapest of T, F, FQ", text)
+        self.assertIn("3a. As first registered and superseded", text)
         trunk.main(["run", self.hist, "--work", self.work, "--out", self.out, "--window", "2",
                     "--arms", "t,f,fq,g,q"])
         heads, rows = trunk.read_rows(self.out)
