@@ -26,6 +26,8 @@ own trunk and decides, per commit, whether it enters:
      bench/bcb selects are run.
   Q  Rust, merge queue: as G, but W commits are merged and tested as one
      batch; a failing batch is bisected.
+  FQ BMB, merge queue (named with --arms only): as Q, with F's merge and
+     gate: W commits merged at definition level, gated once, bisected.
 
 A commit that is sent back is not on that arm's trunk afterwards. A later
 commit whose base (the arm's own trunk at that point) no longer takes it
@@ -38,7 +40,7 @@ large input set, `rtests.strong_cases`), from which integration failures and
 false send-backs are counted. README.md has the row fields.
 
   trunk.py run HISTORY.jsonl --work DIR --out R.jsonl --window W
-               [--arms t,f,g,q] [--upto N] [--variant world|none]
+               [--arms t,f,g,q|t,f,fq,g,q] [--upto N] [--variant world|none]
                [--f-gate build|verify] [--truth cache|cold]
            (the same command continues a stopped run)
   trunk.py pairs --work DIR --out R.jsonl [--limit N]
@@ -69,7 +71,8 @@ import judge  # noqa: E402
 import lang_bmb  # noqa: E402
 import semantic  # noqa: E402
 
-ARMS = ("t", "f", "g", "q")
+ARMS = ("t", "f", "g", "q")  # the default arms (the registered design)
+ALL_ARMS = ("t", "f", "fq", "g", "q")
 WINDOWS = (1, 2, 4, 8, 16)
 REGISTERED = ("body-heavy-1k.jsonl", "contract-heavy-1k.jsonl")  # the cells of the verdict lines
 BAND = (0.9, 1.1)  # host variation (bench/bcb/results/inf19): a cost ratio inside cannot be judged
@@ -677,6 +680,114 @@ class FArm(Arm):
         return {"status": "sent-back", "reason": reason, **out}
 
 
+class FQArm(FArm):
+    """BMB, merge queue: the counterpart of Q. W commits are merged at
+    definition level onto the trunk one after another and the batch is gated
+    once with F's gate (the B1 command through the arm's kept cache, then the
+    remaining tests the R2 rule selects against the trunk's head). A failing
+    batch is split in halves and each half settled in turn, as Q does: a
+    candidate that already failed in the batch is not built again, a batch
+    closes early when the next commit's base is still queued, and the batch's
+    cost is on its last row. A commit whose definition-level merge onto the
+    batch so far does not exist (write sets overlap) is sent back
+    (`write-overlap`), as by F."""
+    tag = "FQ"
+
+    def __init__(self, ctx):
+        super().__init__(ctx)
+        self.batch = ctx.window
+        self.pending, self.failed, self.tip = [], {}, None
+        self.gates = self.tests = self.encoded = 0
+
+    def setup(self, fresh, cost):
+        super().setup(fresh, cost)
+        self.tip = self.head
+
+    def offer(self, k, b, edits):
+        if self.pending and b >= self.pending[0].k:
+            self.settle()  # its base is a commit still in the queue: that batch closes first
+        self.pending.append(self.prepare(k, b, edits))
+        waiting = sum(1 for o in self.pending if o.result is None)
+        if waiting >= self.batch or waiting == 0:  # a full batch, or only orphans (no batch is open)
+            self.settle()
+
+    def close(self):
+        self.settle()
+
+    def settle(self):
+        """Decides the queued commits and writes their rows (in commit order;
+        the batch's cost is on its last row)."""
+        items, self.pending = self.pending, []
+        if not items:
+            return
+        cost, self.failed, self.gates, self.tests, self.encoded = {}, {}, 0, 0, 0
+        self.resolve([o for o in items if o.result is None], cost)
+        span = [items[0].k, items[-1].k]
+        rows = [{**self.record(o), "batch": span} for o in items]
+        assert self.head.digest() == self.tip.digest(), f"FQ batch {span}: the rows do not give the trunk"
+        rows[-1].update({"cost": rounded(cost), "cpu": total(cost, 1), "wall": total(cost, 2),
+                         "gates": self.gates, "tests": self.tests, "encoded": self.encoded})
+        self.ctx.emit(rows)
+
+    def resolve(self, items, cost):
+        """Puts `items` (in commit order) on the trunk or sends them back:
+        merged at definition level onto the trunk, gated once, a failing
+        candidate bisected."""
+        cand, kept = self.compose(items)
+        if kept:
+            self.bisect(cand, kept, cost)
+
+    def compose(self, items):
+        """Merges `items` one after another onto the trunk: (the candidate,
+        the items in it). An item without a definition-level merge onto the
+        candidate so far is sent back."""
+        cur, kept = self.tip, []
+        for o in items:
+            cand, _ = apply(cur, o.edits)
+            if cand is None or overlap(o.base, cur, o.theirs):
+                o.result = {"status": "sent-back", "reason": "write-overlap"}
+                continue
+            cur = cand
+            kept.append(o)
+        return cur, kept
+
+    def gate_candidate(self, cand, kept, cost):
+        """F's gate on candidate `cand` (the trunk with `kept`); the test
+        selection is taken against the trunk and set back to it on a failure."""
+        bcb.sync_tree(cand, self.ws, self.ws + "-rust-unused")
+        bcb.write_tests(self.ws, cand)
+        changed = {e["unit"] for o in kept for e in o.edits}
+        _, selected = self.sel.step(cand, changed, False)
+        ok, reason, encoded = self.gate(cand, selected, cost)
+        self.gates += 1
+        self.tests += len(selected)
+        self.encoded += encoded
+        if not ok:
+            self.sel = bcb.BmbSelect()
+            self.sel.step(self.tip, set(range(self.tip.n_units)), True)
+        return ok, reason
+
+    def bisect(self, cand, kept, cost):
+        """Gates the candidate that holds `kept`; on a failure a single item
+        is sent back and several are split. A candidate that already failed
+        in this batch is not built again."""
+        key = cand.digest()
+        if key not in self.failed:
+            ok, reason = self.gate_candidate(cand, kept, cost)
+            if ok:
+                self.tip = cand
+                for o in kept:
+                    o.result = {"status": "accepted", "how": "gate" if self.batch == 1 else "batch"}
+                return
+            self.failed[key] = reason
+        if len(kept) == 1:
+            kept[0].result = {"status": "sent-back", "reason": self.failed[key]}
+            return
+        mid = len(kept) // 2
+        self.resolve(kept[:mid], cost)
+        self.resolve(kept[mid:], cost)
+
+
 class RustArm(Arm):
     """Rust: text merge, build, the tests the R2 rule selects. `batch` commits
     are merged and tested together (G: 1; Q: the window) and a failing batch
@@ -814,6 +925,8 @@ def make_arm(name, ctx):
         return TArm(ctx)
     if name == "f":
         return FArm(ctx)
+    if name == "fq":
+        return FQArm(ctx)
     if name == "g":
         return RustArm(ctx, "G", 1)
     if name == "q":
@@ -1162,6 +1275,32 @@ def line_rust(cells):
     return [head] + out if out else [head + " no cell has T and a Rust arm."]
 
 
+def bmb_arm(cell):
+    """The cheapest BMB arm of a cell (of T, F and FQ), by cumulative CPU."""
+    have = [a for a in ("T", "F", "FQ") if a in cell]
+    return min(have, key=lambda a: cell[a]["cpu"]) if have else None
+
+
+def line_best(cells):
+    """Proposed, not registered: the cheapest BMB arm (T, F, FQ) against the
+    cheapest Rust arm (G, Q), with the host band, and their integration
+    failures. The registered line 3 stays as it is while the verdict lines
+    are under revision."""
+    out = []
+    for k, c in sorted(cells.items()):
+        b, r = bmb_arm(c), rust_arm(c)
+        if b is None or r is None or not c[r]["cpu"]:
+            continue
+        ratio = c[b]["cpu"] / c[r]["cpu"]
+        verdict = band(ratio).replace("T ", "BMB ")
+        fail = "BMB <= Rust holds" if c[b]["failures"] <= c[r]["failures"] else "BMB <= Rust FAILS"
+        out.append(f"   - {label(k)}: C_{b}/C_{r} = {ratio:.3f}: {verdict}; integration failures "
+                   f"{b} {c[b]['failures']}, {r} {c[r]['failures']}: {fail}")
+    head = ("3b. Proposed, not registered: the best BMB arm (cheapest of T, F, FQ) against the best Rust arm "
+            "(cheapest of G, Q):")
+    return [head] + out if out else [head + " no cell has a BMB arm and a Rust arm."]
+
+
 def line_send_backs(cells):
     """Line 4: the false share of T's send-backs against the false share of
     G's text conflicts."""
@@ -1199,7 +1338,7 @@ def line_model(cells):
 def verdicts(cells, pair_cell=None):
     """The registered verdict lines over `cells` ({(history, window): {arm:
     tally}}) and the pair set's tallies ({arm: tally} or None)."""
-    return ([line_failures(cells, pair_cell)] + line_gate(cells) + line_rust(cells)
+    return ([line_failures(cells, pair_cell)] + line_gate(cells) + line_rust(cells) + line_best(cells)
             + [line_send_backs(cells), line_model(cells)])
 
 
@@ -1225,7 +1364,7 @@ def table(paths):
         if head["machine"].get("dirty") or head["machine"].get("harness") != "frozen":
             notes.append(f"- {name} W={window}: harness {head['machine'].get('harness')}"
                          + (", uncommitted changes" if head["machine"].get("dirty") else "") + ": not a registered run.")
-        for arm in ("T", "F", "G", "Q"):
+        for arm in ("T", "F", "FQ", "G", "Q"):
             if arm not in cell:
                 continue
             t = cell[arm]
@@ -1266,8 +1405,8 @@ def main(argv=None):
     t.add_argument("results", nargs="+")
     args = p.parse_args(argv)
     if args.cmd == "run":
-        if any(a not in ARMS for a in args.arms.split(",")):
-            p.error(f"--arms: of {','.join(ARMS)}")
+        if any(a not in ALL_ARMS for a in args.arms.split(",")):
+            p.error(f"--arms: of {','.join(ALL_ARMS)}")
         run(args)
     elif args.cmd == "pairs":
         pairs(args)
