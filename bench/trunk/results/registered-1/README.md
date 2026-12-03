@@ -13,7 +13,7 @@ The first registered run of the frozen harness (`MANIFEST`, this repository at `
 
 ## What this does and does not show
 
-- The cost advantage is the incremental gate and the definition-level merge, batched (F, FQ). The commutation verdict as a gate (T) is the dearest arm at every W. What T adds is line 1 and line 4: it sends back exactly the commits that conflict, where a text merge sends back a quarter falsely and, on the pair set, lets 45 of 46 semantic conflicts through to the build and tests.
+- The cost advantage is the incremental gate and the definition-level merge, batched (F, FQ). The commutation verdict as a gate (T) is the dearest arm at every W. What T adds is line 1 and line 4: it sends back exactly the commits that conflict, where a text merge sends back a quarter falsely and, on the pair set, lets 45 of the 46 semantic conflicts onto the trunk (they build and pass the tests).
 - Both sides' queues scale alike with W (FQ 506 s to 55 s, Q 1,364 s to 148 s on body-heavy), so the ratio stays near 0.35.
 - The histories are generated (BCB), not written by a model or a person. N is 1,000 definitions; nothing here is measured at 10,000.
 
