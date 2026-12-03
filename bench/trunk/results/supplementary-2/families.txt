@@ -1,0 +1,115 @@
+bench/trunk/results/supplementary-2/pairs.jsonl: compiler 0cc69013a567ff1ceccf8e9cb63c022d32df6a6b, binary c55ff454, truth cold, pair set 46068666
+
+| Family | Arm | Pairs | Accepted | Sent back | Merge fails the truth check | Failing merges let in |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `body_vs_caller` | T | 16 | 16 | 0 | 0 | 0 |
+| `body_vs_caller` | F | 16 | 16 | 0 | 0 | 0 |
+| `body_vs_caller` | G | 16 | 16 | 0 | 0 | 0 |
+| `independent` | T | 16 | 16 | 0 | 0 | 0 |
+| `independent` | F | 16 | 16 | 0 | 0 | 0 |
+| `independent` | G | 16 | 16 | 0 | 0 | 0 |
+| `opaque_rewrite` | T | 16 | 16 | 0 | 0 | 0 |
+| `opaque_rewrite` | F | 16 | 16 | 0 | 0 | 0 |
+| `opaque_rewrite` | G | 16 | 16 | 0 | 0 | 0 |
+| `post_strengthen` | T | 16 | 16 | 0 | 0 | 0 |
+| `post_strengthen` | F | 16 | 16 | 0 | 0 | 0 |
+| `post_strengthen` | G | 16 | 16 | 0 | 0 | 0 |
+| `post_weaken` | T | 16 | 12 | 4 | 4 | 0 |
+| `post_weaken` | F | 16 | 12 | 4 | 4 | 0 |
+| `post_weaken` | G | 16 | 16 | 0 | 4 | 4 |
+| `pre_narrow` | T | 16 | 12 | 4 | 4 | 0 |
+| `pre_narrow` | F | 16 | 12 | 4 | 4 | 0 |
+| `pre_narrow` | G | 16 | 16 | 0 | 4 | 4 |
+| `pre_strengthen` | T | 16 | 10 | 6 | 6 | 0 |
+| `pre_strengthen` | F | 16 | 10 | 6 | 6 | 0 |
+| `pre_strengthen` | G | 16 | 16 | 0 | 6 | 6 |
+| `pre_weaken` | T | 16 | 16 | 0 | 0 | 0 |
+| `pre_weaken` | F | 16 | 16 | 0 | 0 | 0 |
+| `pre_weaken` | G | 16 | 16 | 0 | 0 | 0 |
+| `refine_vs_spec` | T | 16 | 10 | 6 | 6 | 0 |
+| `refine_vs_spec` | F | 16 | 10 | 6 | 6 | 0 |
+| `refine_vs_spec` | G | 16 | 16 | 0 | 6 | 6 |
+| `remove_vs_call` | T | 16 | 0 | 16 | 16 | 0 |
+| `remove_vs_call` | F | 16 | 0 | 16 | 16 | 0 |
+| `remove_vs_call` | G | 16 | 15 | 1 | 16 | 15 |
+| `spec_body` | T | 16 | 12 | 4 | 4 | 0 |
+| `spec_body` | F | 16 | 12 | 4 | 4 | 0 |
+| `spec_body` | G | 16 | 16 | 0 | 4 | 4 |
+| `two_weakenings` | T | 16 | 10 | 6 | 6 | 0 |
+| `two_weakenings` | F | 16 | 10 | 6 | 6 | 0 |
+| `two_weakenings` | G | 16 | 16 | 0 | 6 | 6 |
+| **all** | T | 192 | 146 | 46 | 46 | 0 |
+| **all** | F | 192 | 146 | 46 | 46 | 0 |
+| **all** | G | 192 | 191 | 1 | 46 | 45 |
+
+bench/trunk/results/supplementary-2/attribution/truth-faab1b8e.jsonl: compiler faab1b8e0c50a0f70a2ab3abc6107f95035153ac, binary 3d8212bb, truth cold, pair set 46068666
+
+| Family | Arm | Pairs | Accepted | Sent back | Merge fails the truth check | Failing merges let in |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `body_vs_caller` | truth | 16 |  |  | 0 |  |
+| `independent` | truth | 16 |  |  | 0 |  |
+| `opaque_rewrite` | truth | 16 |  |  | 10 |  |
+| `post_strengthen` | truth | 16 |  |  | 0 |  |
+| `post_weaken` | truth | 16 |  |  | 6 |  |
+| `pre_narrow` | truth | 16 |  |  | 4 |  |
+| `pre_strengthen` | truth | 16 |  |  | 6 |  |
+| `pre_weaken` | truth | 16 |  |  | 0 |  |
+| `refine_vs_spec` | truth | 16 |  |  | 6 |  |
+| `remove_vs_call` | truth | 16 |  |  | 16 |  |
+| `spec_body` | truth | 16 |  |  | 4 |  |
+| `two_weakenings` | truth | 16 |  |  | 6 |  |
+| **all** | truth | 192 |  |  | 58 |  |
+
+bench/trunk/results/supplementary-2/attribution/truth-2c2ac291.jsonl: compiler 2c2ac291182c5e040c96919a1a78957089f53ca3, binary a6c9dc86, truth cold, pair set 46068666
+
+| Family | Arm | Pairs | Accepted | Sent back | Merge fails the truth check | Failing merges let in |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `body_vs_caller` | truth | 16 |  |  | 0 |  |
+| `independent` | truth | 16 |  |  | 0 |  |
+| `opaque_rewrite` | truth | 16 |  |  | 10 |  |
+| `post_strengthen` | truth | 16 |  |  | 0 |  |
+| `post_weaken` | truth | 16 |  |  | 6 |  |
+| `pre_narrow` | truth | 16 |  |  | 4 |  |
+| `pre_strengthen` | truth | 16 |  |  | 6 |  |
+| `pre_weaken` | truth | 16 |  |  | 0 |  |
+| `refine_vs_spec` | truth | 16 |  |  | 6 |  |
+| `remove_vs_call` | truth | 16 |  |  | 16 |  |
+| `spec_body` | truth | 16 |  |  | 4 |  |
+| `two_weakenings` | truth | 16 |  |  | 6 |  |
+| **all** | truth | 192 |  |  | 58 |  |
+
+bench/trunk/results/supplementary-2/attribution/truth-1aa7a52f.jsonl: compiler 1aa7a52f585966d2ab205227e6af2df0c3172fc2, binary 957aff8b, truth cold, pair set 46068666
+
+| Family | Arm | Pairs | Accepted | Sent back | Merge fails the truth check | Failing merges let in |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `body_vs_caller` | truth | 16 |  |  | 0 |  |
+| `independent` | truth | 16 |  |  | 0 |  |
+| `opaque_rewrite` | truth | 16 |  |  | 0 |  |
+| `post_strengthen` | truth | 16 |  |  | 0 |  |
+| `post_weaken` | truth | 16 |  |  | 4 |  |
+| `pre_narrow` | truth | 16 |  |  | 4 |  |
+| `pre_strengthen` | truth | 16 |  |  | 6 |  |
+| `pre_weaken` | truth | 16 |  |  | 0 |  |
+| `refine_vs_spec` | truth | 16 |  |  | 6 |  |
+| `remove_vs_call` | truth | 16 |  |  | 16 |  |
+| `spec_body` | truth | 16 |  |  | 4 |  |
+| `two_weakenings` | truth | 16 |  |  | 6 |  |
+| **all** | truth | 192 |  |  | 46 |  |
+
+bench/trunk/results/supplementary-2/attribution/truth-ce53503b.jsonl: compiler ce53503b7735a8a079231132eae76bf36134938b, binary aaf78893, truth cold, pair set 46068666
+
+| Family | Arm | Pairs | Accepted | Sent back | Merge fails the truth check | Failing merges let in |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| `body_vs_caller` | truth | 16 |  |  | 0 |  |
+| `independent` | truth | 16 |  |  | 0 |  |
+| `opaque_rewrite` | truth | 16 |  |  | 0 |  |
+| `post_strengthen` | truth | 16 |  |  | 0 |  |
+| `post_weaken` | truth | 16 |  |  | 4 |  |
+| `pre_narrow` | truth | 16 |  |  | 4 |  |
+| `pre_strengthen` | truth | 16 |  |  | 6 |  |
+| `pre_weaken` | truth | 16 |  |  | 0 |  |
+| `refine_vs_spec` | truth | 16 |  |  | 6 |  |
+| `remove_vs_call` | truth | 16 |  |  | 16 |  |
+| `spec_body` | truth | 16 |  |  | 4 |  |
+| `two_weakenings` | truth | 16 |  |  | 6 |  |
+| **all** | truth | 192 |  |  | 46 |  |

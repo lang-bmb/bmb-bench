@@ -83,3 +83,11 @@ Measured (2026-10-25, release): of the 338 mutants of the initial tree at N=100,
 - The replay harness (`bcb.py`), `build --stats`.
 - Planting defects (`bcb.py defects`, the detection rates of the table and condition 4).
 - Next: the freeze and the measurement (registered in `results/2a14e/`).
+
+## Results and later checks
+
+| Directory | Contents |
+| --- | --- |
+| `results/2a14e/` | the registered measurement at N = 1,000 and 10,000 and its verdict |
+| `results/inf19/` | the host variation the verdict's band comes from |
+| `../recheck-2026-12/` | recomputed from the rows of `results/2a14e/`: the planted defects by what caught them (failed proof, output comparison, Rust test), the cumulative CPU by component, and the ratios under each Rust test selection with and without Rust's product build. Not a registered verdict |

@@ -17,6 +17,8 @@
 | `bnb` | map tools against file tools (Rust twin) | not needed for the oracle arm |
 | `twin` | port-twin harness: comprehension, refactoring and tasks on the BMB workspace and the Rust crate of the same program (ADR-0104) | needed (not for the reference and weak scripts) |
 | `bcb` | cumulative verification cost (ADR-0042) | not needed |
+| `trunk` | trunk replay: commits written against a stale head on one trunk, BMB arms against Rust with merges and a merge queue (H-TRUNK) | not needed |
+| `recheck-2026-12` | figures of `bcb` and `trunk` recomputed from their committed rows (cost by component, defect counts by what caught them, the pair set by compiler); a script and its output, no harness | not needed |
 | `m3` | generated code bases | not needed |
 | `baseline` | performance baseline (against safe Rust) | not needed |
 

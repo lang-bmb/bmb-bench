@@ -1,0 +1,193 @@
+{"header": true, "bench": "trunk", "mode": "pairs-truth", "history": "pairs/semantic-s1-n16-d100.jsonl", "window": 1, "arms": [], "variant": "world", "f_gate": "none", "truth": "cold", "machine": {"cpus": 4, "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz", "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)", "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)", "z3": "Z3 version 4.15.4 - 64 bit", "commit": "584a964631ca2472d1ba1d0bf82327d41c864d2e", "dirty": false, "manifest": "3e78df48d125a0bc7bb4ca1c78153fa9f1611f5f33689e3fced41a9a76dcaadb", "bmb": "/tmp/claude-0/-home-user-bmb-bench/0792fac5-dbfa-552b-aa5f-2176e6a1f9e5/scratchpad/c6/truth-1aa7a52f/bin/bmb", "bmb_sha": "957aff8b658f1c67cc58431f2e61844a0c33da82f7f55ad5484539ef000a5d4c", "history_sha": "460686668a1d758d2621ed9a4bdffec35ea25eb3afe2ad2f42155099daffe6f0", "lang_bmb_commit": "1aa7a52f585966d2ab205227e6af2df0c3172fc2", "harness": "frozen", "trunk_manifest": "9fa57ce393ba3c7cc806053558dffdcb050a6be7f0b7d80944b7a7652d00d8a4"}, "defs": 100, "pairs": 192, "limit": null, "driver": {"file": "pairs_supp.py", "sha": "f61a81c61e5e89fba32fd6eae31f2ba6a94e24ef1fa18085f7168cee0f3e2014"}}
+{"arm": "truth", "k": 0, "family": "body_vs_caller", "params": {"c": 778, "n": 974}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 1, "family": "body_vs_caller", "params": {"c": 321, "n": 829}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 2, "family": "body_vs_caller", "params": {"c": 483, "n": 698}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 3, "family": "body_vs_caller", "params": {"c": 528, "n": 953}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 4, "family": "body_vs_caller", "params": {"c": 446, "n": 767}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 5, "family": "body_vs_caller", "params": {"c": 594, "n": 768}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 6, "family": "body_vs_caller", "params": {"c": 607, "n": 942}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 7, "family": "body_vs_caller", "params": {"c": 590, "n": 628}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 8, "family": "body_vs_caller", "params": {"c": 287, "n": 347}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 9, "family": "body_vs_caller", "params": {"c": 149, "n": 708}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 10, "family": "body_vs_caller", "params": {"c": 647, "n": 804}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 11, "family": "body_vs_caller", "params": {"c": 399, "n": 927}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 12, "family": "body_vs_caller", "params": {"c": 610, "n": 890}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 13, "family": "body_vs_caller", "params": {"c": 592, "n": 782}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 14, "family": "body_vs_caller", "params": {"c": 170, "n": 209}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 15, "family": "body_vs_caller", "params": {"c": 888, "n": 894}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 16, "family": "independent", "params": {"h": 597, "k": 399, "e0": 109, "e1": 698}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 17, "family": "independent", "params": {"h": 75, "k": 21, "e0": 322, "e1": 633}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 18, "family": "independent", "params": {"h": 695, "k": 511, "e0": 177, "e1": 218}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 19, "family": "independent", "params": {"h": 737, "k": 286, "e0": 231, "e1": 366}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 20, "family": "independent", "params": {"h": 792, "k": 168, "e0": 438, "e1": 897}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 21, "family": "independent", "params": {"h": 345, "k": 287, "e0": 441, "e1": 727}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 22, "family": "independent", "params": {"h": 774, "k": 268, "e0": 144, "e1": 748}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 23, "family": "independent", "params": {"h": 783, "k": 669, "e0": 301, "e1": 576}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 24, "family": "independent", "params": {"h": 825, "k": 806, "e0": 464, "e1": 868}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 25, "family": "independent", "params": {"h": 103, "k": 85, "e0": 245, "e1": 343}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 26, "family": "independent", "params": {"h": 319, "k": 49, "e0": 319, "e1": 866}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 27, "family": "independent", "params": {"h": 465, "k": 341, "e0": 166, "e1": 360}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 28, "family": "independent", "params": {"h": 774, "k": 551, "e0": 368, "e1": 720}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 29, "family": "independent", "params": {"h": 691, "k": 505, "e0": 316, "e1": 707}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 30, "family": "independent", "params": {"h": 107, "k": 77, "e0": 289, "e1": 661}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 31, "family": "independent", "params": {"h": 436, "k": 397, "e0": 430, "e1": 430}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 32, "family": "opaque_rewrite", "params": {"h": 648, "ha": 725, "reveal": "none"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 33, "family": "opaque_rewrite", "params": {"h": 620, "ha": 847, "reveal": "pos"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 34, "family": "opaque_rewrite", "params": {"h": 834, "ha": 911, "reveal": "both"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 35, "family": "opaque_rewrite", "params": {"h": 572, "ha": 572, "reveal": "none"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 36, "family": "opaque_rewrite", "params": {"h": 101, "ha": 513, "reveal": "pos"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 37, "family": "opaque_rewrite", "params": {"h": 657, "ha": 923, "reveal": "both"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 38, "family": "opaque_rewrite", "params": {"h": 871, "ha": 913, "reveal": "both"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 39, "family": "opaque_rewrite", "params": {"h": 507, "ha": 567, "reveal": "pos"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 40, "family": "opaque_rewrite", "params": {"h": 638, "ha": 638, "reveal": "pos"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 41, "family": "opaque_rewrite", "params": {"h": 843, "ha": 954, "reveal": "pos"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 42, "family": "opaque_rewrite", "params": {"h": 447, "ha": 598, "reveal": "both"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 43, "family": "opaque_rewrite", "params": {"h": 773, "ha": 902, "reveal": "pos"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 44, "family": "opaque_rewrite", "params": {"h": 461, "ha": 461, "reveal": "none"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 45, "family": "opaque_rewrite", "params": {"h": 687, "ha": 687, "reveal": "both"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 46, "family": "opaque_rewrite", "params": {"h": 386, "ha": 438, "reveal": "pos"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 47, "family": "opaque_rewrite", "params": {"h": 239, "ha": 376, "reveal": "both"}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 48, "family": "post_strengthen", "params": {"c": 272, "t": 129, "n": 823}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 49, "family": "post_strengthen", "params": {"c": 382, "t": 67, "n": 685}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 50, "family": "post_strengthen", "params": {"c": 778, "t": 618, "n": 884}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 51, "family": "post_strengthen", "params": {"c": 508, "t": 428, "n": 832}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 52, "family": "post_strengthen", "params": {"c": 617, "t": 524, "n": 819}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 53, "family": "post_strengthen", "params": {"c": 286, "t": 214, "n": 725}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 54, "family": "post_strengthen", "params": {"c": 716, "t": 589, "n": 992}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 55, "family": "post_strengthen", "params": {"c": 672, "t": 517, "n": 778}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 56, "family": "post_strengthen", "params": {"c": 223, "t": 108, "n": 709}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 57, "family": "post_strengthen", "params": {"c": 421, "t": 209, "n": 479}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 58, "family": "post_strengthen", "params": {"c": 724, "t": 598, "n": 769}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 59, "family": "post_strengthen", "params": {"c": 638, "t": 616, "n": 766}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 60, "family": "post_strengthen", "params": {"c": 344, "t": 295, "n": 957}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 61, "family": "post_strengthen", "params": {"c": 426, "t": 343, "n": 426}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 62, "family": "post_strengthen", "params": {"c": 193, "t": 136, "n": 394}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 63, "family": "post_strengthen", "params": {"c": 680, "t": 612, "n": 942}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 64, "family": "post_weaken", "params": {"e0": 170, "e1": 368, "n": 186, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 65, "family": "post_weaken", "params": {"e0": 372, "e1": 552, "n": 789, "reveal_hi": false, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 66, "family": "post_weaken", "params": {"e0": 282, "e1": 520, "n": 813, "reveal_hi": false, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 67, "family": "post_weaken", "params": {"e0": 366, "e1": 518, "n": 721, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 68, "family": "post_weaken", "params": {"e0": 224, "e1": 406, "n": 251, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 69, "family": "post_weaken", "params": {"e0": 430, "e1": 638, "n": 951, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 70, "family": "post_weaken", "params": {"e0": 104, "e1": 221, "n": 407, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 71, "family": "post_weaken", "params": {"e0": 332, "e1": 412, "n": 932, "reveal_hi": true, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 72, "family": "post_weaken", "params": {"e0": 123, "e1": 266, "n": 588, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 73, "family": "post_weaken", "params": {"e0": 213, "e1": 402, "n": 403, "reveal_hi": true, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 74, "family": "post_weaken", "params": {"e0": 408, "e1": 645, "n": 460, "reveal_hi": true, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 75, "family": "post_weaken", "params": {"e0": 418, "e1": 821, "n": 800, "reveal_hi": true, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 76, "family": "post_weaken", "params": {"e0": 455, "e1": 456, "n": 788, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 77, "family": "post_weaken", "params": {"e0": 392, "e1": 570, "n": 656, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 78, "family": "post_weaken", "params": {"e0": 224, "e1": 334, "n": 637, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 79, "family": "post_weaken", "params": {"e0": 434, "e1": 837, "n": 938, "reveal_hi": true, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 80, "family": "pre_narrow", "params": {"h0": 682, "ha": 557, "v": 393, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 81, "family": "pre_narrow", "params": {"h0": 284, "ha": 276, "v": 137, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 82, "family": "pre_narrow", "params": {"h0": 667, "ha": 383, "v": 214, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 83, "family": "pre_narrow", "params": {"h0": 332, "ha": 236, "v": 105, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 84, "family": "pre_narrow", "params": {"h0": 475, "ha": 451, "v": 188, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 85, "family": "pre_narrow", "params": {"h0": 250, "ha": 242, "v": 64, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 86, "family": "pre_narrow", "params": {"h0": 805, "ha": 39, "v": 36, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 87, "family": "pre_narrow", "params": {"h0": 366, "ha": 219, "v": 350, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 88, "family": "pre_narrow", "params": {"h0": 560, "ha": 559, "v": 377, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 89, "family": "pre_narrow", "params": {"h0": 180, "ha": 77, "v": 103, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 90, "family": "pre_narrow", "params": {"h0": 825, "ha": 367, "v": 272, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 91, "family": "pre_narrow", "params": {"h0": 751, "ha": 512, "v": 440, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 92, "family": "pre_narrow", "params": {"h0": 145, "ha": 104, "v": 120, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 93, "family": "pre_narrow", "params": {"h0": 226, "ha": 53, "v": 181, "b_changes_caller": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 94, "family": "pre_narrow", "params": {"h0": 767, "ha": 690, "v": 71, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 95, "family": "pre_narrow", "params": {"h0": 197, "ha": 146, "v": 116, "b_changes_caller": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 96, "family": "pre_strengthen", "params": {"h0": 622, "hc": 649, "v": 583}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 97, "family": "pre_strengthen", "params": {"h0": 125, "hc": 86, "v": 73}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 98, "family": "pre_strengthen", "params": {"h0": 543, "hc": 546, "v": 489}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 99, "family": "pre_strengthen", "params": {"h0": 395, "hc": 391, "v": 365}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 100, "family": "pre_strengthen", "params": {"h0": 326, "hc": 290, "v": 323}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 101, "family": "pre_strengthen", "params": {"h0": 344, "hc": 304, "v": 342}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 102, "family": "pre_strengthen", "params": {"h0": 547, "hc": 534, "v": 510}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 103, "family": "pre_strengthen", "params": {"h0": 599, "hc": 582, "v": 579}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 104, "family": "pre_strengthen", "params": {"h0": 415, "hc": 375, "v": 410}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 105, "family": "pre_strengthen", "params": {"h0": 885, "hc": 853, "v": 884}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 106, "family": "pre_strengthen", "params": {"h0": 193, "hc": 187, "v": 159}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 107, "family": "pre_strengthen", "params": {"h0": 99, "hc": 67, "v": 75}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 108, "family": "pre_strengthen", "params": {"h0": 586, "hc": 563, "v": 579}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 109, "family": "pre_strengthen", "params": {"h0": 762, "hc": 793, "v": 747}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 110, "family": "pre_strengthen", "params": {"h0": 421, "hc": 427, "v": 394}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 111, "family": "pre_strengthen", "params": {"h0": 808, "hc": 835, "v": 783}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 112, "family": "pre_weaken", "params": {"h0": 623, "k": 40, "v": 438, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 113, "family": "pre_weaken", "params": {"h0": 633, "k": 306, "v": 40, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 114, "family": "pre_weaken", "params": {"h0": 892, "k": 568, "v": 441, "opaque": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 115, "family": "pre_weaken", "params": {"h0": 843, "k": 595, "v": 211, "opaque": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 116, "family": "pre_weaken", "params": {"h0": 283, "k": 0, "v": 260, "opaque": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 117, "family": "pre_weaken", "params": {"h0": 660, "k": 511, "v": 445, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 118, "family": "pre_weaken", "params": {"h0": 657, "k": 106, "v": 404, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 119, "family": "pre_weaken", "params": {"h0": 260, "k": 120, "v": 259, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 120, "family": "pre_weaken", "params": {"h0": 412, "k": 169, "v": 74, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 121, "family": "pre_weaken", "params": {"h0": 192, "k": 36, "v": 55, "opaque": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 122, "family": "pre_weaken", "params": {"h0": 674, "k": 446, "v": 380, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 123, "family": "pre_weaken", "params": {"h0": 480, "k": 437, "v": 360, "opaque": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 124, "family": "pre_weaken", "params": {"h0": 378, "k": 32, "v": 227, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 125, "family": "pre_weaken", "params": {"h0": 778, "k": 665, "v": 642, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 126, "family": "pre_weaken", "params": {"h0": 885, "k": 391, "v": 312, "opaque": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 127, "family": "pre_weaken", "params": {"h0": 376, "k": 244, "v": 32, "opaque": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 128, "family": "refine_vs_spec", "params": {"q0": 349, "a": 255, "qb": 133, "v": 227}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 129, "family": "refine_vs_spec", "params": {"q0": 408, "a": 57, "qb": 36, "v": 52}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 130, "family": "refine_vs_spec", "params": {"q0": 204, "a": 35, "qb": 31, "v": 85}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 131, "family": "refine_vs_spec", "params": {"q0": 83, "a": 77, "qb": 9, "v": 71}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 132, "family": "refine_vs_spec", "params": {"q0": 403, "a": 35, "qb": 13, "v": 214}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 133, "family": "refine_vs_spec", "params": {"q0": 261, "a": 166, "qb": 32, "v": 244}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 134, "family": "refine_vs_spec", "params": {"q0": 313, "a": 22, "qb": 3, "v": 168}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 135, "family": "refine_vs_spec", "params": {"q0": 382, "a": 159, "qb": 40, "v": 115}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 136, "family": "refine_vs_spec", "params": {"q0": 141, "a": 61, "qb": 9, "v": 92}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 137, "family": "refine_vs_spec", "params": {"q0": 66, "a": 24, "qb": 19, "v": 24}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 138, "family": "refine_vs_spec", "params": {"q0": 495, "a": 109, "qb": 38, "v": 299}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 139, "family": "refine_vs_spec", "params": {"q0": 165, "a": 118, "qb": 84, "v": 137}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 140, "family": "refine_vs_spec", "params": {"q0": 256, "a": 50, "qb": 34, "v": 222}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 141, "family": "refine_vs_spec", "params": {"q0": 224, "a": 205, "qb": 182, "v": 191}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 142, "family": "refine_vs_spec", "params": {"q0": 242, "a": 82, "qb": 67, "v": 95}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 143, "family": "refine_vs_spec", "params": {"q0": 419, "a": 392, "qb": 42, "v": 93}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 144, "family": "remove_vs_call", "params": {"h": 511}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 145, "family": "remove_vs_call", "params": {"h": 283}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 146, "family": "remove_vs_call", "params": {"h": 639}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 147, "family": "remove_vs_call", "params": {"h": 465}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 148, "family": "remove_vs_call", "params": {"h": 263}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 149, "family": "remove_vs_call", "params": {"h": 794}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 150, "family": "remove_vs_call", "params": {"h": 835}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 151, "family": "remove_vs_call", "params": {"h": 724}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 152, "family": "remove_vs_call", "params": {"h": 33}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 153, "family": "remove_vs_call", "params": {"h": 33}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 154, "family": "remove_vs_call", "params": {"h": 891}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 155, "family": "remove_vs_call", "params": {"h": 646}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 156, "family": "remove_vs_call", "params": {"h": 91}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 157, "family": "remove_vs_call", "params": {"h": 465}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 158, "family": "remove_vs_call", "params": {"h": 599}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 159, "family": "remove_vs_call", "params": {"h": 340}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 160, "family": "spec_body", "params": {"c0": 636, "ca": 562, "n": 718, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 161, "family": "spec_body", "params": {"c0": 301, "ca": 291, "n": 943, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 162, "family": "spec_body", "params": {"c0": 440, "ca": 257, "n": 503, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 163, "family": "spec_body", "params": {"c0": 543, "ca": 298, "n": 943, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 164, "family": "spec_body", "params": {"c0": 579, "ca": 543, "n": 719, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 165, "family": "spec_body", "params": {"c0": 793, "ca": 875, "n": 865, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 166, "family": "spec_body", "params": {"c0": 535, "ca": 880, "n": 768, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 167, "family": "spec_body", "params": {"c0": 375, "ca": 178, "n": 797, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 168, "family": "spec_body", "params": {"c0": 613, "ca": 326, "n": 746, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 169, "family": "spec_body", "params": {"c0": 404, "ca": 827, "n": 698, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 170, "family": "spec_body", "params": {"c0": 665, "ca": 695, "n": 908, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 171, "family": "spec_body", "params": {"c0": 135, "ca": 199, "n": 704, "through": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 172, "family": "spec_body", "params": {"c0": 101, "ca": 412, "n": 703, "through": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 173, "family": "spec_body", "params": {"c0": 682, "ca": 835, "n": 701, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 174, "family": "spec_body", "params": {"c0": 550, "ca": 618, "n": 808, "through": false}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 175, "family": "spec_body", "params": {"c0": 748, "ca": 248, "n": 934, "through": true}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 176, "family": "two_weakenings", "params": {"ga": 520, "kb": 558, "hb": 932}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 177, "family": "two_weakenings", "params": {"ga": 362, "kb": 347, "hb": 791}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 178, "family": "two_weakenings", "params": {"ga": 417, "kb": 200, "hb": 710}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 179, "family": "two_weakenings", "params": {"ga": 426, "kb": 560, "hb": 864}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 180, "family": "two_weakenings", "params": {"ga": 357, "kb": 287, "hb": 728}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 181, "family": "two_weakenings", "params": {"ga": 310, "kb": 317, "hb": 688}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 182, "family": "two_weakenings", "params": {"ga": 355, "kb": 165, "hb": 500}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 183, "family": "two_weakenings", "params": {"ga": 187, "kb": 505, "hb": 674}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 184, "family": "two_weakenings", "params": {"ga": 332, "kb": 475, "hb": 705}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 185, "family": "two_weakenings", "params": {"ga": 278, "kb": 260, "hb": 623}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 186, "family": "two_weakenings", "params": {"ga": 257, "kb": 190, "hb": 352}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": false}
+{"arm": "truth", "k": 187, "family": "two_weakenings", "params": {"ga": 560, "kb": 237, "hb": 836}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 188, "family": "two_weakenings", "params": {"ga": 261, "kb": 379, "hb": 711}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 189, "family": "two_weakenings", "params": {"ga": 468, "kb": 262, "hb": 827}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 190, "family": "two_weakenings", "params": {"ga": 312, "kb": 577, "hb": 912}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}
+{"arm": "truth", "k": 191, "family": "two_weakenings", "params": {"ga": 179, "kb": 283, "hb": 539}, "merge": true, "base": true, "a": true, "b": true, "truth_merge": true}

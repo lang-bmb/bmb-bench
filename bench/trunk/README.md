@@ -142,3 +142,15 @@ The points, as written before that run:
 - A failing proof makes `bmb build` and `bmb verify` exit with a code other than 0 and still write `--stats`.
 - The count of `skipped` rows (`merge-not-a-plan`) and of rows where `truth` and `truth_bmb` differ; both are expected to be near 0.
 - The cost of the truth check and of the dependence probes, which is outside the arms and not in any row: one whole proof through the ground cache per distinct tree, and for the Rust arms one `cargo test --no-run` with oracle tests per distinct tree.
+
+## Results and later checks
+
+Added after the freeze; nothing above is changed by it.
+
+| Directory or file | Contents |
+| --- | --- |
+| `results/registered-1/` | the registered run (ten cells and the pair set) and its verdict lines |
+| `results/supplementary-1/` | four cells repeated with the fixed compiler (arms F, FQ, G, Q); not a registered verdict |
+| `results/supplementary-2/` | the pair set with the fixed compiler, a truth check without caches and arm F, and the cold proofs with five compilers that show why the pair set has 46 failing merges where the earlier replay had 58 (the "58 expected" of verdict line 1 was written from that replay); not a registered verdict |
+| `pairs_supp.py`, `test_pairs_supp.py` | the driver of `results/supplementary-2/` and its tests. It imports `trunk.py` and is not one of the frozen files |
+| `../recheck-2026-12/` | the cost of every arm by component (product build, test build, test run, proof), the ratios with and without Rust's product build, and how T and F decided the ten cells, recomputed from the rows |
