@@ -722,7 +722,7 @@ def account(rows, name, by):
             if (r.get("gate", "build") == "verify") == (name == "B1p"):
                 out[r["k"]] = (r["cpu"], r["wall"])
         elif r["arm"] == "rust" and name in KINDS:
-            if name == "R1c" and not by[r["k"]]["rust_crate"]:
+            if name != "R1" and not by[r["k"]]["rust_crate"]:   # every account but R1 is over the crate's commits
                 continue
             out[r["k"]] = (sum(r["cost"][x][0] for x in KINDS[name] if x in r["cost"]),
                            sum(r["cost"][x][1] for x in KINDS[name] if x in r["cost"]))

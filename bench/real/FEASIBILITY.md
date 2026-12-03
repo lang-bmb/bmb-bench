@@ -25,7 +25,7 @@ So "the same two measurements on a real history" has, today, 93 BMB commits of w
 The fear was that an old tree would not compile with today's compiler. It does not hold for this range:
 
 - `bmb check` with the compiler of `b09093b0` accepts the `selfhost/` tree of **93 of 93** commits.
-- The proof gate and build with the same binary (`b1`, cache kept): see section 5 for how many of the 93 pass.
+- The proof gate and build with the same binary (`b1`, cache kept) pass at **93 of 93** commits (section 5).
 - The pins did not move inside the range: Z3 4.15.4, LLVM 18, Rust 1.97.0 at every commit (`scripts/toolchain.env` changed once, in a comment; `rust-toolchain.toml` not at all).
 
 What a fixed compiler loses, plainly:
@@ -71,11 +71,84 @@ From `bmb reads` on every tree (`defs.jsonl`), the port's definitions only (the 
 
 ## 5. Cost of the BMB side
 
-PILOT_B1_SECTION
+All timed rows: compiler of `b09093b0`, cache kept between commits, one arm at a time on an otherwise idle machine, **one run per commit, a pilot**. `bmb` works in one process (CPU and wall agree within 2%).
+
+**The gate and the build over the whole range (`b1`, 93 commits).** All 93 trees prove and build: **93 of 93**, no definition unverified at any commit.
+
+| Subset | Commits | CPU s | Wall s |
+| --- | --- | --- | --- |
+| all port commits | 93 | 8,779 | 8,913 |
+| twins | 43 | 4,021 | 4,074 |
+| while the port was being written (to row 119) | 82 | 6,912 | 7,020 |
+| after the port was complete | 11 | 1,867 | 1,892 |
+
+Per commit: minimum 2.1 CPU s, quartiles 61 and 115, median 90, 90% 159, maximum 323 (row 121, the first after the port was complete: 345 definitions encoded, 329 keys changed that the commit did not write). 7,162 definitions were encoded over the 93 steps for a last tree of 3,611 (the library's included).
+
+**One proof from scratch** (`b0`, empty cache, proof and build):
+
+| Tree | Definitions verified | CPU s | Wall s |
+| --- | --- | --- | --- |
+| row 61 (29 files) | 1,779 | 326 | 340 |
+| row 136, the last (60 files) | 3,611 | 881 | 917 |
+| row 121, the proof alone (`bmb verify`, the warm-up of the proof-only replay) | | 700 | 731 |
+
+**One incremental step.** After the port was complete the median step is 143 CPU s (126 to 323). It is not small against the cold 881 s, and the reason is a floor, not proof work:
+
+| On the last tree, nothing changed | CPU s |
+| --- | --- |
+| `bmb check` (parse and type check) | 2.4 |
+| `bmb verify`, kept cache, 0 definitions encoded (two runs: 50.1, 50.6) | 50 |
+| `bmb build`, kept cache, 0 encoded, 446 definitions lowered again (the `--noop` row) | 130 |
+
+So an incremental step on the finished port costs about 130 CPU s before any changed definition is proved: about 50 s to find that nothing needs proving and about 80 s of build. Of the 1,867 CPU s of the eleven commits after the port was complete, about 1,430 (11 x 130) are this floor. (The task statement mentions a compiler change expected to halve the warm no-change time; the pilot's compiler is `b09093b0` and whether that change is in it was not checked.)
+
+**The proof alone on the slice** (`b1-verify.jsonl`, rows 122 to 125, its own cache warmed at row 121): 59, 69, 115 and 78 CPU s; 321 in all, against 571 for proof and build on the same four commits. The no-op of the proof-only replay at row 125: 58 CPU s.
+
+**What the cache did.** At the last eleven commits a median of 19 definitions were encoded per step (0 to 345) out of about 3,600; the rest were reused.
+
+**Cost of a full BMB run**, from the pilot itself: the whole `b1` arm is 2.5 hours (measured); a proof-only replay of the range is less than that; a cold proof at each of the 39 commits that change a type declaration is under 9.6 CPU hours (39 x 881 s as the upper bound; early trees are smaller).
 
 ## 6. Cost of the Rust side
 
-PILOT_RUST_SECTION
+**Sizing.** A slice of the commits after the port was complete (`rust.jsonl`, rows 122 to 125: the three commits in it that change the crate, after a warm-up on row 119). Debug profile, target directory kept, `--locked`.
+
+| Row | `cargo build` CPU s (wall) | `cargo test --no-run` CPU s (wall) | `cargo test` CPU s (wall) | Tests passed / failed / ignored |
+| --- | --- | --- | --- | --- |
+| 119 (warm-up, empty target directory; in no sum) | 40.1 (37.2) | 78.8 (31.8) | 2,225.6 (1,677.4) | 398 / 0 / 1 |
+| 122 | 4.7 (4.0) | 16.7 (6.7) | 2,244.5 (1,659.3) | 400 / 0 / 1 |
+| 124 | 30.3 (16.5) | 32.0 (14.5) | 2,155.8 (1,587.3) | 400 / 0 / 1 |
+| 125 | 22.1 (11.3) | 24.5 (10.2) | 2,072.8 (1,524.2) | 401 / 0 / 1 |
+| sum of 122, 124, 125 | 57.2 | 73.2 | 6,473.1 | |
+
+- **The test run is 98% of the Rust side's cost** (6,473 of 6,603 CPU s). An incremental build of the product and of the tests together is 21 to 62 CPU s per commit.
+- The three commits build and pass in the replay environment (3 of 3). Nothing earlier in the range was built here, so whether old Rust trees build and pass today is **not known** beyond these four.
+- **No selection finer than the crate was measured.** The workspace has one member (`compiler`) at every commit of the range, and each of its test executables links the whole crate, so cargo's own granularity selects every test whenever a source file of the crate changes. The accounts say what is charged: R1c (everything, at the commits that change the crate), Rbt (the two builds only, a floor under any selection of tests), Rb (`cargo build`).
+
+**The slice, both sides** (`results/pilot-1/table.txt`; four commits, three of them change the crate; **a pilot, not a result**):
+
+| | CPU s | Wall s |
+| --- | --- | --- |
+| B1 (proof and build, 4 commits) | 571 | 575 |
+| ... the proof alone | 321 | 325 |
+| ... the product build (the difference) | 250 | |
+| R1c (3 commits) | 6,603 | 4,834 |
+| ... product build / test build / test run | 57 / 73 / 6,473 | |
+| B1 / R1c | **0.087** | 0.119 |
+| B1 / Rbt (the two Rust builds, no test run) | **4.4** | |
+| proof / (test build + test run), no product build on either side | 0.049 | |
+| proof / test build | 4.4 | |
+
+Read plainly: on this slice the BMB gate is about a twelfth of the cost of building and running the Rust tests, and more than four times the cost of the Rust builds without the test run. Which of the two the claim is about is the registration's question; the draft keeps both as lines and the pilot fails the second.
+
+**Cost of the full Rust run**, extrapolated from the slice (the suite was probably smaller early in the range, so these are upper estimates, and nothing says the early trees build):
+
+| Account | Commits | CPU hours | Wall hours |
+| --- | --- | --- | --- |
+| R1c, the whole range | 78 | about 48 | about 35 |
+| R1, the whole range | 119 | about 73 | about 53 |
+| R1c, after the port was complete | 11 | about 6.7 | about 4.9 |
+
+A registered run of both sides on the whole range is therefore about two days of one 4-CPU machine with nothing else on it (Rust about 35 hours, B1 2.5, proof-only replay under 2.5, the cold audits under 10); on the commits after the port was complete alone, under a day. Charging the port's differential tests (compiler of each commit) is not sized.
 
 ## 7. Staleness: the trunk measurement has few rows to stand on
 
@@ -92,13 +165,15 @@ The trunk replay takes commit k as written against the tree W commits earlier. `
 
 Two thirds of the port's commits cannot be moved back by even one commit: they are one line of work, each standing on the last. At W = 4 fourteen BMB commits are left that could be offered to a trunk as concurrent work, before any of them has been proved on its stale base. That is too few for the rates the trunk measurement reports (send-backs, false send-backs, integration failures), and the arms would in addition need a definition-level merge of real source text, which does not exist (the trunk harness merges generated plans).
 
+Of the commits that apply as text and are then rejected by `bmb check` (8, 4, 3 and 3 at W = 1, 2, 4, 8), every one writes no definition that the skipped commits wrote: a write-overlap test would not have seen them. They are a commit using what its predecessor added, not concurrent work.
+
 **Recommendation: do not build the trunk arms on this history now.** The cumulative-cost measurement is feasible today; the trunk measurement needs either a longer post-port history or real concurrent branches (the range has no merge commit at all: nothing in it was written on a branch beside the trunk).
 
 ## 8. What this does to the design
 
 1. **Fixed compiler, whole range, both sides pay only when their inputs change.** Feasible, and it is what `real.py run` does.
 2. **Three subsets, reported together** (all rows; twins; after the port was complete), because the whole range mixes two different things: proving new code that the Rust side wrote earlier, and editing a finished program on both sides. Which subset is primary is the maintainer's decision; this report's view is that only the third is the measurement BCB imitates, and it has 11 commits a side.
-3. **The Rust baseline is the crate's own granularity plus a floor**, not a test-selection tool (section 6 and the draft registration say why).
+3. **The Rust baseline is the crate's own granularity plus a floor**, not a test-selection tool (section 6 and the draft registration say why). The pilot lands between the two: far below the tests, well above the builds.
 4. **The differential tests stay uncharged** unless the compiler-of-each-commit form is added as a second BMB arm.
 5. **The trunk half waits.**
 
@@ -106,5 +181,6 @@ Two thirds of the port's commits cannot be moved back by even one commit: they a
 
 - `lang-bmb` at `b09093b000fe4311651be127f8ef5f1977dea248`; the fixed compiler is its release build (SHA-256 `485f3cae6053…`), Z3 4.15.4, LLVM 18.1.3, rustc and cargo 1.97.0.
 - Machine: a cloud container, 4 CPUs, Intel(R) Xeon(R) Processor @ 2.30GHz, 15 GB.
-- Sections 1 to 4 and 7 take no timing and were run while other jobs ran. The timed rows (sections 5 and 6) ran one arm at a time with nothing else on the machine; each row carries the load average.
-- Not verified: the name matching of section 3 by hand; whether the 35.7 rows per definition is the "five times the generated trees" of the task statement (the generated trees were not read again); that a first-parent walk is the right history for commits that came in through merges (none of the 93 did).
+- Sections 1 to 4 and 7 take no timing and were run while other jobs ran. The timed rows (sections 5 and 6) ran one arm at a time with nothing else on the machine; each row carries the 1-minute load average at the moment it was written, which includes the row's own command (about 1 for `bmb`, above 1 for the test run).
+- The `b1` replay was started four times (a first slice, two stops at the background time limit, one restart of the container); each start has a header line, and the first commit after a stop may have found partial work in the cache. The container kept its CPU model across the restart; whether it was the same host is not known.
+- Not verified: whether old Rust trees (before row 119) build and pass their tests today; any repeat of a timed row (one run each); the name matching of section 3 by hand; whether the 35.7 rows per definition is the "five times the generated trees" of the task statement (the generated trees were not read again); that a first-parent walk is the right history for commits that came in through merges (none of the 93 did).

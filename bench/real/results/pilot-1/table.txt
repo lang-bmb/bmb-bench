@@ -2,45 +2,66 @@ Real-history replay -- PILOT: not a registered run, not to be used for a claim
   compiler b09093b000fe4311651be127f8ef5f1977dea248 (binary sha256 485f3cae6053), Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cpus, harness not frozen (draft), bench commit 7cfa38e9, 3 start(s), highest load at a start 0.59
   compiler b09093b000fe4311651be127f8ef5f1977dea248 (binary sha256 485f3cae6053), Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cpus, harness not frozen (draft), bench commit a5141ada, 2 start(s), highest load at a start 0.56
   compiler b09093b000fe4311651be127f8ef5f1977dea248 (binary sha256 485f3cae6053), Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cpus, harness not frozen (draft), bench commit f49f0a32 +dirty, 1 start(s), highest load at a start 0.47
+  compiler b09093b000fe4311651be127f8ef5f1977dea248 (binary sha256 485f3cae6053), Intel(R) Xeon(R) Processor @ 2.30GHz, 4 cpus, harness not frozen (draft), bench commit b09292d2 +dirty, 1 start(s), highest load at a start 0.44
 b1: 93 commits, 93 pass the gate (build) with the fixed compiler
 rust: 3 commits, 3 build and pass their tests here
 commits both arms cover: k = 122..125 (sums below are over this span; a side pays nothing at a commit that changes none of its inputs)
 
 all commits: 4 commits
   B1      4 measured commits   CPU      571.4 s   wall      575.2 s
+  B1p     4 measured commits   CPU      321.1 s   wall      325.0 s
   R1      3 measured commits   CPU     6603.5 s   wall     4834.2 s
   R1c     3 measured commits   CPU     6603.5 s   wall     4834.2 s
   Rbt     3 measured commits   CPU      130.4 s   wall       63.4 s
   Rb      3 measured commits   CPU       57.2 s   wall       31.9 s
+  Rtb     3 measured commits   CPU       73.2 s   wall       31.5 s
+  Rtr     3 measured commits   CPU     6473.1 s   wall     4770.9 s
   line 1, C_B1 / C_R1c (refuted at 1 or above):                 ratio 0.087: BMB cheaper
   line 2, C_B1 / C_Rbt (below 1: holds whatever tests Rust selects): ratio 4.382: BMB dearer
   wall, B1 / R1c: 0.119
+  by component, CPU s: BMB proof 321.1, BMB product build (B1 less the proof-only replay, 4 commits) 250.3; Rust product build 57.2, test build 73.2, test run 6473.1
+  without the product build, proof / (test build + test run): ratio 0.049: BMB cheaper
+  proof / test build (no test run): ratio 4.385: BMB dearer
 
 twins (selfhost and compiler/src in one commit): 3 commits
   B1      3 measured commits   CPU      428.6 s   wall      431.9 s
+  B1p     3 measured commits   CPU      251.9 s   wall      255.3 s
   R1      3 measured commits   CPU     6603.5 s   wall     4834.2 s
   R1c     3 measured commits   CPU     6603.5 s   wall     4834.2 s
   Rbt     3 measured commits   CPU      130.4 s   wall       63.4 s
   Rb      3 measured commits   CPU       57.2 s   wall       31.9 s
+  Rtb     3 measured commits   CPU       73.2 s   wall       31.5 s
+  Rtr     3 measured commits   CPU     6473.1 s   wall     4770.9 s
   line 1, C_B1 / C_R1c (refuted at 1 or above):                 ratio 0.065: BMB cheaper
   line 2, C_B1 / C_Rbt (below 1: holds whatever tests Rust selects): ratio 3.287: BMB dearer
   wall, B1 / R1c: 0.089
+  by component, CPU s: BMB proof 251.9, BMB product build (B1 less the proof-only replay, 3 commits) 176.7; Rust product build 57.2, test build 73.2, test run 6473.1
+  without the product build, proof / (test build + test run): ratio 0.038: BMB cheaper
+  proof / test build (no test run): ratio 3.441: BMB dearer
 
 after the port was complete: 4 commits
   B1      4 measured commits   CPU      571.4 s   wall      575.2 s
+  B1p     4 measured commits   CPU      321.1 s   wall      325.0 s
   R1      3 measured commits   CPU     6603.5 s   wall     4834.2 s
   R1c     3 measured commits   CPU     6603.5 s   wall     4834.2 s
   Rbt     3 measured commits   CPU      130.4 s   wall       63.4 s
   Rb      3 measured commits   CPU       57.2 s   wall       31.9 s
+  Rtb     3 measured commits   CPU       73.2 s   wall       31.5 s
+  Rtr     3 measured commits   CPU     6473.1 s   wall     4770.9 s
   line 1, C_B1 / C_R1c (refuted at 1 or above):                 ratio 0.087: BMB cheaper
   line 2, C_B1 / C_Rbt (below 1: holds whatever tests Rust selects): ratio 4.382: BMB dearer
   wall, B1 / R1c: 0.119
+  by component, CPU s: BMB proof 321.1, BMB product build (B1 less the proof-only replay, 4 commits) 250.3; Rust product build 57.2, test build 73.2, test run 6473.1
+  without the product build, proof / (test build + test run): ratio 0.049: BMB cheaper
+  proof / test build (no test run): ratio 4.385: BMB dearer
 
-b1 again on an unchanged tree (k=136): CPU 130.4 s, wall 131.4 s
+b1 (build) again on an unchanged tree (k=136): CPU 130.4 s, wall 131.4 s
 
 b0 (empty cache) at k=136: CPU 881.4 s, wall 916.8 s, ok True
 
 b0 (empty cache) at k=61: CPU 325.9 s, wall 339.6 s, ok True
+
+b1 (verify) again on an unchanged tree (k=125): CPU 58.2 s, wall 58.6 s
 
 b1 per commit, CPU seconds: {'n': 93, 'min': 2.1, 'p25': 60.8, 'median': 90.5, 'p75': 114.7, 'p90': 159.0, 'max': 323.5, 'sum': 8779.5}
 rust per commit, CPU seconds (R1): {'n': 3, 'min': 2119.4, 'p25': 2119.4, 'median': 2218.1, 'p75': 2265.9, 'p90': 2265.9, 'max': 2265.9, 'sum': 6603.4}

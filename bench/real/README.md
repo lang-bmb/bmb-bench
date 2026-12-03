@@ -21,7 +21,8 @@ python3 bench/real/real.py stale H.jsonl D.jsonl --work W --out S.jsonl
 python3 bench/real/real.py run H.jsonl --work W --out R.jsonl --arms b1 --noop      # the same command continues a stopped run
 python3 bench/real/real.py run H.jsonl --work W --out R.jsonl --arms rust --from 119
 python3 bench/real/real.py run H.jsonl --work W --out R.jsonl --arms b0 --b0-at 60,137
-python3 bench/real/real.py table R.jsonl --history H.jsonl --complete 119
+python3 bench/real/real.py run H.jsonl --work W2 --out P.jsonl --arms b1 --gate verify      # the proof alone
+python3 bench/real/real.py table R.jsonl P.jsonl --history H.jsonl --complete 119
 python3 bench/real/test_real.py
 ```
 
@@ -47,6 +48,8 @@ One replay of `rust` serves four accounts (`table`):
 | R1c | the three commands at the commits that change the crate itself | the selection cargo's own granularity gives: all test executables link the crate. The verdict lines use this one, the cheaper of the two for Rust |
 | Rbt | the two builds, no test run | a floor: no selection of tests costs less than compiling |
 | Rb | `cargo build` alone | the build of the product, without its tests |
+
+Rbt, Rb and the two further components `table` prints (Rtb, the test build; Rtr, the test run) are summed over the commits that change the crate, as R1c. A second `b1` replay with `--gate verify` (its own `--work` directory, so its own cache) is the account B1p, the proof alone; with it `table` prints the cost by component and the ratios without the product build.
 
 A slice that does not start at the first commit warms up on the commit before it (`"initial": true`; not in any sum). `--noop` runs `b1` once more on the last tree, unchanged (`"noop": true`; not in any sum).
 

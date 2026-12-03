@@ -208,8 +208,8 @@ class Table(unittest.TestCase):
         self.assertEqual(sum(v[0] for v in real.account(data, "B1", by).values()), 60.0)   # warm-up and no-op are not in it
         self.assertEqual(sum(v[0] for v in real.account(data, "R1", by).values()), 170.0)
         self.assertEqual(sum(v[0] for v in real.account(data, "R1c", by).values()), 129.0)  # k=1 changes no crate file
-        self.assertEqual(sum(v[0] for v in real.account(data, "Rbt", by).values()), 10.0)
-        self.assertEqual(sum(v[0] for v in real.account(data, "Rb", by).values()), 3.5)
+        self.assertEqual(sum(v[0] for v in real.account(data, "Rbt", by).values()), 9.0)     # as R1c: the crate's commits
+        self.assertEqual(sum(v[0] for v in real.account(data, "Rb", by).values()), 3.0)
         with tempfile.TemporaryDirectory() as d:
             h, r = os.path.join(d, "h.jsonl"), os.path.join(d, "r.jsonl")
             open(h, "w").write("".join(json.dumps(x) + "\n" for x in hist))
@@ -219,10 +219,33 @@ class Table(unittest.TestCase):
             text = out.getvalue()
         self.assertIn("PILOT: not a registered run", text)
         self.assertIn("ratio 0.465: BMB cheaper", text)          # all commits: 60 / 129
-        self.assertIn("ratio 6.000: BMB dearer", text)           # 60 against the builds alone, 10
+        self.assertIn("ratio 6.667: BMB dearer", text)           # 60 against the builds alone, 9
         self.assertIn("twins (selfhost and compiler/src in one commit): 2 commits", text)
         self.assertIn("after the port was complete: 2 commits", text)
         self.assertIn("unchanged tree (k=3): CPU 5.0 s", text)
+
+    def test_the_proof_alone_and_the_components(self):
+        hist, rows = rows_fixture()
+        by = {c["k"]: c for c in hist[1:]}
+        proof = [dict(r, gate="verify", cpu=r["cpu"] / 2, wall=r["wall"] / 2) for r in rows[1:] if r["arm"] == "b1"]
+        data = rows[1:] + proof
+        self.assertEqual(sum(v[0] for v in real.account(data, "B1", by).values()), 60.0)   # the proof-only rows are not B1
+        self.assertEqual(sum(v[0] for v in real.account(data, "B1p", by).values()), 30.0)
+        self.assertEqual(sum(v[0] for v in real.account(data, "Rtb", by).values()), 6.0)
+        self.assertEqual(sum(v[0] for v in real.account(data, "Rtr", by).values()), 120.0)
+        with tempfile.TemporaryDirectory() as d:
+            h, r = os.path.join(d, "h.jsonl"), os.path.join(d, "r.jsonl")
+            open(h, "w").write("".join(json.dumps(x) + "\n" for x in hist))
+            open(r, "w").write("".join(json.dumps(x) + "\n" for x in rows + proof))
+            out = io.StringIO()
+            real.table(SimpleNamespace(results=[r], history=h, complete=1), file=out)
+            text = out.getvalue()
+        # all commits: proof 30, build 60 - 30; crate commits 0, 2, 3: builds 3, test builds 6, test runs 120
+        self.assertIn("BMB proof 30.0, BMB product build (B1 less the proof-only replay, 3 commits) 30.0; "
+                      "Rust product build 3.0, test build 6.0, test run 120.0", text)
+        self.assertIn("proof / (test build + test run): ratio 0.238: BMB cheaper", text)
+        self.assertIn("proof / test build (no test run): ratio 5.000: BMB dearer", text)
+        self.assertIn("b1: 3 commits, 3 pass the gate (build)", text)
 
     def test_the_band(self):
         self.assertIn("cannot be judged", real.verdict(95.0, 100.0))
