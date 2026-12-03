@@ -1,6 +1,6 @@
 # Real-history replay: registration (DRAFT, not approved)
 
-**This is a draft for the maintainer. Nothing is registered until it is approved, the inputs below are frozen by hash, and the harness has a `MANIFEST`. It was written knowing the pilot's figures (`results/pilot-1/`); section 10 says which choices were made after seeing them.**
+**This is a draft for the maintainer. Nothing is registered until it is approved, the inputs below are frozen by hash, and the harness has a `MANIFEST`. It was written knowing the pilot's figures (`results/pilot-1/`); section 10 says which choices were made after seeing them. Section 11 answers, point by point, an outside review of the generated-history results that was passed on while the pilot ran.**
 
 ## 1. The claim, in one line
 
@@ -37,13 +37,15 @@ Nothing else is cited. If the maintainer knows of a measurement of cumulative ve
 **BMB.**
 
 - **B1** (the arm the claim is about): at every commit that changes `selfhost/*.bmb`, `bmb build --cache C --stats S selfhost/*.bmb -o EXE` with the cache kept from the commit before. The proof gate and the build are one command, as in BCB.
-- **B0** (reported, judges nothing): the same command from an empty cache at sampled commits. It shows what the cache saves and what a cache loss costs.
+- **B1p** (the proof alone; the BMB side of line 3): a second replay with `bmb verify --cache C --stats S selfhost/*.bmb`, its own kept cache, no product build. It exists so that the cost can be split by component (section 5) and compared without either side's product build.
+- **B0** (judges no cost line): the same command as B1 from an empty cache. At sampled commits it shows what the cache saves and what a cache loss costs. **At every commit that adds, changes or removes a type declaration it is also the reuse audit of line 5** (section 6).
 
 **Rust.** At every commit that changes the crate (`compiler/`, the workspace manifest and lock file, the pinned toolchain): `cargo build`, `cargo test --no-run`, `cargo test`, debug profile, in a checkout of the commit with the target directory kept from the commit before.
 
 - **R1c** (the baseline of line 1): all three commands at those commits. Its test selection is: *every test of the crate when the crate changed, none otherwise*.
 - **Rbt** (the baseline of line 2): the two builds and no test run. No selection of tests, however exact, costs less: whatever is selected has to be compiled first.
 - R1 (the three commands also at commits that change only files the tests read) and Rb (`cargo build` alone) are printed beside them and judge nothing.
+- **No arm splits the Rust compiler into several crates.** The workspace has one member (`compiler`) at every commit of the range and its manifest list does not change in it. A several-crate Rust side would have to be made for this measurement, at each of the 78 commits that change the crate, by a split nobody on the project wrote; that is constructed material, and this measurement's rule is that the history is real. What is given in its place: the cost by component, the ratios without the product build (line 3), and the floors Rbt and Rb, with the pilot's sizes of what a split could save (section 11, point 4). Whether a constructed several-crate arm is added, labelled as constructed, is **decision G**.
 
 Why R1c is not a strawman, and where it could still be one:
 
@@ -59,18 +61,26 @@ Why R1c is not a strawman, and where it could still be one:
 - **Cost**: CPU seconds, user + sys of each command and everything it waited for (`wait4`), as in BCB. Wall seconds are reported beside every CPU figure and judge nothing (the BMB command is one process; cargo and the test runner use every core).
 - **Cumulative cost** of an account: the sum over the rows of the subset. Warm-up rows and no-op rows are in no sum.
 - **Subsets**, each printed, one of them primary (decision A): (i) every commit of the range; (ii) twins, the commits that change `selfhost/*.bmb` and `compiler/src` together; (iii) the commits after the port was complete (after `48744ffb`, "Port weaken, fix and the rest of the command line"), where both sides are the same program.
+- **Cost by component**, per subset: BMB proof (B1p), BMB product build (B1 less B1p over the commits both replays measured), Rust product build (`cargo build`), Rust test build (`cargo test --no-run`), Rust test run (`cargo test`). Each ratio of section 6 is printed with and without the product builds.
 - **Gate outcome per commit**: whether the fixed compiler proves and builds the tree; whether the Rust tree builds and passes its tests in the replay environment.
+- **Per-definition status of B1 and B0** at the audited commits (line 5).
 
 ## 6. What a result can and cannot refute
 
-Lines, each evaluated on the primary subset, with the others printed and labelled secondary:
+Each line names the outcome that refutes it. None follows from a gate of the harness: the harness has no equivalence gate between the two sides (it cannot have one: the two sides are different programs with different checks), so no line holds by construction. Each is evaluated on the primary subset, with the others printed and labelled secondary. A ratio between 0.9 and 1.1 cannot be judged (host variation; the band of BCB, `bench/bcb/results/inf19/`, applied to both sides alike).
 
-1. **Cost against crate-level selection.** Refuted if cumulative `C_B1 >= C_R1c`. If the ratio is between 0.9 and 1.1 the line cannot be judged (host variation; the band of BCB, `bench/bcb/results/inf19/`, applied to both sides alike).
-2. **Cost against any selection.** Holds only if `C_B1 < C_Rbt` outside the same band. If `C_Rbt <= C_B1 < C_R1c`, the report says: cheaper than crate-level selection, not shown against a finer one.
-3. **The instrument.** If the fixed compiler fails the gate on more than 5% of the BMB commits of the primary subset, the run is reported as *not a measurement of the history* (the trees are not the ones that were accepted when written) and lines 1 and 2 are not judged. The same rule for Rust: more than 5% of its commits failing to build or to pass their tests in the replay environment.
-4. **The cache is what makes it so.** Printed, not a refutation of the claim: `C_B0` at the sampled commits against `C_B1` there. If B1 at a commit is not cheaper than B0 at the same commit, the row is listed.
+| Line | Statement | The outcome that refutes it | Can it fail? What the pilot saw (not a result) |
+| --- | --- | --- | --- |
+| 1 | B1 costs less cumulative CPU than R1c (crate-level selection) | `C_B1 / C_R1c > 1.1` | It can: the cost of B1 at a commit has a floor that does not depend on the change (130 CPU s on the last tree with nothing to prove), so a history of many small port commits against a cheap test suite fails it. On this history it is unlikely to: pilot ratio 0.087 on four commits |
+| 2 | B1 costs less than Rbt (the two Rust builds, no test run): the claim then holds whatever tests Rust selects | `C_B1 / C_Rbt > 1.1` | **The pilot fails it**: ratio 4.4 on four commits. If the registered run agrees, the report says in these words: *cheaper than crate-level test selection; dearer than the Rust builds alone; not shown against a finer test selection* |
+| 3 | Without either product build: the proof (B1p) costs less than the Rust test build plus test run at the commits that change the crate | `C_B1p / (C_test build + C_test run) > 1.1`. Printed beside it, judging nothing: `C_B1p / C_test build` | It can, for the reason of line 1; the pilot's figure is in `results/pilot-1/` |
+| 4 | The replay is a measurement of the history | the fixed compiler fails the gate on more than 5% of the BMB commits of the primary subset, or more than 5% of the Rust commits fail to build or to pass their tests in the replay environment. Then lines 1 to 3 are not judged and the run is reported as *not a measurement of the history* | It can. Pilot: 0 of 93 BMB commits fail; 0 of 3 Rust commits |
+| 5 | The kept cache never accepts what a proof from nothing rejects, at the commits that edit type declarations | at any audited commit, a definition whose status under B1 is verified and under B0 (empty cache, same tree, same compiler) is anything else; or a tree B1 passes and B0 fails. One such definition refutes the line and is listed by name | It can only where a tree of the history holds a definition that does not verify. **On a history of accepted trees that may be nowhere**: see the limit below |
+| 6 | The cache is what makes B1 cheap (printed; refutes nothing about the claim) | a sampled commit where B1 is not cheaper than B0 is listed | Pilot: B0 881 CPU s on the last tree, B1 126 to 323 CPU s at the last eleven port commits |
 
-**The two checks do not establish the same thing, and no line above says they do.** BCB showed on its generated trees that the Rust tests kill the mutants that break a contract. Nothing of the kind is shown here: the port's contracts are mostly absence of run-time errors and stated properties of some functions; the Rust tests check behaviour. A result "B1 is cheaper" is a result about the cost of two gates that the same project chose for the two sides, not about equal assurance.
+**The limit of line 5.** The outside review's point is that the three known unsound reuses of the cache were all on type declarations, and that the generated histories had none. This history has them (section 11, point 1), and line 5 audits every commit that touches one. But the audit compares two verdicts on trees that the project accepted: if every definition of every such tree verifies from nothing, B1 and B0 agree whether or not the cache reused something it should not have, and line 5 passes without having tested the reuse. A reuse is unsound only when the reused verdict is wrong, and showing that needs a tree with a definition that no longer verifies after a type edit. The real history may contain such trees only by accident (a commit that was broken when written). Making them (mutating type declarations and asking whether B1 still rejects what B0 rejects) is constructed material and belongs to a separate, labelled measurement, not to this replay. The report therefore states, next to line 5, how many audited commits had any definition that B0 did not verify; if the number is zero the line is reported as *not exercised*, not as held.
+
+**The two checks do not establish the same thing, and no line above says they do.** BCB showed on its generated trees that the Rust tests kill the mutants that break a contract. Nothing of the kind is shown here: this replay injects no fault, so it measures no detection at all, by either oracle. What each side's gate looks at is different and is reported as such (section 11, point 2): the BMB gate charged here is proof only; the Rust gate is output comparison and assertions only. A result "B1 is cheaper" is a result about the cost of two gates that the same project chose for the two sides, not about equal assurance.
 
 ## 7. What is reported whatever the outcome
 
@@ -93,7 +103,9 @@ On the real history the trunk replay would be: commit k, taken as written agains
 - **C. Whether B1 is charged for the port's differential tests** (section 4).
 - **D. Whether the trunk half is built**, given the staleness figures.
 - **E. Whether a coverage-based Rust arm is built**, which only matters if the registered result lands between Rbt and R1c.
-- **F. The 5% rule of line 3** and the 0.9 to 1.1 band: both are proposals.
+- **F. The 5% rule of line 4** and the 0.9 to 1.1 band: both are proposals.
+- **G. Whether a constructed several-crate Rust arm is added** (section 4; section 11, point 4), and at which commit the split is made. This draft's view: not inside this replay; if wanted, as its own labelled measurement at one commit.
+- **H. Whether a fault-injection measurement on type declarations is run beside the replay** (the limit of line 5; section 11, points 1 and 2). It is the only way to exercise line 5 and the only way to report detection by oracle.
 
 ## 10. Known threats
 
@@ -105,4 +117,29 @@ On the real history the trunk replay would be: commit k, taken as written agains
 - **Checks of unequal strength** (section 6) and **differential tests not charged** (section 4).
 - **Solver time varies.** One run per commit; no repeat. A proof that passes within the resource limit on one run can be slower on another; rows near a limit are not identified.
 - **The host.** A cloud container; the pilot's machine is named in its rows. A registered run that is cut and continued on another machine must say so, as the trunk run did.
-- **Choices made after seeing pilot figures.** The R1c account (charging Rust only at commits that change the crate, not at commits that change only files its tests read) and line 2 (the floor Rbt in place of a coverage-based arm) were both chosen after the first sizing of the Rust suite. R1c lowers the Rust side's cost and line 2 raises the bar for BMB; neither moves the result toward BMB. The 5% rule was written before any gate outcome was known.
+- **Choices made after seeing pilot figures.** The R1c account (charging Rust only at commits that change the crate, not at commits that change only files its tests read) and line 2 (the floor Rbt in place of a coverage-based arm) were both chosen after the first sizing of the Rust suite. R1c lowers the Rust side's cost and line 2 raises the bar for BMB; neither moves the result toward BMB. The 5% rule was written before any gate outcome was known. Lines 3 and 5, arm B1p and the component table were added after the whole pilot was known, in answer to the outside review; line 3 was written knowing the pilot's proof-only figures. The pilot fails line 2 and the line was kept as written.
+
+## 11. Answers to the outside review of the generated-history results
+
+Four points and one question were passed on while the pilot ran. Each is met, or named as a limit with the reason. The figures are the pilot's (`FEASIBILITY.md`, `results/pilot-1/`).
+
+**1. The history must contain type declarations that are edited.** Met for the history; a limit for what it can show.
+
+- 61 of the 93 port commits add a type declaration (502 declarations), 39 change one (72 declarations), 1 removes one. After the port was complete, 6 of the 11 port commits change a type declaration (16 declarations) and 3 add one (9).
+- At those commits the proof keys of definitions the commit did not write change in bulk (after the port was complete: up to 329 at one commit), so the cache's handling of type edits is exercised at most of the commits the claim is about.
+- Line 5 audits every such commit against a proof from nothing. The limit is stated under line 5: on accepted trees the audit can pass without testing the reuse, and the report must then say *not exercised*. Decision H is the measurement that would exercise it.
+
+**2. The same detection oracle on both sides.** A limit, named; the costs are split by oracle.
+
+- This replay measures cost, not detection: no fault is injected, so there is no detection to report by oracle. The only detections it can see are gate failures of real commits (pilot: none on either side).
+- By oracle, what is charged: BMB, **proof only** (B1p; B1 adds the product build). Rust, **output and assertions only** (the crate's tests compare compiler output and exit codes against expectations; there is no proof). The BMB side's output oracle exists: the port's differential tests compare the port's output with the Rust compiler's, byte for byte. They are not charged, because they need the Rust compiler of the same commit (section 4). So as drafted the two sides are *not* judged by one oracle, and the claim's wording is limited to "proof gate and build".
+- What would meet the point: decision C (charge the differential tests, so BMB is charged for proof and output and the table shows the two separately), plus decision H if detection, not only cost, is to be compared. Without C the report must not describe the BMB side's check as equivalent to the Rust side's.
+
+**3. A refutation condition that can actually fail.** Met: section 6 gives each line its refuting outcome, and none holds by a gate of the harness. Line 2 is failed by the pilot as it stands.
+
+**4. A Rust arm that is not a single crate, and a cost table by component.** The table is met; the arm is a limit.
+
+- The component table and the ratios without the product build are in the harness (`real.py table`, with a proof-only replay) and in section 5; line 3 judges the ratio without the product builds.
+- The several-crate arm is not built, for the reason in section 4: one workspace member at every commit; a split would be constructed. What the pilot says about how much such an arm could matter on this history: the Rust builds are already the small part. Over the three crate commits of the slice the incremental `cargo build` cost 57 CPU s in all and the test build 73 CPU s, against 6,473 CPU s of test run. A split into crates can lower the two builds (toward zero) and the test run (toward the tests of the crates downstream of the change). Against the builds BMB already loses on the pilot (line 2), so a split cannot move that reading toward BMB. Against the test run it could move line 1 toward Rust by at most the share of the test run that belongs to crates not downstream of a change, which this draft has no measurement of. So line 1, if it holds, holds against *this crate layout*, and the report must say so.
+
+**Does the history contain real semantic merge conflicts?** No real merge at all, so none in the strict sense: the range has no merge commit; every commit was written on top of the one before. What the history does contain, from `real.py stale`: taken one commit back, 8 port commits apply cleanly as text, write no definition that the skipped commit wrote, and are rejected by `bmb check` on the resulting tree (4 at two commits back, 3 at four, 3 at eight). These are conflicts that a write-overlap test does not see, which the generated trunk histories did not have. But they are a commit using what its predecessor added, not two people's concurrent work colliding; whether they count as semantic conflicts for a trunk measurement is part of decision D. No proof was run on these trees, and the Rust side was only tried as text.

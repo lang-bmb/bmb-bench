@@ -700,9 +700,9 @@ def run(args):
 
 # -------------------------------------------------------------------- table
 
-ACCOUNTS = ("B1", "R1", "R1c", "Rbt", "Rb")
+ACCOUNTS = ("B1", "B1p", "R1", "R1c", "Rbt", "Rb", "Rtb", "Rtr")
 KINDS = {"R1": ("build", "test_build", "tests"), "R1c": ("build", "test_build", "tests"),
-         "Rbt": ("build", "test_build"), "Rb": ("build",)}
+         "Rbt": ("build", "test_build"), "Rb": ("build",), "Rtb": ("test_build",), "Rtr": ("tests",)}
 
 
 def account(rows, name, by):
@@ -716,8 +716,11 @@ def account(rows, name, by):
     for r in rows:
         if r.get("initial") or r.get("noop"):
             continue
-        if name == "B1" and r["arm"] == "b1":
-            out[r["k"]] = (r["cpu"], r["wall"])
+        if name in ("B1", "B1p") and r["arm"] == "b1":
+            # B1: the gate and the build in one command. B1p: a replay with
+            # `--gate verify`, the proof gate alone (no product build).
+            if (r.get("gate", "build") == "verify") == (name == "B1p"):
+                out[r["k"]] = (r["cpu"], r["wall"])
         elif r["arm"] == "rust" and name in KINDS:
             if name == "R1c" and not by[r["k"]]["rust_crate"]:
                 continue
@@ -761,7 +764,8 @@ def table(args, file=sys.stdout):
           f"{'; '.join(cpus)}, {h['machine']['cpus']} cpus, harness {h['machine']['harness']}, "
           f"bench commit {str(h['machine']['commit'])[:8]}{' +dirty' if h['machine']['dirty'] else ''}, "
           f"{len(ms)} start(s), highest load at a start {max(m['load'] for m in ms):.2f}")
-    b1 = [r for r in rows if r["arm"] == "b1" and not r.get("initial") and not r.get("noop")]
+    b1 = [r for r in rows if r["arm"] == "b1" and not r.get("initial") and not r.get("noop")
+          and r.get("gate", "build") == "build"]
     ru = [r for r in rows if r["arm"] == "rust" and not r.get("initial")]
     if b1:
         bad = [r for r in b1 if not r["ok"]]
@@ -795,9 +799,21 @@ def table(args, file=sys.stdout):
             p(f"  line 1, C_B1 / C_R1c (refuted at 1 or above):                 {verdict(tot['B1'][0], tot['R1c'][0])}")
             p(f"  line 2, C_B1 / C_Rbt (below 1: holds whatever tests Rust selects): {verdict(tot['B1'][0], tot['Rbt'][0])}")
             p(f"  wall, B1 / R1c: {tot['B1'][1] / tot['R1c'][1]:.3f}")
+        both = [k for k in sel if k in ks["B1"] and k in ks["B1p"]]
+        if both and tot["R1c"][2]:
+            # by component, over the commits where the proof-only replay and
+            # the gate-and-build replay both have a row
+            proof = sum(ks["B1p"][k][0] for k in both)
+            whole = sum(ks["B1"][k][0] for k in both)
+            p(f"  by component, CPU s: BMB proof {proof:.1f}, BMB product build (B1 less the proof-only replay, "
+              f"{len(both)} commits) {whole - proof:.1f}; Rust product build {tot['Rb'][0]:.1f}, "
+              f"test build {tot['Rtb'][0]:.1f}, test run {tot['Rtr'][0]:.1f}")
+            no_build = tot["Rtb"][0] + tot["Rtr"][0]
+            p(f"  without the product build, proof / (test build + test run): {verdict(tot['B1p'][0], no_build)}")
+            p(f"  proof / test build (no test run): {verdict(tot['B1p'][0], tot['Rtb'][0])}")
     for r in rows:
         if r.get("noop"):
-            p(f"\nb1 again on an unchanged tree (k={r['k']}): CPU {r['cpu']:.1f} s, wall {r['wall']:.1f} s")
+            p(f"\nb1 ({r.get('gate', 'build')}) again on an unchanged tree (k={r['k']}): CPU {r['cpu']:.1f} s, wall {r['wall']:.1f} s")
         if r["arm"] == "b0":
             p(f"\nb0 (empty cache) at k={r['k']}: CPU {r['cpu']:.1f} s, wall {r['wall']:.1f} s, ok {r['ok']}")
     if b1:
