@@ -1,0 +1,93 @@
+| History | N | W | Arm | Commits | Offered | Accepted | Sent back (false) | Integration failures | Orphaned | Skipped | CPU | Proof-only CPU | Warm-up CPU | Accepted by verdict alone |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| pairs/semantic-s1-n16-d100.jsonl | 100 | 1 | T | 192 | 192 | 146 | 46 (0) | 0 | 0 | 0 | 28.7s | 28.7s | 0.0s | 85 (0.443) |
+| pairs/semantic-s1-n16-d100.jsonl | 100 | 1 | G | 192 | 192 | 191 | 1 (0) | 45 | 0 | 0 | 0.3s |  | 0.0s |  |
+| body-heavy-1k.jsonl | 1000 | 1 | T | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 1596.4s | 1116.3s | 6.9s | 998 (0.998) |
+| body-heavy-1k.jsonl | 1000 | 1 | F | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 507.2s |  | 7.3s |  |
+| body-heavy-1k.jsonl | 1000 | 1 | FQ | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 506.0s |  | 7.7s |  |
+| body-heavy-1k.jsonl | 1000 | 1 | G | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 1354.0s |  | 6.6s |  |
+| body-heavy-1k.jsonl | 1000 | 1 | Q | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 1364.1s |  | 5.5s |  |
+| body-heavy-1k.jsonl | 1000 | 2 | T | 1000 | 999 | 993 | 6 (0) | 0 | 1 | 0 | 1598.5s | 1116.2s | 7.2s | 993 (0.994) |
+| body-heavy-1k.jsonl | 1000 | 2 | F | 1000 | 999 | 993 | 6 (0) | 0 | 1 | 0 | 505.2s |  | 7.5s |  |
+| body-heavy-1k.jsonl | 1000 | 2 | FQ | 1000 | 999 | 993 | 6 (0) | 0 | 1 | 0 | 270.6s |  | 7.7s |  |
+| body-heavy-1k.jsonl | 1000 | 2 | G | 1000 | 999 | 993 | 6 (0) | 0 | 1 | 0 | 1362.4s |  | 5.6s |  |
+| body-heavy-1k.jsonl | 1000 | 2 | Q | 1000 | 999 | 993 | 6 (0) | 0 | 1 | 0 | 744.0s |  | 5.2s |  |
+| body-heavy-1k.jsonl | 1000 | 4 | T | 1000 | 996 | 987 | 9 (0) | 0 | 4 | 0 | 1579.2s | 1100.9s | 6.9s | 987 (0.991) |
+| body-heavy-1k.jsonl | 1000 | 4 | F | 1000 | 996 | 987 | 9 (0) | 0 | 4 | 0 | 496.4s |  | 7.0s |  |
+| body-heavy-1k.jsonl | 1000 | 4 | FQ | 1000 | 996 | 987 | 9 (0) | 0 | 4 | 0 | 144.1s |  | 7.1s |  |
+| body-heavy-1k.jsonl | 1000 | 4 | G | 1000 | 995 | 984 | 11 (2) | 0 | 5 | 0 | 1344.1s |  | 5.6s |  |
+| body-heavy-1k.jsonl | 1000 | 4 | Q | 1000 | 995 | 984 | 11 (2) | 0 | 5 | 0 | 409.9s |  | 5.1s |  |
+| body-heavy-1k.jsonl | 1000 | 8 | T | 1000 | 993 | 980 | 13 (0) | 0 | 7 | 0 | 1675.2s | 1163.8s | 6.4s | 974 (0.981) |
+| body-heavy-1k.jsonl | 1000 | 8 | F | 1000 | 993 | 980 | 13 (0) | 0 | 7 | 0 | 521.3s |  | 6.6s |  |
+| body-heavy-1k.jsonl | 1000 | 8 | FQ | 1000 | 993 | 980 | 13 (0) | 0 | 7 | 0 | 88.4s |  | 6.5s |  |
+| body-heavy-1k.jsonl | 1000 | 8 | G | 1000 | 986 | 969 | 17 (5) | 0 | 14 | 0 | 1408.4s |  | 5.0s |  |
+| body-heavy-1k.jsonl | 1000 | 8 | Q | 1000 | 986 | 969 | 17 (5) | 0 | 14 | 0 | 247.7s |  | 5.2s |  |
+| body-heavy-1k.jsonl | 1000 | 16 | T | 1000 | 988 | 957 | 31 (0) | 0 | 12 | 0 | 1666.9s | 1153.1s | 7.8s | 943 (0.954) |
+| body-heavy-1k.jsonl | 1000 | 16 | F | 1000 | 988 | 957 | 31 (0) | 0 | 12 | 0 | 503.8s |  | 7.6s |  |
+| body-heavy-1k.jsonl | 1000 | 16 | FQ | 1000 | 988 | 957 | 31 (0) | 0 | 12 | 0 | 54.8s |  | 7.8s |  |
+| body-heavy-1k.jsonl | 1000 | 16 | G | 1000 | 964 | 927 | 37 (8) | 0 | 36 | 0 | 1348.6s |  | 5.6s |  |
+| body-heavy-1k.jsonl | 1000 | 16 | Q | 1000 | 964 | 927 | 37 (8) | 0 | 36 | 0 | 147.9s |  | 5.9s |  |
+| contract-heavy-1k.jsonl | 1000 | 1 | T | 1000 | 997 | 995 | 2 (0) | 0 | 3 | 0 | 1712.6s | 1195.2s | 7.8s | 986 (0.989) |
+| contract-heavy-1k.jsonl | 1000 | 1 | F | 1000 | 997 | 995 | 2 (0) | 0 | 3 | 0 | 543.2s |  | 7.6s |  |
+| contract-heavy-1k.jsonl | 1000 | 1 | FQ | 1000 | 997 | 995 | 2 (0) | 0 | 3 | 0 | 545.5s |  | 7.5s |  |
+| contract-heavy-1k.jsonl | 1000 | 1 | G | 1000 | 997 | 994 | 3 (1) | 0 | 3 | 0 | 1521.3s |  | 5.5s |  |
+| contract-heavy-1k.jsonl | 1000 | 1 | Q | 1000 | 997 | 994 | 3 (1) | 0 | 3 | 0 | 1524.4s |  | 5.5s |  |
+| contract-heavy-1k.jsonl | 1000 | 2 | T | 1000 | 991 | 983 | 8 (0) | 0 | 9 | 0 | 1582.8s | 1107.9s | 7.4s | 971 (0.980) |
+| contract-heavy-1k.jsonl | 1000 | 2 | F | 1000 | 991 | 983 | 8 (0) | 0 | 9 | 0 | 498.2s |  | 7.1s |  |
+| contract-heavy-1k.jsonl | 1000 | 2 | FQ | 1000 | 991 | 983 | 8 (0) | 0 | 9 | 0 | 266.8s |  | 7.3s |  |
+| contract-heavy-1k.jsonl | 1000 | 2 | G | 1000 | 992 | 983 | 9 (2) | 0 | 8 | 0 | 1398.2s |  | 5.3s |  |
+| contract-heavy-1k.jsonl | 1000 | 2 | Q | 1000 | 992 | 983 | 9 (2) | 0 | 8 | 0 | 758.7s |  | 5.7s |  |
+| contract-heavy-1k.jsonl | 1000 | 4 | T | 1000 | 991 | 982 | 9 (0) | 0 | 9 | 0 | 1540.5s | 1078.1s | 6.2s | 958 (0.967) |
+| contract-heavy-1k.jsonl | 1000 | 4 | F | 1000 | 991 | 982 | 9 (0) | 0 | 9 | 0 | 476.4s |  | 6.2s |  |
+| contract-heavy-1k.jsonl | 1000 | 4 | FQ | 1000 | 991 | 982 | 9 (0) | 0 | 9 | 0 | 140.8s |  | 6.1s |  |
+| contract-heavy-1k.jsonl | 1000 | 4 | G | 1000 | 989 | 978 | 11 (3) | 0 | 11 | 0 | 1344.6s |  | 5.1s |  |
+| contract-heavy-1k.jsonl | 1000 | 4 | Q | 1000 | 989 | 978 | 11 (3) | 0 | 11 | 0 | 410.1s |  | 5.1s |  |
+| contract-heavy-1k.jsonl | 1000 | 8 | T | 1000 | 983 | 967 | 16 (0) | 0 | 17 | 0 | 1252.5s | 875.2s | 7.4s | 925 (0.941) |
+| contract-heavy-1k.jsonl | 1000 | 8 | F | 1000 | 983 | 967 | 16 (0) | 0 | 17 | 0 | 373.8s |  | 7.5s |  |
+| contract-heavy-1k.jsonl | 1000 | 8 | FQ | 1000 | 983 | 967 | 16 (0) | 0 | 17 | 0 | 63.7s |  | 7.4s |  |
+| contract-heavy-1k.jsonl | 1000 | 8 | G | 1000 | 957 | 936 | 21 (7) | 0 | 42 | 1 | 1031.7s |  | 5.6s |  |
+| contract-heavy-1k.jsonl | 1000 | 8 | Q | 1000 | 957 | 936 | 21 (7) | 0 | 42 | 1 | 186.9s |  | 5.5s |  |
+| contract-heavy-1k.jsonl | 1000 | 16 | T | 1000 | 972 | 941 | 31 (0) | 0 | 28 | 0 | 1148.1s | 802.1s | 5.2s | 875 (0.900) |
+| contract-heavy-1k.jsonl | 1000 | 16 | F | 1000 | 972 | 941 | 31 (0) | 0 | 28 | 0 | 322.1s |  | 5.2s |  |
+| contract-heavy-1k.jsonl | 1000 | 16 | FQ | 1000 | 972 | 941 | 31 (0) | 0 | 28 | 0 | 35.1s |  | 5.1s |  |
+| contract-heavy-1k.jsonl | 1000 | 16 | G | 1000 | 924 | 887 | 37 (13) | 0 | 75 | 1 | 857.4s |  | 4.1s |  |
+| contract-heavy-1k.jsonl | 1000 | 16 | Q | 1000 | 924 | 887 | 37 (13) | 0 | 75 | 1 | 100.5s |  | 4.1s |  |
+
+Verdict lines (registered cells):
+
+1. H-TRUNK, first clause (no integration failure): T let in 0 failing commits over 10 cells; pair set: T let in 0 of 46 pairs whose merge fails the truth check - not refuted.
+2. H-TRUNK, second clause (C_T >= C_F refutes a cell): 10 of 10 cells refuted - REFUTED (a majority).
+   - body-heavy-1k.jsonl W=1: C_T 1596.4s (proof only 1116.3s), C_F 507.2s (refuted)
+   - body-heavy-1k.jsonl W=2: C_T 1598.5s (proof only 1116.2s), C_F 505.2s (refuted)
+   - body-heavy-1k.jsonl W=4: C_T 1579.2s (proof only 1100.9s), C_F 496.4s (refuted)
+   - body-heavy-1k.jsonl W=8: C_T 1675.2s (proof only 1163.8s), C_F 521.3s (refuted)
+   - body-heavy-1k.jsonl W=16: C_T 1666.9s (proof only 1153.1s), C_F 503.8s (refuted)
+   - contract-heavy-1k.jsonl W=1: C_T 1712.6s (proof only 1195.2s), C_F 543.2s (refuted)
+   - contract-heavy-1k.jsonl W=2: C_T 1582.8s (proof only 1107.9s), C_F 498.2s (refuted)
+   - contract-heavy-1k.jsonl W=4: C_T 1540.5s (proof only 1078.1s), C_F 476.4s (refuted)
+   - contract-heavy-1k.jsonl W=8: C_T 1252.5s (proof only 875.2s), C_F 373.8s (refuted)
+   - contract-heavy-1k.jsonl W=16: C_T 1148.1s (proof only 802.1s), C_F 322.1s (refuted)
+3. ADR-0154 comparison (the cheapest of T, F, FQ against the cheapest of G, Q; 0.9 to 1.1 cannot be judged):
+   - body-heavy-1k.jsonl W=1: C_FQ/C_G = 0.374: BMB cheaper; integration failures FQ 0, G 0: BMB <= Rust holds
+   - body-heavy-1k.jsonl W=2: C_FQ/C_Q = 0.364: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+   - body-heavy-1k.jsonl W=4: C_FQ/C_Q = 0.352: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+   - body-heavy-1k.jsonl W=8: C_FQ/C_Q = 0.357: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+   - body-heavy-1k.jsonl W=16: C_FQ/C_Q = 0.371: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+   - contract-heavy-1k.jsonl W=1: C_F/C_G = 0.357: BMB cheaper; integration failures F 0, G 0: BMB <= Rust holds
+   - contract-heavy-1k.jsonl W=2: C_FQ/C_Q = 0.352: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+   - contract-heavy-1k.jsonl W=4: C_FQ/C_Q = 0.343: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+   - contract-heavy-1k.jsonl W=8: C_FQ/C_Q = 0.341: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+   - contract-heavy-1k.jsonl W=16: C_FQ/C_Q = 0.349: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+3a. As first registered and superseded on 2026-12-02 (T alone against the cheaper of G and Q); not a verdict:
+   - body-heavy-1k.jsonl W=1: C_T/C_G = 1.179: T dearer (proof only 0.824, not a verdict); integration failures T 0, G 0: T <= Rust holds
+   - body-heavy-1k.jsonl W=2: C_T/C_Q = 2.149: T dearer (proof only 1.500, not a verdict); integration failures T 0, Q 0: T <= Rust holds
+   - body-heavy-1k.jsonl W=4: C_T/C_Q = 3.853: T dearer (proof only 2.686, not a verdict); integration failures T 0, Q 0: T <= Rust holds
+   - body-heavy-1k.jsonl W=8: C_T/C_Q = 6.763: T dearer (proof only 4.699, not a verdict); integration failures T 0, Q 0: T <= Rust holds
+   - body-heavy-1k.jsonl W=16: C_T/C_Q = 11.269: T dearer (proof only 7.795, not a verdict); integration failures T 0, Q 0: T <= Rust holds
+   - contract-heavy-1k.jsonl W=1: C_T/C_G = 1.126: T dearer (proof only 0.786, not a verdict); integration failures T 0, G 0: T <= Rust holds
+   - contract-heavy-1k.jsonl W=2: C_T/C_Q = 2.086: T dearer (proof only 1.460, not a verdict); integration failures T 0, Q 0: T <= Rust holds
+   - contract-heavy-1k.jsonl W=4: C_T/C_Q = 3.756: T dearer (proof only 2.629, not a verdict); integration failures T 0, Q 0: T <= Rust holds
+   - contract-heavy-1k.jsonl W=8: C_T/C_Q = 6.702: T dearer (proof only 4.683, not a verdict); integration failures T 0, Q 0: T <= Rust holds
+   - contract-heavy-1k.jsonl W=16: C_T/C_Q = 11.428: T dearer (proof only 7.984, not a verdict); integration failures T 0, Q 0: T <= Rust holds
+4. Send-backs: T false 0 of 127 sent back (0.000); G false 38 of 151 text conflicts (0.252) - no disadvantage of T registered.
+5. Model layer: to be opened; send-backs/integration failures differ in body-heavy-1k.jsonl W=4 (T 9/0, Q 11/0), body-heavy-1k.jsonl W=8 (T 13/0, Q 17/0), body-heavy-1k.jsonl W=16 (T 31/0, Q 37/0), contract-heavy-1k.jsonl W=1 (T 2/0, G 3/0), contract-heavy-1k.jsonl W=2 (T 8/0, Q 9/0), contract-heavy-1k.jsonl W=4 (T 9/0, Q 11/0), contract-heavy-1k.jsonl W=8 (T 16/0, Q 21/0), contract-heavy-1k.jsonl W=16 (T 31/0, Q 37/0).
