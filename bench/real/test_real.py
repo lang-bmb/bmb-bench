@@ -1,0 +1,264 @@
+#!/usr/bin/env python3
+"""Gate tests of the real-history harness (bench/real/real.py).
+
+The default group starts git and python only. The repository it replays is
+a fixture made here in a temporary directory (a few commits with a
+`selfhost/` and a `compiler/`): it tests the harness's bookkeeping and is
+no measurement material. With LANG_BMB set, the committed history file must
+be what `survey` writes from lang-bmb's history. REAL_SLOW=1 (with BMB and
+LANG_BMB) adds a replay of the first commits of the real history through
+arm b1.
+
+    python3 bench/real/test_real.py
+    REAL_SLOW=1 LANG_BMB=.. BMB=.. python3 bench/real/test_real.py
+"""
+import io
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from types import SimpleNamespace
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import real  # noqa: E402
+
+
+def sh(repo, *args):
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.invalid", GIT_COMMITTER_NAME="t",
+               GIT_COMMITTER_EMAIL="t@example.invalid", GIT_AUTHOR_DATE="2026-01-01T00:00:00Z",
+               GIT_COMMITTER_DATE="2026-01-01T00:00:00Z")
+    r = subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, env=env)
+    if r.returncode != 0:
+        raise AssertionError(r.stderr)
+    return r.stdout.strip()
+
+
+def put(repo, path, text):
+    p = os.path.join(repo, path)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+def fixture(d):
+    """A repository of six commits: the crate alone, the port's first file,
+    a twin, a commit that touches neither side, a Rust-only commit, and a
+    BMB-only commit made on a side branch and merged."""
+    repo = os.path.join(d, "repo")
+    os.makedirs(repo)
+    sh(repo, "init", "-q", "-b", "main")
+    put(repo, "compiler/src/a.rs", "fn one() -> i64 {\n    1\n}\n\nfn two() -> i64 {\n    2\n}\n")
+    put(repo, "Cargo.toml", "[workspace]\n")
+    sh(repo, "add", "-A")
+    sh(repo, "commit", "-q", "-m", "crate")
+    c = {"crate": sh(repo, "rev-parse", "HEAD")}
+    put(repo, "selfhost/a.bmb", "fn one() -> i64 {\n    1\n}\n")
+    sh(repo, "add", "-A")
+    sh(repo, "commit", "-q", "-m", "port one")
+    c["port"] = sh(repo, "rev-parse", "HEAD")
+    put(repo, "selfhost/a.bmb", "fn one() -> i64 {\n    1\n}\n\nfn two() -> i64 {\n    3\n}\n")
+    put(repo, "compiler/src/a.rs", "fn one() -> i64 {\n    1\n}\n\nfn two() -> i64 {\n    3\n}\n")
+    sh(repo, "add", "-A")
+    sh(repo, "commit", "-q", "-m", "twin")
+    c["twin"] = sh(repo, "rev-parse", "HEAD")
+    put(repo, "docs/x.md", "text\n")
+    sh(repo, "add", "-A")
+    sh(repo, "commit", "-q", "-m", "docs")
+    c["docs"] = sh(repo, "rev-parse", "HEAD")
+    put(repo, "tests/run/t.bmb", "fn main() {}\n")
+    sh(repo, "add", "-A")
+    sh(repo, "commit", "-q", "-m", "a file the tests read")
+    c["data"] = sh(repo, "rev-parse", "HEAD")
+    sh(repo, "checkout", "-q", "-b", "side")
+    put(repo, "selfhost/a.bmb", "fn one() -> i64 {\n    7\n}\n\nfn two() -> i64 {\n    3\n}\n")
+    sh(repo, "add", "-A")
+    sh(repo, "commit", "-q", "-m", "side")
+    sh(repo, "checkout", "-q", "main")
+    sh(repo, "merge", "-q", "--no-ff", "side", "-m", "merge")
+    c["merge"] = sh(repo, "rev-parse", "HEAD")
+    return repo, c
+
+
+READS = "\n".join(json.dumps(x) for x in [
+    {"def": "a::f", "kind": "fn", "key": "k1", "contract": "c1", "decl": None, "uses": [],
+     "reads": [{"kind": "self", "path": "a::f", "digest": "s1"}, {"kind": "callee", "path": "a::g", "digest": "x"}]},
+    {"def": "a::g", "kind": "fn", "key": "k2", "contract": "c2", "decl": None, "uses": [],
+     "reads": [{"kind": "self", "path": "a::g", "digest": "s2"}]},
+    {"def": "std::num::abs", "kind": "fn", "key": "k", "contract": "c", "decl": None, "uses": [],
+     "reads": [{"kind": "self", "path": "std::num::abs", "digest": "s"}]},
+    {"type": "a::T", "digest": "t1"},
+])
+
+
+class Bookkeeping(unittest.TestCase):
+    def test_survey_classifies_the_commits(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo, c = fixture(d)
+            head, rows = real.survey_rows(repo, c["port"], c["merge"])
+            self.assertEqual(head["range_commits"], 5)          # first-parent: the side commit is inside the merge
+            self.assertEqual([r["commit"] for r in rows], [c["port"], c["twin"], c["data"], c["merge"]])
+            self.assertEqual([(r["bmb"], r["rust"], r["rust_crate"], r["rust_src"]) for r in rows],
+                             [(True, False, False, False), (True, True, True, True),
+                              (False, True, False, False), (True, False, False, False)])
+            self.assertEqual(rows[1]["bmb_lines"], [4, 0])
+            self.assertEqual(rows[3]["bmb_lines"], [1, 1])      # the merge counts against its first parent
+            self.assertEqual([r["k"] for r in rows], [0, 1, 2, 3])
+            self.assertEqual(real.survey_text(repo, c["port"], c["merge"]), real.survey_text(repo, c["port"], c["merge"]))
+
+    def test_rust_function_diff(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo, c = fixture(d)
+            self.assertEqual(real.rust_diff(repo, c["twin"]), {"added": [], "removed": [], "changed": ["a::two"]})
+
+    def test_cherry_pick_onto_an_older_tree(self):
+        with tempfile.TemporaryDirectory() as d:
+            repo, c = fixture(d)
+            work = os.path.join(d, "w")
+            subprocess.run(["git", "clone", "-q", repo, work], check=True)
+            # the merge's change (one() to 7) onto the tree before the twin: one() is there, it applies
+            self.assertTrue(real.cherry(work, c["port"], c["merge"], ["selfhost"]))
+            self.assertIn("7", open(os.path.join(work, "selfhost", "a.bmb")).read())
+            self.assertNotIn("two", open(os.path.join(work, "selfhost", "a.bmb")).read())
+            # onto the tree before the port: the file is not there
+            self.assertFalse(real.cherry(work, c["crate"], c["merge"], ["selfhost"]))
+
+    def test_definition_diff(self):
+        old = real.parse_reads(READS)
+        self.assertEqual(sorted(old[0]), ["a::f", "a::g"])       # the library's definitions are left out
+        self.assertEqual(old[0]["a::f"]["rows"], 2)
+        new_text = (READS.replace('"s2"', '"s2b"').replace('"k2"', '"k2b"')   # g rewritten
+                    .replace('"k1"', '"k1b"')                                 # f's key follows, f not written
+                    .replace('"t1"', '"t2"'))
+        new_text += "\n" + json.dumps({"def": "a::h", "kind": "spec fn", "key": "k3", "contract": "c3", "decl": None,
+                                       "uses": [], "reads": [{"kind": "self", "path": "a::h", "digest": "s3"}]})
+        diff = real.def_diff(old, real.parse_reads(new_text))
+        self.assertEqual(diff["added"], ["a::h"])
+        self.assertEqual(diff["changed"], ["a::g"])
+        self.assertEqual(diff["key_only"], ["a::f"])
+        self.assertEqual(diff["types_changed"], ["a::T"])
+        self.assertEqual(real.def_diff(({}, {}), old)["added"], ["a::f", "a::g"])
+
+    def test_a_cut_line_is_dropped(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "r.jsonl")
+            with open(p, "w") as f:
+                f.write('{"header": true, "machine": {}}\n{"arm": "b1", "k": 0}\n{"arm": "b1", "k"')
+            head, rows = real.load(p)
+            self.assertEqual([r["k"] for r in rows], [0])
+            real.rewrite_whole_lines(p)
+            self.assertEqual(len(open(p).read().splitlines()), 2)
+
+    def test_what_is_left_to_measure(self):
+        commits = [{"k": k, "bmb": k != 2, "rust": k in (1, 2, 4)} for k in range(6)]
+        want, warm = real.todo(commits, [], "b1", "bmb", 0, None)
+        self.assertEqual(([c["k"] for c in want], warm), ([0, 1, 3, 4, 5], None))
+        want, warm = real.todo(commits, [], "b1", "bmb", 3, 4)
+        self.assertEqual(([c["k"] for c in want], warm["k"]), ([3, 4], 1))     # a slice warms up on the commit before it
+        rows = [{"arm": "b1", "k": 1, "initial": True}, {"arm": "b1", "k": 3}, {"arm": "rust", "k": 4}]
+        want, warm = real.todo(commits, rows, "b1", "bmb", 3, 4)
+        self.assertEqual(([c["k"] for c in want], warm), ([4], None))          # a continuation does not warm up again
+        want, warm = real.todo(commits, rows, "rust", "rust", 0, None)
+        self.assertEqual([c["k"] for c in want], [1, 2])
+
+    def test_reading_a_proof_and_a_test_run(self):
+        out = "\n".join([json.dumps({"def": "a::f", "status": "verified"}), json.dumps({"def": "a::g", "status": "failed"}),
+                         json.dumps({"severity": "error", "code": "E0801"}), "not json"])
+        count, bad, codes = real.statuses(out)
+        self.assertEqual((count, bad, codes), ({"verified": 1, "failed": 1}, [["a::g", "failed"]], {"E0801": 1}))
+        text = ("test result: ok. 12 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.1s\n"
+                "test result: FAILED. 3 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1s\n")
+        self.assertEqual(real.tests_summary(text), (15, 2, 1))
+
+    def test_cpu_is_the_childs(self):
+        cpu, wall, out, err, code = real.measure([sys.executable, "-c",
+                                                  "x=0\nfor i in range(3000000): x+=i\nprint(x); raise SystemExit(3)"])
+        self.assertEqual(code, 3)
+        self.assertTrue(out.strip().isdigit())
+        self.assertGreater(cpu, 0.01)
+        self.assertGreater(wall, 0.01)
+
+
+def rows_fixture():
+    """Rows of a made-up run (a fixture of the table's arithmetic)."""
+    m = {"cpus": 4, "cpu": "fixture", "load": 0.1, "commit": "0" * 40, "dirty": False, "harness": "not frozen (draft)",
+         "bmb_sha": "f" * 64, "bmb_commit": "c" * 40}
+    hist = [{"header": True, "first": "a", "last": "b"}] + [
+        {"k": 0, "commit": "c0", "bmb": True, "rust": True, "rust_crate": True, "rust_src": True},
+        {"k": 1, "commit": "c1", "bmb": True, "rust": True, "rust_crate": False, "rust_src": False},
+        {"k": 2, "commit": "c2", "bmb": False, "rust": True, "rust_crate": True, "rust_src": True},
+        {"k": 3, "commit": "c3", "bmb": True, "rust": True, "rust_crate": True, "rust_src": True}]
+    rust = lambda k, b, tb, t: {"arm": "rust", "k": k, "commit": f"c{k}", "ok": True, "cpu": b + tb + t, "wall": b + tb + t,  # noqa: E731
+                                "cost": {"build": [b, b, 0], "test_build": [tb, tb, 0], "tests": [t, t, 0]}}
+    b1 = lambda k, c, **kw: {"arm": "b1", "k": k, "commit": f"c{k}", "ok": True, "exit": 0, "cpu": c, "wall": c,  # noqa: E731
+                             "gate": "build", **kw}
+    rows = [{"header": True, "registered": False, "machine": m},
+            b1(0, 100.0, initial=True), b1(0, 10.0), b1(1, 20.0), b1(3, 30.0), b1(3, 5.0, noop=True),
+            rust(0, 1.0, 2.0, 40.0), rust(1, 0.5, 0.5, 40.0), rust(2, 1.0, 2.0, 40.0), rust(3, 1.0, 2.0, 40.0)]
+    return hist, rows
+
+
+class Table(unittest.TestCase):
+    def test_accounts_and_lines(self):
+        hist, rows = rows_fixture()
+        by = {c["k"]: c for c in hist[1:]}
+        data = rows[1:]
+        self.assertEqual(sum(v[0] for v in real.account(data, "B1", by).values()), 60.0)   # warm-up and no-op are not in it
+        self.assertEqual(sum(v[0] for v in real.account(data, "R1", by).values()), 170.0)
+        self.assertEqual(sum(v[0] for v in real.account(data, "R1c", by).values()), 129.0)  # k=1 changes no crate file
+        self.assertEqual(sum(v[0] for v in real.account(data, "Rbt", by).values()), 10.0)
+        self.assertEqual(sum(v[0] for v in real.account(data, "Rb", by).values()), 3.5)
+        with tempfile.TemporaryDirectory() as d:
+            h, r = os.path.join(d, "h.jsonl"), os.path.join(d, "r.jsonl")
+            open(h, "w").write("".join(json.dumps(x) + "\n" for x in hist))
+            open(r, "w").write("".join(json.dumps(x) + "\n" for x in rows))
+            out = io.StringIO()
+            real.table(SimpleNamespace(results=[r], history=h, complete=1), file=out)
+            text = out.getvalue()
+        self.assertIn("PILOT: not a registered run", text)
+        self.assertIn("ratio 0.465: BMB cheaper", text)          # all commits: 60 / 129
+        self.assertIn("ratio 6.000: BMB dearer", text)           # 60 against the builds alone, 10
+        self.assertIn("twins (selfhost and compiler/src in one commit): 2 commits", text)
+        self.assertIn("after the port was complete: 2 commits", text)
+        self.assertIn("unchanged tree (k=3): CPU 5.0 s", text)
+
+    def test_the_band(self):
+        self.assertIn("cannot be judged", real.verdict(95.0, 100.0))
+        self.assertIn("BMB dearer", real.verdict(111.0, 100.0))
+        self.assertIn("BMB cheaper", real.verdict(89.0, 100.0))
+
+
+@unittest.skipUnless(os.environ.get("LANG_BMB"), "LANG_BMB is not set")
+class History(unittest.TestCase):
+    def test_the_committed_history_is_the_survey(self):
+        import lang_bmb
+        want = open(os.path.join(HERE, "history.jsonl"), encoding="utf-8").read()
+        head = json.loads(want.splitlines()[0])
+        self.assertEqual(real.survey_text(lang_bmb.root(), head["first"], head["last"]), want)
+
+
+@unittest.skipUnless(os.environ.get("REAL_SLOW") and os.environ.get("LANG_BMB"), "REAL_SLOW=1 with LANG_BMB and BMB")
+class Slow(unittest.TestCase):
+    def test_b1_on_the_first_commits_and_a_continuation(self):
+        hist = os.path.join(HERE, "history.jsonl")
+        with tempfile.TemporaryDirectory() as d:
+            out = os.path.join(d, "r.jsonl")
+            ns = SimpleNamespace(history=hist, work=os.path.join(d, "w"), out=out, arms="b1", start=0, upto=1,
+                                 b0_at=None, noop=True, gate="verify", allow_load=True, rust_trigger="any")
+            real.run(ns)
+            head, rows = real.load(out)
+            self.assertFalse(head["registered"])
+            self.assertEqual([(r["k"], r["ok"], bool(r.get("noop"))) for r in rows], [(0, True, False), (1, True, False), (1, True, True)])
+            self.assertGreater(rows[1]["status"]["verified"], rows[0]["status"]["verified"])
+            self.assertLess(rows[2]["cpu"], rows[1]["cpu"])
+            ns.noop = False
+            real.run(ns)                                  # nothing is left: a header line and no row
+            head, rows = real.load(out)
+            self.assertEqual(len(rows), 3)
+            self.assertEqual(len(head["continued"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main(warnings="ignore")

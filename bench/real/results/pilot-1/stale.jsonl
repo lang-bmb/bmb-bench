@@ -1,0 +1,647 @@
+{"header": true, "what": "staleness the history admits", "windows": [1, 2, 4, 8], "history_sha": "6b163a5ee30a5677ac7e135d0f098727bf46300cd0bff2233c8c0fd03cd32924", "machine": {"cpus": 4, "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz", "load": 0.85498046875, "rustc": "rustc 1.97.0 (2d8144b78 2026-07-07)", "cargo": "cargo 1.97.0 (c980f4866 2026-06-30)", "z3": "Z3 version 4.15.4 - 64 bit", "commit": "4081e88980582e3460d07d53c617bbb3beb93d2b", "dirty": false, "harness": "not frozen (draft)", "bmb_sha": "485f3cae605340077e634df3c353843b369d39ea648c199505e3f3cef79204da", "bmb_commit": null}}
+{"side": "bmb", "k": 2, "window": 1, "applies": false, "write_overlap": ["lib::push_token"], "disjoint": false}
+{"side": "bmb", "k": 4, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 4, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 5, "window": 1, "applies": false, "write_overlap": ["fmt::order"], "disjoint": false}
+{"side": "bmb", "k": 5, "window": 2, "applies": false, "write_overlap": ["fmt::order"], "disjoint": false}
+{"side": "bmb", "k": 8, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 8, "window": 2, "applies": false, "write_overlap": ["lib::format_parsed", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 8, "window": 4, "applies": false, "write_overlap": ["lib::format_parsed", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 9, "window": 1, "applies": false, "write_overlap": ["ast::mod_exprs", "lib::dump_stage", "main::main", "refs::module"], "disjoint": false}
+{"side": "bmb", "k": 9, "window": 2, "applies": false, "write_overlap": ["ast::mod_exprs", "lib::dump_stage", "main::main", "refs::module"], "disjoint": false}
+{"side": "bmb", "k": 9, "window": 4, "applies": false, "write_overlap": ["ast::mod_exprs", "fmt::push_type", "lib::dump_stage", "main::main", "parser::Parser::parse_mod", "refs::module"], "disjoint": false}
+{"side": "bmb", "k": 10, "window": 1, "applies": false, "write_overlap": ["<closures::Before as ast::ExprFn>::expr", "closures::bound_names", "closures::captures", "closures::fill", "closures::local_types", "closures::pass_closure", "closures::round_fn", "closures::scan", "closures::splice_impl", "closures::stmt_lets", "consts::arg_of", "consts::arm_binds", "consts::clone_cval", "consts::clone_name", "consts::clone_opt", "consts::collect", "consts::decl_sub", "consts::declared", "consts::elem_of", "consts::expr_field"], "disjoint": false}
+{"side": "bmb", "k": 10, "window": 2, "applies": false, "write_overlap": ["<closures::Before as ast::ExprFn>::expr", "ast::clone_arm", "ast::clone_assert", "ast::clone_assign", "ast::clone_assume", "ast::clone_attr", "ast::clone_attrarg", "ast::clone_block", "ast::clone_break", "ast::clone_call", "ast::clone_closure", "ast::clone_constdef", "ast::clone_expr", "ast::clone_exprkind", "ast::clone_field", "ast::clone_fieldinit", "ast::clone_fnbound", "ast::clone_fndef", "ast::clone_for", "ast::clone_ident"], "disjoint": false}
+{"side": "bmb", "k": 10, "window": 4, "applies": false, "write_overlap": ["<closures::Before as ast::ExprFn>::expr", "ast::clone_arm", "ast::clone_assert", "ast::clone_assign", "ast::clone_assume", "ast::clone_attr", "ast::clone_attrarg", "ast::clone_block", "ast::clone_break", "ast::clone_call", "ast::clone_closure", "ast::clone_constdef", "ast::clone_expr", "ast::clone_exprkind", "ast::clone_field", "ast::clone_fieldinit", "ast::clone_fnbound", "ast::clone_fndef", "ast::clone_for", "ast::clone_ident"], "disjoint": false}
+{"side": "bmb", "k": 11, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 11, "window": 2, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 11, "window": 4, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 13, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 13, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 13, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 13, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 14, "window": 1, "applies": false, "write_overlap": ["body::Body::block", "body::Body::check_fn", "body::Body::expr", "body::Body::stmt", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 14, "window": 2, "applies": false, "write_overlap": ["body::Body::block", "body::Body::check_fn", "body::Body::expr", "body::Body::stmt", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 14, "window": 4, "applies": false, "write_overlap": ["body::Body::block", "body::Body::check_fn", "body::Body::expr", "body::Body::stmt", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 14, "window": 8, "applies": false, "write_overlap": ["body::Body::block", "body::Body::check_fn", "body::Body::expr", "body::Body::stmt", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 15, "window": 1, "applies": false, "write_overlap": ["body::Body::check_fn", "body::Body::place", "body::Body::settle_lets", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 15, "window": 2, "applies": false, "write_overlap": ["body::Body::check_fn", "body::Body::measure_type", "body::Body::place", "body::Body::settle_lets", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 15, "window": 4, "applies": false, "write_overlap": ["body::Body::check_fn", "body::Body::measure_type", "body::Body::place", "body::Body::settle_lets", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 15, "window": 8, "applies": false, "write_overlap": ["body::Body::check_fn", "body::Body::measure_type", "body::Body::place", "body::Body::settle_lets", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 16, "window": 1, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 16, "window": 2, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 16, "window": 4, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 16, "window": 8, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 17, "window": 1, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 17, "window": 2, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 17, "window": 4, "applies": false, "write_overlap": ["body::Body::assert_stmt", "body::Body::bit_vector_terms", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 17, "window": 8, "applies": false, "write_overlap": ["body::Body::assert_stmt", "body::Body::bit_vector_terms", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 19, "window": 1, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 19, "window": 2, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 19, "window": 4, "applies": false, "write_overlap": ["body::Body::expr"], "disjoint": false}
+{"side": "bmb", "k": 19, "window": 8, "applies": false, "write_overlap": ["body::Body::expr"], "disjoint": false}
+{"side": "bmb", "k": 21, "window": 1, "applies": false, "write_overlap": ["body::Body::box_new", "body::Body::mem_call", "body::Body::vec_call"], "disjoint": false}
+{"side": "bmb", "k": 21, "window": 2, "applies": false, "write_overlap": ["body::Body::box_new", "body::Body::mem_call", "body::Body::vec_call"], "disjoint": false}
+{"side": "bmb", "k": 21, "window": 4, "applies": false, "write_overlap": ["body::Body::box_new", "body::Body::mem_call", "body::Body::vec_call"], "disjoint": false}
+{"side": "bmb", "k": 21, "window": 8, "applies": false, "write_overlap": ["body::Body::box_new", "body::Body::mem_call", "body::Body::vec_call"], "disjoint": false}
+{"side": "bmb", "k": 22, "window": 1, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 22, "window": 2, "applies": false, "write_overlap": ["body::Body::method"], "disjoint": false}
+{"side": "bmb", "k": 22, "window": 4, "applies": false, "write_overlap": ["body::Body::method", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 22, "window": 8, "applies": false, "write_overlap": ["body::Body::method", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 23, "window": 1, "applies": false, "write_overlap": ["body::Body::char_method", "body::Body::text_method"], "disjoint": false}
+{"side": "bmb", "k": 23, "window": 2, "applies": false, "write_overlap": ["body::Body::char_method", "body::Body::text_method"], "disjoint": false}
+{"side": "bmb", "k": 23, "window": 4, "applies": false, "write_overlap": ["body::Body::as_bytes_arg", "body::Body::char_method", "body::Body::text_arg", "body::Body::text_call", "body::Body::text_method"], "disjoint": false}
+{"side": "bmb", "k": 23, "window": 8, "applies": false, "write_overlap": ["body::Body::as_bytes_arg", "body::Body::char_method", "body::Body::text_arg", "body::Body::text_call", "body::Body::text_method"], "disjoint": false}
+{"side": "bmb", "k": 24, "window": 1, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 24, "window": 2, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 24, "window": 4, "applies": false, "write_overlap": ["body::Body::conversion", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 24, "window": 8, "applies": false, "write_overlap": ["body::Body::conversion", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 25, "window": 1, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 25, "window": 2, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 25, "window": 4, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 25, "window": 8, "applies": false, "write_overlap": ["body::Body::call", "body::new"], "disjoint": false}
+{"side": "bmb", "k": 26, "window": 1, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 26, "window": 2, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 26, "window": 4, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 26, "window": 8, "applies": false, "write_overlap": ["body::new"], "disjoint": false}
+{"side": "bmb", "k": 28, "window": 1, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 28, "window": 2, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 28, "window": 4, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 28, "window": 8, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 30, "window": 1, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 30, "window": 2, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 30, "window": 4, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 30, "window": 8, "applies": false, "write_overlap": ["body::Body::expr_inner", "lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 31, "window": 1, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 31, "window": 2, "applies": false, "write_overlap": ["lib::check", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 31, "window": 4, "applies": false, "write_overlap": ["lib::check", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 31, "window": 8, "applies": false, "write_overlap": ["lib::check", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 32, "window": 1, "applies": false, "write_overlap": ["lib::check", "lib::frontend", "lib::hash", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 32, "window": 2, "applies": false, "write_overlap": ["lib::check", "lib::frontend", "lib::hash", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 32, "window": 4, "applies": false, "write_overlap": ["lib::check", "lib::frontend", "lib::hash", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 32, "window": 8, "applies": false, "write_overlap": ["lib::check", "lib::frontend", "lib::hash", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 33, "window": 1, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 33, "window": 2, "applies": false, "write_overlap": ["identity::Ids::print", "identity::without_uses", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 33, "window": 4, "applies": false, "write_overlap": ["identity::Ids::print", "identity::without_uses", "lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 33, "window": 8, "applies": false, "write_overlap": ["identity::Ids::print", "identity::without_uses", "lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 35, "window": 1, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 35, "window": 2, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 35, "window": 4, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 35, "window": 8, "applies": false, "write_overlap": ["body::check_resolved", "lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 36, "window": 1, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 36, "window": 2, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 36, "window": 4, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 36, "window": 8, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 37, "window": 1, "applies": false, "write_overlap": ["codegen::all_types"], "disjoint": false}
+{"side": "bmb", "k": 37, "window": 2, "applies": false, "write_overlap": ["codegen::all_types"], "disjoint": false}
+{"side": "bmb", "k": 37, "window": 4, "applies": false, "write_overlap": ["codegen::all_types"], "disjoint": false}
+{"side": "bmb", "k": 37, "window": 8, "applies": false, "write_overlap": ["codegen::all_types"], "disjoint": false}
+{"side": "bmb", "k": 38, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 38, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 38, "window": 4, "applies": false, "write_overlap": ["lib::emit_llvm", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 38, "window": 8, "applies": false, "write_overlap": ["lib::emit_llvm", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 40, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::block_expr", "codegen::Gen::expr", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 40, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::block_expr", "codegen::Gen::expr", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 40, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::block_expr", "codegen::Gen::expr", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 40, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::block_expr", "codegen::Gen::expr", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 41, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::shift", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 41, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::shift", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 41, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::shift", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 41, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::shift", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 42, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::expr", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 42, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::expr", "codegen::Gen::stmt", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 42, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::expr", "codegen::Gen::stmt", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 42, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::expr", "codegen::Gen::stmt", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 43, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::expr", "codegen::Gen::loop_expr", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 43, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::loop_expr", "codegen::Gen::method", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 43, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::assign", "codegen::Gen::call", "codegen::Gen::emit_return", "codegen::Gen::expr", "codegen::Gen::if_expr", "codegen::Gen::let_stmt", "codegen::Gen::loop_expr", "codegen::Gen::method", "codegen::Gen::scalar_slot", "codegen::Gen::store_result", "codegen::imm", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 43, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::assign", "codegen::Gen::call", "codegen::Gen::emit_return", "codegen::Gen::expr", "codegen::Gen::if_expr", "codegen::Gen::let_stmt", "codegen::Gen::loop_expr", "codegen::Gen::method", "codegen::Gen::scalar_slot", "codegen::Gen::store_result", "codegen::imm", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 44, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::arr_slot", "codegen::Gen::array_lit", "codegen::Gen::assign", "codegen::Gen::call", "codegen::Gen::elem_slice", "codegen::Gen::emit_return", "codegen::Gen::expr", "codegen::Gen::if_expr", "codegen::Gen::index_expr", "codegen::Gen::let_stmt", "codegen::Gen::loop_expr", "codegen::Gen::scalar_ref_of", "codegen::Gen::scalar_slot", "codegen::Gen::store_result", "codegen::arr_len", "codegen::arr_ptr", "codegen::imm", "codegen::is_arr", "codegen::is_never", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 44, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::arr_slot", "codegen::Gen::array_lit", "codegen::Gen::assign", "codegen::Gen::call", "codegen::Gen::elem_slice", "codegen::Gen::emit_return", "codegen::Gen::expr", "codegen::Gen::for_stmt", "codegen::Gen::if_expr", "codegen::Gen::index_expr", "codegen::Gen::jump", "codegen::Gen::let_stmt", "codegen::Gen::loop_expr", "codegen::Gen::return_expr", "codegen::Gen::scalar_ref_of", "codegen::Gen::scalar_slot", "codegen::Gen::store_result", "codegen::Gen::while_stmt", "codegen::arr_len", "codegen::arr_ptr"], "disjoint": false}
+{"side": "bmb", "k": 44, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::arr_slot", "codegen::Gen::array_lit", "codegen::Gen::assign", "codegen::Gen::call", "codegen::Gen::elem_slice", "codegen::Gen::emit_return", "codegen::Gen::expr", "codegen::Gen::for_stmt", "codegen::Gen::if_expr", "codegen::Gen::index_expr", "codegen::Gen::jump", "codegen::Gen::let_stmt", "codegen::Gen::loop_expr", "codegen::Gen::return_expr", "codegen::Gen::scalar_ref_of", "codegen::Gen::scalar_slot", "codegen::Gen::store_result", "codegen::Gen::while_stmt", "codegen::arr_len", "codegen::arr_ptr"], "disjoint": false}
+{"side": "bmb", "k": 44, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::arr_slot", "codegen::Gen::array_lit", "codegen::Gen::assign", "codegen::Gen::call", "codegen::Gen::elem_slice", "codegen::Gen::emit_return", "codegen::Gen::expr", "codegen::Gen::for_stmt", "codegen::Gen::if_expr", "codegen::Gen::index_expr", "codegen::Gen::jump", "codegen::Gen::let_stmt", "codegen::Gen::loop_expr", "codegen::Gen::return_expr", "codegen::Gen::scalar_ref_of", "codegen::Gen::scalar_slot", "codegen::Gen::store_result", "codegen::Gen::while_stmt", "codegen::arr_len", "codegen::arr_ptr"], "disjoint": false}
+{"side": "bmb", "k": 45, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr"], "disjoint": false}
+{"side": "bmb", "k": 45, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::method"], "disjoint": false}
+{"side": "bmb", "k": 45, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::int_method", "codegen::Gen::method", "codegen::Gen::path_const"], "disjoint": false}
+{"side": "bmb", "k": 45, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::int_method", "codegen::Gen::method", "codegen::Gen::path_const"], "disjoint": false}
+{"side": "bmb", "k": 46, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::expr", "codegen::Gen::match_expr", "codegen::Gen::method", "codegen::Gen::try_expr"], "disjoint": false}
+{"side": "bmb", "k": 46, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::assign", "codegen::Gen::assign_place", "codegen::Gen::call", "codegen::Gen::elem_slice", "codegen::Gen::expr", "codegen::Gen::field_expr", "codegen::Gen::for_stmt", "codegen::Gen::if_expr", "codegen::Gen::index_expr", "codegen::Gen::jump", "codegen::Gen::loop_expr", "codegen::Gen::match_expr", "codegen::Gen::method", "codegen::Gen::place", "codegen::Gen::return_expr", "codegen::Gen::try_expr", "codegen::Gen::while_stmt", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 46, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::array_of", "codegen::Gen::assign", "codegen::Gen::assign_place", "codegen::Gen::call", "codegen::Gen::elem_ptr", "codegen::Gen::elem_slice", "codegen::Gen::expr", "codegen::Gen::field_expr", "codegen::Gen::for_stmt", "codegen::Gen::if_array", "codegen::Gen::if_expr", "codegen::Gen::index_expr", "codegen::Gen::jump", "codegen::Gen::loop_expr", "codegen::Gen::match_expr", "codegen::Gen::method", "codegen::Gen::place", "codegen::Gen::return_expr", "codegen::Gen::stmt", "codegen::Gen::try_expr"], "disjoint": false}
+{"side": "bmb", "k": 46, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::array_of", "codegen::Gen::assign", "codegen::Gen::assign_place", "codegen::Gen::binary", "codegen::Gen::block_expr", "codegen::Gen::call", "codegen::Gen::elem_ptr", "codegen::Gen::elem_slice", "codegen::Gen::expr", "codegen::Gen::field_expr", "codegen::Gen::for_stmt", "codegen::Gen::if_array", "codegen::Gen::if_expr", "codegen::Gen::index_expr", "codegen::Gen::jump", "codegen::Gen::loop_expr", "codegen::Gen::match_expr", "codegen::Gen::method", "codegen::Gen::place", "codegen::Gen::return_expr"], "disjoint": false}
+{"side": "bmb", "k": 47, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::clone_glue", "codegen::drop_glue", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 47, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::clone_glue", "codegen::drop_glue", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 47, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::clone_glue", "codegen::drop_glue", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 47, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::local_ty", "codegen::Gen::ty", "codegen::clone_glue", "codegen::drop_glue", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 48, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::call", "codegen::Gen::call_fn", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 48, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::binary", "codegen::Gen::call", "codegen::Gen::call_fn", "codegen::Gen::index_expr", "codegen::Gen::method", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 48, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::binary", "codegen::Gen::call", "codegen::Gen::call_fn", "codegen::Gen::index_expr", "codegen::Gen::method", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 48, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::binary", "codegen::Gen::call", "codegen::Gen::call_fn", "codegen::Gen::index_expr", "codegen::Gen::is_text_expr", "codegen::Gen::method", "codegen::emit", "codegen::lower_fn"], "disjoint": false}
+{"side": "bmb", "k": 50, "window": 1, "applies": false, "write_overlap": ["codegen::Gen::call_fn", "codegen::emit"], "disjoint": false}
+{"side": "bmb", "k": 50, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::call_fn", "codegen::emit"], "disjoint": false}
+{"side": "bmb", "k": 50, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::call_fn", "codegen::drop_visit", "codegen::emit"], "disjoint": false}
+{"side": "bmb", "k": 50, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::call_fn", "codegen::drop_visit", "codegen::emit"], "disjoint": false}
+{"side": "bmb", "k": 51, "window": 1, "applies": false, "write_overlap": ["codegen::emit", "codegen::env_runtime", "codegen::io_runtime", "codegen::sys_runtime"], "disjoint": false}
+{"side": "bmb", "k": 51, "window": 2, "applies": false, "write_overlap": ["codegen::Gen::index_expr", "codegen::Gen::is_text_expr", "codegen::emit", "codegen::env_runtime", "codegen::io_runtime", "codegen::sys_runtime"], "disjoint": false}
+{"side": "bmb", "k": 51, "window": 4, "applies": false, "write_overlap": ["codegen::Gen::index_expr", "codegen::Gen::is_text_expr", "codegen::emit", "codegen::env_runtime", "codegen::io_runtime", "codegen::sys_runtime"], "disjoint": false}
+{"side": "bmb", "k": 51, "window": 8, "applies": false, "write_overlap": ["codegen::Gen::index_expr", "codegen::Gen::is_text_expr", "codegen::emit", "codegen::env_runtime", "codegen::io_runtime", "codegen::sys_runtime"], "disjoint": false}
+{"side": "bmb", "k": 52, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 52, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 52, "window": 4, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 52, "window": 8, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 55, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 55, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 55, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 55, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 59, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 59, "window": 2, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 59, "window": 4, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 59, "window": 8, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 61, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 61, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 61, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 61, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 62, "window": 1, "applies": false, "write_overlap": ["std_units::text"], "disjoint": false}
+{"side": "bmb", "k": 62, "window": 2, "applies": false, "write_overlap": ["std_units::text"], "disjoint": false}
+{"side": "bmb", "k": 62, "window": 4, "applies": false, "write_overlap": ["std_units::text"], "disjoint": false}
+{"side": "bmb", "k": 62, "window": 8, "applies": false, "write_overlap": ["std_units::text"], "disjoint": false}
+{"side": "bmb", "k": 65, "window": 1, "applies": true, "write_overlap": ["main::main"], "disjoint": false, "checks": true}
+{"side": "bmb", "k": 65, "window": 2, "applies": true, "write_overlap": ["main::main"], "disjoint": false, "checks": true}
+{"side": "bmb", "k": 65, "window": 4, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 65, "window": 8, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 67, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 67, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 67, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 67, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 68, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 68, "window": 2, "applies": false, "write_overlap": ["encode_decls::contract_specs", "lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 68, "window": 4, "applies": false, "write_overlap": ["encode_decls::contract_specs", "lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 68, "window": 8, "applies": false, "write_overlap": ["encode_decls::contract_specs", "lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 70, "window": 1, "applies": false, "write_overlap": ["encode_spec::Enc::check_spec_recursion", "encode_spec::Enc::local_ty", "encode_spec::Enc::oblige_given", "encode_spec::dump", "encode_spec::dump_def", "encode_spec::dump_termination"], "disjoint": false}
+{"side": "bmb", "k": 70, "window": 2, "applies": false, "write_overlap": ["encode_spec::Enc::check_spec_recursion", "encode_spec::Enc::local_ty", "encode_spec::Enc::oblige_given", "encode_spec::dump", "encode_spec::dump_def", "encode_spec::dump_termination"], "disjoint": false}
+{"side": "bmb", "k": 70, "window": 4, "applies": false, "write_overlap": ["encode_spec::Enc::check_spec_recursion", "encode_spec::Enc::local_ty", "encode_spec::Enc::oblige_given", "encode_spec::dump", "encode_spec::dump_def", "encode_spec::dump_termination"], "disjoint": false}
+{"side": "bmb", "k": 70, "window": 8, "applies": false, "write_overlap": ["encode_spec::Enc::check_spec_recursion", "encode_spec::Enc::local_ty", "encode_spec::Enc::oblige_given", "encode_spec::dump", "encode_spec::dump_def", "encode_spec::dump_termination"], "disjoint": false}
+{"side": "bmb", "k": 71, "window": 1, "applies": false, "write_overlap": ["encode_exec::Exec::eval", "encode_exec::Exec::eval_binary", "encode_exec::Exec::eval_call", "encode_exec::Exec::eval_index", "encode_exec::Exec::eval_method", "encode_exec::Exec::stmt", "encode_exec::changes_length", "encode_exec::dump_body", "encode_exec::is_range", "encode_exec::is_text", "encode_exec::new_exec", "encode_exec::plain", "encode_exec::ported", "encode_exec::ported_block", "encode_exec::ported_expr", "encode_exec::ported_exprs", "encode_exec::ported_opt", "encode_spec::dump_def"], "disjoint": false}
+{"side": "bmb", "k": 71, "window": 2, "applies": false, "write_overlap": ["encode_exec::Exec::eval", "encode_exec::Exec::eval_binary", "encode_exec::Exec::eval_call", "encode_exec::Exec::eval_index", "encode_exec::Exec::eval_method", "encode_exec::Exec::stmt", "encode_exec::changes_length", "encode_exec::dump_body", "encode_exec::is_range", "encode_exec::is_text", "encode_exec::new_exec", "encode_exec::plain", "encode_exec::ported", "encode_exec::ported_block", "encode_exec::ported_expr", "encode_exec::ported_exprs", "encode_exec::ported_opt", "encode_spec::Enc::proof_param", "encode_spec::Enc::spec_method", "encode_spec::dump_def"], "disjoint": false}
+{"side": "bmb", "k": 71, "window": 4, "applies": false, "write_overlap": ["encode_exec::Exec::eval", "encode_exec::Exec::eval_binary", "encode_exec::Exec::eval_call", "encode_exec::Exec::eval_index", "encode_exec::Exec::eval_method", "encode_exec::Exec::stmt", "encode_exec::changes_length", "encode_exec::dump_body", "encode_exec::is_range", "encode_exec::is_text", "encode_exec::new_exec", "encode_exec::plain", "encode_exec::ported", "encode_exec::ported_block", "encode_exec::ported_expr", "encode_exec::ported_exprs", "encode_exec::ported_opt", "encode_spec::Enc::proof_param", "encode_spec::Enc::spec_method", "encode_spec::dump_def"], "disjoint": false}
+{"side": "bmb", "k": 71, "window": 8, "applies": false, "write_overlap": ["encode_exec::Exec::eval", "encode_exec::Exec::eval_binary", "encode_exec::Exec::eval_call", "encode_exec::Exec::eval_index", "encode_exec::Exec::eval_method", "encode_exec::Exec::stmt", "encode_exec::changes_length", "encode_exec::dump_body", "encode_exec::is_range", "encode_exec::is_text", "encode_exec::new_exec", "encode_exec::plain", "encode_exec::ported", "encode_exec::ported_block", "encode_exec::ported_expr", "encode_exec::ported_exprs", "encode_exec::ported_opt", "encode_spec::Enc::proof_param", "encode_spec::Enc::spec_method", "encode_spec::dump_def"], "disjoint": false}
+{"side": "bmb", "k": 72, "window": 1, "applies": false, "write_overlap": ["encode_exec::Exec::stmt", "encode_exec::plain", "encode_exec::ported", "encode_exec::ported_block", "encode_exec::ported_expr", "encode_exec::ported_exprs", "encode_exec::ported_opt", "encode_exec::ported_some", "encode_spec::dump_def"], "disjoint": false}
+{"side": "bmb", "k": 72, "window": 2, "applies": false, "write_overlap": ["encode_exec::Exec::stmt", "encode_exec::plain", "encode_exec::ported", "encode_exec::ported_block", "encode_exec::ported_expr", "encode_exec::ported_exprs", "encode_exec::ported_opt", "encode_exec::ported_some", "encode_spec::Enc::check_spec_recursion", "encode_spec::Enc::oblige_given", "encode_spec::dump_def", "encode_spec::push_obls"], "disjoint": false}
+{"side": "bmb", "k": 72, "window": 4, "applies": false, "write_overlap": ["encode_exec::Exec::stmt", "encode_exec::plain", "encode_exec::ported", "encode_exec::ported_block", "encode_exec::ported_expr", "encode_exec::ported_exprs", "encode_exec::ported_opt", "encode_exec::ported_some", "encode_spec::Enc::check_spec_recursion", "encode_spec::Enc::oblige_given", "encode_spec::dump_def", "encode_spec::push_obls", "encode_spec::struct_facts"], "disjoint": false}
+{"side": "bmb", "k": 72, "window": 8, "applies": false, "write_overlap": ["encode_exec::Exec::stmt", "encode_exec::plain", "encode_exec::ported", "encode_exec::ported_block", "encode_exec::ported_expr", "encode_exec::ported_exprs", "encode_exec::ported_opt", "encode_exec::ported_some", "encode_spec::Enc::check_spec_recursion", "encode_spec::Enc::oblige_given", "encode_spec::dump_def", "encode_spec::push_obls", "encode_spec::struct_facts"], "disjoint": false}
+{"side": "bmb", "k": 73, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 73, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 73, "window": 4, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 73, "window": 8, "applies": false, "write_overlap": ["lib::dump_stage", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 75, "window": 1, "applies": false, "write_overlap": ["encode_query::script_of", "main::main", "main::rlimit"], "disjoint": false}
+{"side": "bmb", "k": 75, "window": 2, "applies": false, "write_overlap": ["encode_query::script_of", "main::main", "main::rlimit"], "disjoint": false}
+{"side": "bmb", "k": 75, "window": 4, "applies": false, "write_overlap": ["encode_query::script_of", "main::main", "main::rlimit"], "disjoint": false}
+{"side": "bmb", "k": 75, "window": 8, "applies": false, "write_overlap": ["encode_query::script_of", "main::main", "main::rlimit"], "disjoint": false}
+{"side": "bmb", "k": 77, "window": 1, "applies": false, "write_overlap": ["encode_query::script_of", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 77, "window": 2, "applies": false, "write_overlap": ["encode_query::obligations", "encode_query::retry_script", "encode_query::script_of", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 77, "window": 4, "applies": false, "write_overlap": ["encode_query::obligations", "encode_query::retry_script", "encode_query::script_of", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 77, "window": 8, "applies": false, "write_overlap": ["encode_query::obligations", "encode_query::retry_script", "encode_query::script_of", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 78, "window": 1, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::script_of", "lib::verify", "prove::decide", "prove::decide_sub", "prove::key_of", "prove::limit_of", "prove::obligation", "prove::pass", "prove::run", "prove::start", "prove::sub_obligation", "prove::undecided"], "disjoint": false}
+{"side": "bmb", "k": 78, "window": 2, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::script_of", "lib::verify", "prove::decide", "prove::decide_sub", "prove::key_of", "prove::limit_of", "prove::obligation", "prove::pass", "prove::run", "prove::start", "prove::sub_obligation", "prove::undecided"], "disjoint": false}
+{"side": "bmb", "k": 78, "window": 4, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::script_of", "lib::verify", "prove::decide", "prove::decide_sub", "prove::key_of", "prove::limit_of", "prove::obligation", "prove::pass", "prove::run", "prove::start", "prove::sub_obligation", "prove::undecided"], "disjoint": false}
+{"side": "bmb", "k": 78, "window": 8, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::script_of", "lib::verify", "prove::decide", "prove::decide_sub", "prove::key_of", "prove::limit_of", "prove::obligation", "prove::pass", "prove::run", "prove::start", "prove::sub_obligation", "prove::undecided"], "disjoint": false}
+{"side": "bmb", "k": 80, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 80, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 80, "window": 4, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 80, "window": 8, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 81, "window": 1, "applies": false, "write_overlap": ["lint::run", "lint::unneeded", "sat::ctx"], "disjoint": false}
+{"side": "bmb", "k": 81, "window": 2, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::reach_encoded", "encode_query::script_of", "lib::verify", "lint::run", "lint::unneeded", "prove::pass", "sat::ctx"], "disjoint": false}
+{"side": "bmb", "k": 81, "window": 4, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::reach_encoded", "encode_query::script_of", "lib::verify", "lint::run", "lint::unneeded", "prove::pass", "sat::ctx"], "disjoint": false}
+{"side": "bmb", "k": 81, "window": 8, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::header", "encode_query::reach_encoded", "encode_query::script_of", "lib::verify", "lint::run", "lint::unneeded", "prove::pass", "sat::ctx"], "disjoint": false}
+{"side": "bmb", "k": 82, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 82, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 82, "window": 4, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 82, "window": 8, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 84, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 84, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 84, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 84, "window": 8, "applies": false, "write_overlap": ["cache::load"], "disjoint": false}
+{"side": "bmb", "k": 85, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 85, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 85, "window": 4, "applies": false, "write_overlap": ["encode_query::encoded", "lib::verify", "lint::run", "main::main", "main::per_definition_lint", "prove::pass"], "disjoint": false}
+{"side": "bmb", "k": 85, "window": 8, "applies": false, "write_overlap": ["cache::save", "encode_query::encoded", "lib::verify", "lint::run", "main::main", "main::per_definition", "main::per_definition_lint", "prove::obligation", "prove::pass", "prove::run", "prove::sub_obligation", "prove::trusting"], "disjoint": false}
+{"side": "bmb", "k": 88, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 88, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 88, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 88, "window": 8, "applies": false, "write_overlap": ["solver::ask", "solver::drain", "solver::limit_reason", "solver::read_response"], "disjoint": false}
+{"side": "bmb", "k": 90, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 90, "window": 2, "applies": false, "write_overlap": ["incremental::new", "incremental::stats_line", "main::main", "prove::definition", "prove::obligation", "prove::pass", "prove::sub_obligation", "prove::trusting"], "disjoint": false}
+{"side": "bmb", "k": 90, "window": 4, "applies": false, "write_overlap": ["incremental::new", "incremental::stats_line", "main::main", "prove::definition", "prove::obligation", "prove::pass", "prove::sub_obligation", "prove::trusting"], "disjoint": false}
+{"side": "bmb", "k": 90, "window": 8, "applies": false, "write_overlap": ["incremental::new", "incremental::stats_line", "main::main", "prove::definition", "prove::obligation", "prove::pass", "prove::split", "prove::sub_obligation", "prove::trusting"], "disjoint": false}
+{"side": "bmb", "k": 97, "window": 1, "applies": false, "write_overlap": ["prove::obligation"], "disjoint": false}
+{"side": "bmb", "k": 97, "window": 2, "applies": false, "write_overlap": ["prove::obligation", "solver::ask"], "disjoint": false}
+{"side": "bmb", "k": 97, "window": 4, "applies": false, "write_overlap": ["prove::obligation", "solver::ask"], "disjoint": false}
+{"side": "bmb", "k": 97, "window": 8, "applies": false, "write_overlap": ["prove::obligation", "solver::ask"], "disjoint": false}
+{"side": "bmb", "k": 98, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 98, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 98, "window": 4, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 98, "window": 8, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 99, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 99, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 99, "window": 4, "applies": true, "write_overlap": ["codegen::lower_fn"], "disjoint": false, "checks": true}
+{"side": "bmb", "k": 99, "window": 8, "applies": true, "write_overlap": ["codegen::lower_fn"], "disjoint": false, "checks": true}
+{"side": "bmb", "k": 102, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 102, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 102, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 102, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 103, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 103, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 103, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 103, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 105, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 105, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 105, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 105, "window": 8, "applies": false, "write_overlap": ["lib::emit_llvm", "lib::verify"], "disjoint": false}
+{"side": "bmb", "k": 106, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 106, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 106, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 106, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 107, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 107, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 107, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 107, "window": 8, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 109, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 109, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 109, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 109, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 110, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 110, "window": 2, "applies": true, "write_overlap": ["prove::decide"], "disjoint": false, "checks": true}
+{"side": "bmb", "k": 110, "window": 4, "applies": true, "write_overlap": ["prove::decide"], "disjoint": false, "checks": true}
+{"side": "bmb", "k": 110, "window": 8, "applies": true, "write_overlap": ["codegen::lower_fn", "prove::decide"], "disjoint": false, "checks": true}
+{"side": "bmb", "k": 111, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 111, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 111, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 111, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 112, "window": 1, "applies": false, "write_overlap": ["main::main", "map::def_effects", "map::l0", "map::l1", "map::l1_def", "map::l2", "map::run"], "disjoint": false}
+{"side": "bmb", "k": 112, "window": 2, "applies": false, "write_overlap": ["main::main", "map::def_effects", "map::l0", "map::l1", "map::l1_def", "map::l2", "map::run"], "disjoint": false}
+{"side": "bmb", "k": 112, "window": 4, "applies": false, "write_overlap": ["main::main", "map::def_effects", "map::l0", "map::l1", "map::l1_def", "map::l2", "map::run"], "disjoint": false}
+{"side": "bmb", "k": 112, "window": 8, "applies": false, "write_overlap": ["lib::emit_llvm", "lib::verify", "main::main", "map::def_effects", "map::l0", "map::l1", "map::l1_def", "map::l2", "map::run", "prove::escapes_of", "prove::status_lines"], "disjoint": false}
+{"side": "bmb", "k": 113, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 113, "window": 2, "applies": false, "write_overlap": ["escape::block", "escape::expr"], "disjoint": false}
+{"side": "bmb", "k": 113, "window": 4, "applies": false, "write_overlap": ["escape::block", "escape::expr"], "disjoint": false}
+{"side": "bmb", "k": 113, "window": 8, "applies": false, "write_overlap": ["escape::block", "escape::expr"], "disjoint": false}
+{"side": "bmb", "k": 114, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 114, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 114, "window": 4, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 114, "window": 8, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 115, "window": 1, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 115, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 115, "window": 4, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 115, "window": 8, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 116, "window": 1, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 116, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 116, "window": 4, "applies": false, "write_overlap": ["lib::emit_llvm", "lib::verify", "main::main", "map::proofs", "map::run", "query::run"], "disjoint": false}
+{"side": "bmb", "k": 116, "window": 8, "applies": false, "write_overlap": ["lib::emit_llvm", "lib::verify", "main::main", "map::proofs", "map::run", "query::run"], "disjoint": false}
+{"side": "bmb", "k": 117, "window": 1, "applies": false, "write_overlap": ["uses_fill::fill_uses_limited"], "disjoint": false}
+{"side": "bmb", "k": 117, "window": 2, "applies": false, "write_overlap": ["uses_fill::fill_uses_limited"], "disjoint": false}
+{"side": "bmb", "k": 117, "window": 4, "applies": false, "write_overlap": ["uses_fill::fill_uses_limited"], "disjoint": false}
+{"side": "bmb", "k": 117, "window": 8, "applies": false, "write_overlap": ["uses_fill::fill_uses_limited"], "disjoint": false}
+{"side": "bmb", "k": 118, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 118, "window": 2, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 118, "window": 4, "applies": false, "write_overlap": ["main::main"], "disjoint": false}
+{"side": "bmb", "k": 118, "window": 8, "applies": false, "write_overlap": ["escape::block", "escape::of", "escape::rationale", "main::main", "map::escapes", "prove::escapes_of"], "disjoint": false}
+{"side": "bmb", "k": 119, "window": 1, "applies": false, "write_overlap": ["lint::proves", "lint::run", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 119, "window": 2, "applies": false, "write_overlap": ["lint::proves", "lint::run", "main::main"], "disjoint": false}
+{"side": "bmb", "k": 119, "window": 4, "applies": false, "write_overlap": ["lib::emit_checked", "lib::verify_checked", "lint::proves", "lint::run", "main::main", "map::proofs", "probe::prove_only", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 119, "window": 8, "applies": false, "write_overlap": ["lib::emit_checked", "lib::verify_checked", "lint::proves", "lint::run", "main::main", "map::proofs", "probe::prove_only", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 121, "window": 1, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 121, "window": 2, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 121, "window": 4, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 121, "window": 8, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 122, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 122, "window": 2, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 122, "window": 4, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 122, "window": 8, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 123, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 123, "window": 2, "applies": false, "write_overlap": ["cache::get", "cache::key_from", "cache::one_reading", "cache::one_text", "incremental::find", "incremental::get", "incremental::last_valid", "incremental::lookup", "prove::lookup", "table::Table::find", "table::seek", "toolchain::z3_version"], "disjoint": false}
+{"side": "bmb", "k": 123, "window": 4, "applies": false, "write_overlap": ["cache::get", "cache::key_from", "cache::one_reading", "cache::one_text", "incremental::find", "incremental::get", "incremental::last_valid", "incremental::lookup", "prove::lookup", "table::Table::find", "table::seek", "toolchain::z3_version"], "disjoint": false}
+{"side": "bmb", "k": 123, "window": 8, "applies": false, "write_overlap": ["ast_json::dec_u128", "cache::get", "cache::key_from", "cache::one_reading", "cache::one_text", "incremental::find", "incremental::get", "incremental::last_valid", "incremental::lookup", "mcp::update", "probe::probe", "prove::lookup", "table::Table::find", "table::seek", "toolchain::z3_version", "workspace::parse_into", "workspace::with_std"], "disjoint": false}
+{"side": "bmb", "k": 124, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 124, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 124, "window": 4, "applies": false, "write_overlap": ["encode_query::refinement", "prove::decide", "prove::obligation"], "disjoint": false}
+{"side": "bmb", "k": 124, "window": 8, "applies": false, "write_overlap": ["encode_query::refinement", "prove::decide", "prove::obligation"], "disjoint": false}
+{"side": "bmb", "k": 125, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 125, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 125, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": false}
+{"side": "bmb", "k": 125, "window": 8, "applies": false, "write_overlap": ["incremental::in_memory", "incremental::reads", "lib::emit_checked", "lib::verify_checked", "lint::run", "map::proofs", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 126, "window": 1, "applies": false, "write_overlap": ["incremental::in_memory", "incremental::keys", "incremental::new", "incremental::reads", "lib::emit_checked", "lib::verify_checked", "lint::run", "map::proofs", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 126, "window": 2, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::plan", "encode_query::read_only", "encode_query::refinement", "encode_spec::prog_of", "incremental::in_memory", "incremental::keys", "incremental::new", "incremental::reads", "lib::emit_checked", "lib::verify_checked", "lint::run", "map::proofs", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 126, "window": 4, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::plan", "encode_query::read_only", "encode_query::refinement", "encode_spec::prog_of", "incremental::in_memory", "incremental::keys", "incremental::new", "incremental::reads", "lib::emit_checked", "lib::verify_checked", "lint::run", "map::proofs", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 126, "window": 8, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::plan", "encode_query::read_only", "encode_query::refinement", "encode_spec::prog_of", "incremental::in_memory", "incremental::keys", "incremental::new", "incremental::reads", "lib::emit_checked", "lib::verify_checked", "lint::run", "main::main", "main::usage", "map::proofs", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 127, "window": 1, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::refinement", "encode_spec::prog_whole", "incremental::in_memory", "incremental::keys", "incremental::new", "incremental::reads", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 127, "window": 2, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::refinement", "encode_spec::prog_whole", "incremental::in_memory", "incremental::keys", "incremental::nameless_reads", "incremental::new", "incremental::read_of", "incremental::reads", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 127, "window": 4, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::refinement", "encode_spec::Enc::fresh_struct_elems", "encode_spec::Enc::fresh_val", "encode_spec::new_enc", "encode_spec::prog_whole", "incremental::in_memory", "incremental::keys", "incremental::lookup", "incremental::nameless_reads", "incremental::new", "incremental::read_of", "incremental::reads", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 127, "window": 8, "applies": false, "write_overlap": ["encode_query::encoded", "encode_query::refinement", "encode_spec::Enc::fresh_struct_elems", "encode_spec::Enc::fresh_val", "encode_spec::new_enc", "encode_spec::prog_whole", "incremental::in_memory", "incremental::keys", "incremental::lookup", "incremental::nameless_reads", "incremental::new", "incremental::read_of", "incremental::reads", "prove::definition", "uses_fill::run"], "disjoint": false}
+{"side": "bmb", "k": 128, "window": 1, "applies": false, "write_overlap": ["incremental::keying", "incremental::read_of", "incremental::whole_types"], "disjoint": false}
+{"side": "bmb", "k": 128, "window": 2, "applies": false, "write_overlap": ["incremental::keying", "incremental::read_of", "incremental::whole_types"], "disjoint": false}
+{"side": "bmb", "k": 128, "window": 4, "applies": false, "write_overlap": ["incremental::keying", "incremental::read_of", "incremental::whole_types"], "disjoint": false}
+{"side": "bmb", "k": 128, "window": 8, "applies": false, "write_overlap": ["incremental::keying", "incremental::read_of", "incremental::whole_types"], "disjoint": false}
+{"side": "bmb", "k": 129, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 129, "window": 2, "applies": false, "write_overlap": ["incremental::in_memory", "incremental::key_with", "incremental::keys", "incremental::lookup", "incremental::new", "incremental::reads", "incremental::rekey"], "disjoint": false}
+{"side": "bmb", "k": 129, "window": 4, "applies": false, "write_overlap": ["incremental::in_memory", "incremental::key_with", "incremental::keys", "incremental::lookup", "incremental::new", "incremental::reads", "incremental::rekey"], "disjoint": false}
+{"side": "bmb", "k": 129, "window": 8, "applies": false, "write_overlap": ["incremental::in_memory", "incremental::key_with", "incremental::keys", "incremental::lookup", "incremental::new", "incremental::reads", "incremental::rekey"], "disjoint": false}
+{"side": "bmb", "k": 133, "window": 1, "applies": false, "write_overlap": [], "disjoint": true}
+{"side": "bmb", "k": 133, "window": 2, "applies": false, "write_overlap": ["incremental::keying"], "disjoint": false}
+{"side": "bmb", "k": 133, "window": 4, "applies": false, "write_overlap": ["incremental::keying", "incremental::nameless_reads", "incremental::record", "prove::definition"], "disjoint": false}
+{"side": "bmb", "k": 133, "window": 8, "applies": false, "write_overlap": ["incremental::keying", "incremental::nameless_reads", "incremental::record", "prove::definition"], "disjoint": false}
+{"side": "bmb", "k": 136, "window": 1, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 136, "window": 2, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 136, "window": 4, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "bmb", "k": 136, "window": 8, "applies": true, "write_overlap": [], "disjoint": true, "checks": true}
+{"side": "rust", "k": 7, "window": 1, "applies": true}
+{"side": "rust", "k": 8, "window": 1, "applies": false}
+{"side": "rust", "k": 8, "window": 2, "applies": false}
+{"side": "rust", "k": 9, "window": 1, "applies": true}
+{"side": "rust", "k": 9, "window": 2, "applies": true}
+{"side": "rust", "k": 10, "window": 1, "applies": true}
+{"side": "rust", "k": 10, "window": 2, "applies": true}
+{"side": "rust", "k": 10, "window": 4, "applies": true}
+{"side": "rust", "k": 11, "window": 1, "applies": false}
+{"side": "rust", "k": 11, "window": 2, "applies": false}
+{"side": "rust", "k": 11, "window": 4, "applies": false}
+{"side": "rust", "k": 12, "window": 1, "applies": true}
+{"side": "rust", "k": 12, "window": 2, "applies": true}
+{"side": "rust", "k": 12, "window": 4, "applies": true}
+{"side": "rust", "k": 14, "window": 1, "applies": true}
+{"side": "rust", "k": 14, "window": 2, "applies": true}
+{"side": "rust", "k": 14, "window": 4, "applies": true}
+{"side": "rust", "k": 18, "window": 1, "applies": true}
+{"side": "rust", "k": 18, "window": 2, "applies": true}
+{"side": "rust", "k": 18, "window": 4, "applies": true}
+{"side": "rust", "k": 18, "window": 8, "applies": true}
+{"side": "rust", "k": 20, "window": 1, "applies": true}
+{"side": "rust", "k": 20, "window": 2, "applies": true}
+{"side": "rust", "k": 20, "window": 4, "applies": true}
+{"side": "rust", "k": 20, "window": 8, "applies": true}
+{"side": "rust", "k": 27, "window": 1, "applies": true}
+{"side": "rust", "k": 27, "window": 2, "applies": true}
+{"side": "rust", "k": 27, "window": 4, "applies": true}
+{"side": "rust", "k": 27, "window": 8, "applies": true}
+{"side": "rust", "k": 29, "window": 1, "applies": true}
+{"side": "rust", "k": 29, "window": 2, "applies": true}
+{"side": "rust", "k": 29, "window": 4, "applies": true}
+{"side": "rust", "k": 29, "window": 8, "applies": true}
+{"side": "rust", "k": 33, "window": 1, "applies": true}
+{"side": "rust", "k": 33, "window": 2, "applies": true}
+{"side": "rust", "k": 33, "window": 4, "applies": true}
+{"side": "rust", "k": 33, "window": 8, "applies": false}
+{"side": "rust", "k": 35, "window": 1, "applies": false}
+{"side": "rust", "k": 35, "window": 2, "applies": false}
+{"side": "rust", "k": 35, "window": 4, "applies": false}
+{"side": "rust", "k": 35, "window": 8, "applies": false}
+{"side": "rust", "k": 36, "window": 1, "applies": false}
+{"side": "rust", "k": 36, "window": 2, "applies": false}
+{"side": "rust", "k": 36, "window": 4, "applies": false}
+{"side": "rust", "k": 36, "window": 8, "applies": false}
+{"side": "rust", "k": 37, "window": 1, "applies": false}
+{"side": "rust", "k": 37, "window": 2, "applies": false}
+{"side": "rust", "k": 37, "window": 4, "applies": false}
+{"side": "rust", "k": 37, "window": 8, "applies": false}
+{"side": "rust", "k": 38, "window": 1, "applies": true}
+{"side": "rust", "k": 38, "window": 2, "applies": false}
+{"side": "rust", "k": 38, "window": 4, "applies": false}
+{"side": "rust", "k": 38, "window": 8, "applies": false}
+{"side": "rust", "k": 39, "window": 1, "applies": false}
+{"side": "rust", "k": 39, "window": 2, "applies": false}
+{"side": "rust", "k": 39, "window": 4, "applies": false}
+{"side": "rust", "k": 39, "window": 8, "applies": false}
+{"side": "rust", "k": 48, "window": 1, "applies": true}
+{"side": "rust", "k": 48, "window": 2, "applies": false}
+{"side": "rust", "k": 48, "window": 4, "applies": false}
+{"side": "rust", "k": 48, "window": 8, "applies": false}
+{"side": "rust", "k": 49, "window": 1, "applies": true}
+{"side": "rust", "k": 49, "window": 2, "applies": true}
+{"side": "rust", "k": 49, "window": 4, "applies": false}
+{"side": "rust", "k": 49, "window": 8, "applies": false}
+{"side": "rust", "k": 50, "window": 1, "applies": false}
+{"side": "rust", "k": 50, "window": 2, "applies": false}
+{"side": "rust", "k": 50, "window": 4, "applies": false}
+{"side": "rust", "k": 50, "window": 8, "applies": false}
+{"side": "rust", "k": 53, "window": 1, "applies": true}
+{"side": "rust", "k": 53, "window": 2, "applies": true}
+{"side": "rust", "k": 53, "window": 4, "applies": true}
+{"side": "rust", "k": 53, "window": 8, "applies": true}
+{"side": "rust", "k": 54, "window": 1, "applies": false}
+{"side": "rust", "k": 54, "window": 2, "applies": false}
+{"side": "rust", "k": 54, "window": 4, "applies": false}
+{"side": "rust", "k": 54, "window": 8, "applies": false}
+{"side": "rust", "k": 55, "window": 1, "applies": true}
+{"side": "rust", "k": 55, "window": 2, "applies": true}
+{"side": "rust", "k": 55, "window": 4, "applies": true}
+{"side": "rust", "k": 55, "window": 8, "applies": true}
+{"side": "rust", "k": 56, "window": 1, "applies": false}
+{"side": "rust", "k": 56, "window": 2, "applies": false}
+{"side": "rust", "k": 56, "window": 4, "applies": false}
+{"side": "rust", "k": 56, "window": 8, "applies": false}
+{"side": "rust", "k": 57, "window": 1, "applies": true}
+{"side": "rust", "k": 57, "window": 2, "applies": true}
+{"side": "rust", "k": 57, "window": 4, "applies": true}
+{"side": "rust", "k": 57, "window": 8, "applies": true}
+{"side": "rust", "k": 59, "window": 1, "applies": true}
+{"side": "rust", "k": 59, "window": 2, "applies": true}
+{"side": "rust", "k": 59, "window": 4, "applies": true}
+{"side": "rust", "k": 59, "window": 8, "applies": true}
+{"side": "rust", "k": 60, "window": 1, "applies": true}
+{"side": "rust", "k": 60, "window": 2, "applies": true}
+{"side": "rust", "k": 60, "window": 4, "applies": true}
+{"side": "rust", "k": 60, "window": 8, "applies": false}
+{"side": "rust", "k": 62, "window": 1, "applies": false}
+{"side": "rust", "k": 62, "window": 2, "applies": false}
+{"side": "rust", "k": 62, "window": 4, "applies": false}
+{"side": "rust", "k": 62, "window": 8, "applies": false}
+{"side": "rust", "k": 63, "window": 1, "applies": false}
+{"side": "rust", "k": 63, "window": 2, "applies": false}
+{"side": "rust", "k": 63, "window": 4, "applies": false}
+{"side": "rust", "k": 63, "window": 8, "applies": false}
+{"side": "rust", "k": 65, "window": 1, "applies": true}
+{"side": "rust", "k": 65, "window": 2, "applies": false}
+{"side": "rust", "k": 65, "window": 4, "applies": false}
+{"side": "rust", "k": 65, "window": 8, "applies": false}
+{"side": "rust", "k": 67, "window": 1, "applies": false}
+{"side": "rust", "k": 67, "window": 2, "applies": false}
+{"side": "rust", "k": 67, "window": 4, "applies": false}
+{"side": "rust", "k": 67, "window": 8, "applies": false}
+{"side": "rust", "k": 68, "window": 1, "applies": false}
+{"side": "rust", "k": 68, "window": 2, "applies": false}
+{"side": "rust", "k": 68, "window": 4, "applies": false}
+{"side": "rust", "k": 68, "window": 8, "applies": false}
+{"side": "rust", "k": 69, "window": 1, "applies": true}
+{"side": "rust", "k": 69, "window": 2, "applies": true}
+{"side": "rust", "k": 69, "window": 4, "applies": false}
+{"side": "rust", "k": 69, "window": 8, "applies": false}
+{"side": "rust", "k": 70, "window": 1, "applies": true}
+{"side": "rust", "k": 70, "window": 2, "applies": false}
+{"side": "rust", "k": 70, "window": 4, "applies": false}
+{"side": "rust", "k": 70, "window": 8, "applies": false}
+{"side": "rust", "k": 71, "window": 1, "applies": false}
+{"side": "rust", "k": 71, "window": 2, "applies": false}
+{"side": "rust", "k": 71, "window": 4, "applies": false}
+{"side": "rust", "k": 71, "window": 8, "applies": false}
+{"side": "rust", "k": 72, "window": 1, "applies": false}
+{"side": "rust", "k": 72, "window": 2, "applies": false}
+{"side": "rust", "k": 72, "window": 4, "applies": false}
+{"side": "rust", "k": 72, "window": 8, "applies": false}
+{"side": "rust", "k": 73, "window": 1, "applies": false}
+{"side": "rust", "k": 73, "window": 2, "applies": false}
+{"side": "rust", "k": 73, "window": 4, "applies": false}
+{"side": "rust", "k": 73, "window": 8, "applies": false}
+{"side": "rust", "k": 74, "window": 1, "applies": false}
+{"side": "rust", "k": 74, "window": 2, "applies": false}
+{"side": "rust", "k": 74, "window": 4, "applies": false}
+{"side": "rust", "k": 74, "window": 8, "applies": false}
+{"side": "rust", "k": 75, "window": 1, "applies": true}
+{"side": "rust", "k": 75, "window": 2, "applies": true}
+{"side": "rust", "k": 75, "window": 4, "applies": true}
+{"side": "rust", "k": 75, "window": 8, "applies": false}
+{"side": "rust", "k": 76, "window": 1, "applies": true}
+{"side": "rust", "k": 76, "window": 2, "applies": true}
+{"side": "rust", "k": 76, "window": 4, "applies": true}
+{"side": "rust", "k": 76, "window": 8, "applies": true}
+{"side": "rust", "k": 77, "window": 1, "applies": true}
+{"side": "rust", "k": 77, "window": 2, "applies": true}
+{"side": "rust", "k": 77, "window": 4, "applies": true}
+{"side": "rust", "k": 77, "window": 8, "applies": true}
+{"side": "rust", "k": 80, "window": 1, "applies": true}
+{"side": "rust", "k": 80, "window": 2, "applies": true}
+{"side": "rust", "k": 80, "window": 4, "applies": true}
+{"side": "rust", "k": 80, "window": 8, "applies": true}
+{"side": "rust", "k": 82, "window": 1, "applies": true}
+{"side": "rust", "k": 82, "window": 2, "applies": true}
+{"side": "rust", "k": 82, "window": 4, "applies": true}
+{"side": "rust", "k": 82, "window": 8, "applies": true}
+{"side": "rust", "k": 83, "window": 1, "applies": true}
+{"side": "rust", "k": 83, "window": 2, "applies": true}
+{"side": "rust", "k": 83, "window": 4, "applies": true}
+{"side": "rust", "k": 83, "window": 8, "applies": true}
+{"side": "rust", "k": 85, "window": 1, "applies": true}
+{"side": "rust", "k": 85, "window": 2, "applies": true}
+{"side": "rust", "k": 85, "window": 4, "applies": false}
+{"side": "rust", "k": 85, "window": 8, "applies": false}
+{"side": "rust", "k": 88, "window": 1, "applies": true}
+{"side": "rust", "k": 88, "window": 2, "applies": true}
+{"side": "rust", "k": 88, "window": 4, "applies": true}
+{"side": "rust", "k": 88, "window": 8, "applies": false}
+{"side": "rust", "k": 97, "window": 1, "applies": false}
+{"side": "rust", "k": 97, "window": 2, "applies": false}
+{"side": "rust", "k": 97, "window": 4, "applies": false}
+{"side": "rust", "k": 97, "window": 8, "applies": false}
+{"side": "rust", "k": 98, "window": 1, "applies": true}
+{"side": "rust", "k": 98, "window": 2, "applies": true}
+{"side": "rust", "k": 98, "window": 4, "applies": true}
+{"side": "rust", "k": 98, "window": 8, "applies": true}
+{"side": "rust", "k": 99, "window": 1, "applies": true}
+{"side": "rust", "k": 99, "window": 2, "applies": true}
+{"side": "rust", "k": 99, "window": 4, "applies": true}
+{"side": "rust", "k": 99, "window": 8, "applies": true}
+{"side": "rust", "k": 102, "window": 1, "applies": true}
+{"side": "rust", "k": 102, "window": 2, "applies": true}
+{"side": "rust", "k": 102, "window": 4, "applies": true}
+{"side": "rust", "k": 102, "window": 8, "applies": true}
+{"side": "rust", "k": 104, "window": 1, "applies": false}
+{"side": "rust", "k": 104, "window": 2, "applies": false}
+{"side": "rust", "k": 104, "window": 4, "applies": false}
+{"side": "rust", "k": 104, "window": 8, "applies": false}
+{"side": "rust", "k": 105, "window": 1, "applies": true}
+{"side": "rust", "k": 105, "window": 2, "applies": true}
+{"side": "rust", "k": 105, "window": 4, "applies": true}
+{"side": "rust", "k": 105, "window": 8, "applies": false}
+{"side": "rust", "k": 106, "window": 1, "applies": false}
+{"side": "rust", "k": 106, "window": 2, "applies": false}
+{"side": "rust", "k": 106, "window": 4, "applies": false}
+{"side": "rust", "k": 106, "window": 8, "applies": false}
+{"side": "rust", "k": 107, "window": 1, "applies": true}
+{"side": "rust", "k": 107, "window": 2, "applies": true}
+{"side": "rust", "k": 107, "window": 4, "applies": true}
+{"side": "rust", "k": 107, "window": 8, "applies": true}
+{"side": "rust", "k": 108, "window": 1, "applies": true}
+{"side": "rust", "k": 108, "window": 2, "applies": true}
+{"side": "rust", "k": 108, "window": 4, "applies": true}
+{"side": "rust", "k": 108, "window": 8, "applies": true}
+{"side": "rust", "k": 109, "window": 1, "applies": true}
+{"side": "rust", "k": 109, "window": 2, "applies": true}
+{"side": "rust", "k": 109, "window": 4, "applies": true}
+{"side": "rust", "k": 109, "window": 8, "applies": true}
+{"side": "rust", "k": 111, "window": 1, "applies": true}
+{"side": "rust", "k": 111, "window": 2, "applies": true}
+{"side": "rust", "k": 111, "window": 4, "applies": true}
+{"side": "rust", "k": 111, "window": 8, "applies": true}
+{"side": "rust", "k": 112, "window": 1, "applies": false}
+{"side": "rust", "k": 112, "window": 2, "applies": false}
+{"side": "rust", "k": 112, "window": 4, "applies": false}
+{"side": "rust", "k": 112, "window": 8, "applies": false}
+{"side": "rust", "k": 113, "window": 1, "applies": true}
+{"side": "rust", "k": 113, "window": 2, "applies": true}
+{"side": "rust", "k": 113, "window": 4, "applies": true}
+{"side": "rust", "k": 113, "window": 8, "applies": true}
+{"side": "rust", "k": 114, "window": 1, "applies": true}
+{"side": "rust", "k": 114, "window": 2, "applies": true}
+{"side": "rust", "k": 114, "window": 4, "applies": true}
+{"side": "rust", "k": 114, "window": 8, "applies": true}
+{"side": "rust", "k": 115, "window": 1, "applies": true}
+{"side": "rust", "k": 115, "window": 2, "applies": true}
+{"side": "rust", "k": 115, "window": 4, "applies": true}
+{"side": "rust", "k": 115, "window": 8, "applies": true}
+{"side": "rust", "k": 116, "window": 1, "applies": true}
+{"side": "rust", "k": 116, "window": 2, "applies": false}
+{"side": "rust", "k": 116, "window": 4, "applies": false}
+{"side": "rust", "k": 116, "window": 8, "applies": false}
+{"side": "rust", "k": 117, "window": 1, "applies": true}
+{"side": "rust", "k": 117, "window": 2, "applies": true}
+{"side": "rust", "k": 117, "window": 4, "applies": true}
+{"side": "rust", "k": 117, "window": 8, "applies": true}
+{"side": "rust", "k": 118, "window": 1, "applies": true}
+{"side": "rust", "k": 118, "window": 2, "applies": true}
+{"side": "rust", "k": 118, "window": 4, "applies": true}
+{"side": "rust", "k": 118, "window": 8, "applies": true}
+{"side": "rust", "k": 119, "window": 1, "applies": false}
+{"side": "rust", "k": 119, "window": 2, "applies": false}
+{"side": "rust", "k": 119, "window": 4, "applies": false}
+{"side": "rust", "k": 119, "window": 8, "applies": false}
+{"side": "rust", "k": 122, "window": 1, "applies": false}
+{"side": "rust", "k": 122, "window": 2, "applies": false}
+{"side": "rust", "k": 122, "window": 4, "applies": false}
+{"side": "rust", "k": 122, "window": 8, "applies": false}
+{"side": "rust", "k": 124, "window": 1, "applies": true}
+{"side": "rust", "k": 124, "window": 2, "applies": true}
+{"side": "rust", "k": 124, "window": 4, "applies": true}
+{"side": "rust", "k": 124, "window": 8, "applies": true}
+{"side": "rust", "k": 125, "window": 1, "applies": false}
+{"side": "rust", "k": 125, "window": 2, "applies": false}
+{"side": "rust", "k": 125, "window": 4, "applies": false}
+{"side": "rust", "k": 125, "window": 8, "applies": false}
+{"side": "rust", "k": 126, "window": 1, "applies": false}
+{"side": "rust", "k": 126, "window": 2, "applies": false}
+{"side": "rust", "k": 126, "window": 4, "applies": false}
+{"side": "rust", "k": 126, "window": 8, "applies": false}
+{"side": "rust", "k": 127, "window": 1, "applies": false}
+{"side": "rust", "k": 127, "window": 2, "applies": false}
+{"side": "rust", "k": 127, "window": 4, "applies": false}
+{"side": "rust", "k": 127, "window": 8, "applies": false}
+{"side": "rust", "k": 128, "window": 1, "applies": false}
+{"side": "rust", "k": 128, "window": 2, "applies": false}
+{"side": "rust", "k": 128, "window": 4, "applies": false}
+{"side": "rust", "k": 128, "window": 8, "applies": false}
+{"side": "rust", "k": 129, "window": 1, "applies": false}
+{"side": "rust", "k": 129, "window": 2, "applies": false}
+{"side": "rust", "k": 129, "window": 4, "applies": false}
+{"side": "rust", "k": 129, "window": 8, "applies": false}
+{"side": "rust", "k": 131, "window": 1, "applies": false}
+{"side": "rust", "k": 131, "window": 2, "applies": false}
+{"side": "rust", "k": 131, "window": 4, "applies": false}
+{"side": "rust", "k": 131, "window": 8, "applies": false}
+{"side": "rust", "k": 132, "window": 1, "applies": true}
+{"side": "rust", "k": 132, "window": 2, "applies": false}
+{"side": "rust", "k": 132, "window": 4, "applies": false}
+{"side": "rust", "k": 132, "window": 8, "applies": false}
+{"side": "rust", "k": 133, "window": 1, "applies": false}
+{"side": "rust", "k": 133, "window": 2, "applies": false}
+{"side": "rust", "k": 133, "window": 4, "applies": false}
+{"side": "rust", "k": 133, "window": 8, "applies": false}
+{"side": "rust", "k": 135, "window": 1, "applies": true}
+{"side": "rust", "k": 135, "window": 2, "applies": true}
+{"side": "rust", "k": 135, "window": 4, "applies": true}
+{"side": "rust", "k": 135, "window": 8, "applies": false}
