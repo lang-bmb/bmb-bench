@@ -25,5 +25,5 @@ The registered run (`../registered-1/`) used a compiler in which three unsound r
 
 - One run per cell, no repeat.
 - Absolute CPU is not comparable with the registered run cell by cell: these rows ran while the machine was otherwise idle but on a later day, and the registered `contract-heavy-1k` W = 8 cell was itself split over two machines (its ratio of 0.341 is the least comparable of the four).
-- The run was cut at a two-hour limit several times and continued by the same command; each continuation is a header line inside the file. The first eight minutes of `body-heavy-1k` W = 1 were discarded and restarted because a build overlapped them; those rows are not in this directory.
+- The run was cut at a two-hour limit several times and continued by the same command; each continuation is a header line inside the file. The first eight minutes of `body-heavy-1k` W = 1 (468 rows) were set aside and the cell was started again from the beginning; those rows are not in this directory.
 - The histories are generated (BCB), N = 1,000, as in the registered run.
