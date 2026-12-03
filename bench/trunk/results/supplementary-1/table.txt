@@ -1,0 +1,31 @@
+| History | N | W | Arm | Commits | Offered | Accepted | Sent back (false) | Integration failures | Orphaned | Skipped | CPU | Proof-only CPU | Warm-up CPU | Accepted by verdict alone |
+| --- | ---: | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| body-heavy-1k.jsonl | 1000 | 1 | F | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 486.4s |  | 6.5s |  |
+| body-heavy-1k.jsonl | 1000 | 1 | FQ | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 490.1s |  | 6.4s |  |
+| body-heavy-1k.jsonl | 1000 | 1 | G | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 1315.0s |  | 5.3s |  |
+| body-heavy-1k.jsonl | 1000 | 1 | Q | 1000 | 1000 | 998 | 2 (0) | 0 | 0 | 0 | 1316.5s |  | 5.0s |  |
+| body-heavy-1k.jsonl | 1000 | 8 | F | 1000 | 993 | 980 | 13 (0) | 0 | 7 | 0 | 480.7s |  | 7.3s |  |
+| body-heavy-1k.jsonl | 1000 | 8 | FQ | 1000 | 993 | 980 | 13 (0) | 0 | 7 | 0 | 81.8s |  | 7.3s |  |
+| body-heavy-1k.jsonl | 1000 | 8 | G | 1000 | 986 | 969 | 17 (5) | 0 | 14 | 0 | 1288.0s |  | 5.3s |  |
+| body-heavy-1k.jsonl | 1000 | 8 | Q | 1000 | 986 | 969 | 17 (5) | 0 | 14 | 0 | 229.4s |  | 5.0s |  |
+| contract-heavy-1k.jsonl | 1000 | 1 | F | 1000 | 997 | 995 | 2 (0) | 0 | 3 | 0 | 516.4s |  | 9.0s |  |
+| contract-heavy-1k.jsonl | 1000 | 1 | FQ | 1000 | 997 | 995 | 2 (0) | 0 | 3 | 0 | 516.6s |  | 9.2s |  |
+| contract-heavy-1k.jsonl | 1000 | 1 | G | 1000 | 997 | 994 | 3 (1) | 0 | 3 | 0 | 1410.6s |  | 5.6s |  |
+| contract-heavy-1k.jsonl | 1000 | 1 | Q | 1000 | 997 | 994 | 3 (1) | 0 | 3 | 0 | 1408.3s |  | 5.5s |  |
+| contract-heavy-1k.jsonl | 1000 | 8 | F | 1000 | 983 | 967 | 16 (0) | 0 | 17 | 0 | 533.3s |  | 6.4s |  |
+| contract-heavy-1k.jsonl | 1000 | 8 | FQ | 1000 | 983 | 967 | 16 (0) | 0 | 17 | 0 | 91.0s |  | 6.6s |  |
+| contract-heavy-1k.jsonl | 1000 | 8 | G | 1000 | 957 | 936 | 21 (7) | 0 | 42 | 1 | 1416.8s |  | 5.1s |  |
+| contract-heavy-1k.jsonl | 1000 | 8 | Q | 1000 | 957 | 936 | 21 (7) | 0 | 42 | 1 | 256.0s |  | 5.2s |  |
+
+Verdict lines (registered cells):
+
+1. H-TRUNK, first clause (no integration failure): no rows of arm T.
+2. H-TRUNK, second clause (cost against F): no cell has both T and F.
+3. ADR-0154 comparison (the cheapest of T, F, FQ against the cheapest of G, Q; 0.9 to 1.1 cannot be judged):
+   - body-heavy-1k.jsonl W=1: C_F/C_G = 0.370: BMB cheaper; integration failures F 0, G 0: BMB <= Rust holds
+   - body-heavy-1k.jsonl W=8: C_FQ/C_Q = 0.357: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+   - contract-heavy-1k.jsonl W=1: C_F/C_Q = 0.367: BMB cheaper; integration failures F 0, Q 0: BMB <= Rust holds
+   - contract-heavy-1k.jsonl W=8: C_FQ/C_Q = 0.356: BMB cheaper; integration failures FQ 0, Q 0: BMB <= Rust holds
+3a. As first registered and superseded on 2026-12-02 (T alone against the cheaper of G and Q); not a verdict: no cell has T and a Rust arm.
+4. Send-backs: no cell has both T and G.
+5. Model layer: no cell has T and a Rust arm.
