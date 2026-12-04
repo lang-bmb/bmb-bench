@@ -247,6 +247,75 @@ class Table(unittest.TestCase):
         self.assertIn("proof / test build (no test run): ratio 5.000: BMB dearer", text)
         self.assertIn("b1: 3 commits, 3 pass the gate (build)", text)
 
+    def test_the_differential_tests_are_charged_beside_the_proof(self):
+        hist, rows = rows_fixture()
+        by = {c["k"]: c for c in hist[1:]}
+        bd = lambda k, c, **kw: {"arm": "bd", "k": k, "commit": f"c{k}", "ok": True, "exit": 0, "cpu": c, "wall": c,  # noqa: E731
+                                 "cases": 2, "cost": {"ref_build": [7.0, 7.0, 0], "difftest": [c, c, 0]}, **kw}
+        proof = [dict(r, gate="verify", cpu=r["cpu"] / 2, wall=r["wall"] / 2) for r in rows[1:] if r["arm"] == "b1"]
+
+        def text_of(extra):
+            with tempfile.TemporaryDirectory() as d:
+                h, r = os.path.join(d, "h.jsonl"), os.path.join(d, "r.jsonl")
+                open(h, "w").write("".join(json.dumps(x) + "\n" for x in hist))
+                open(r, "w").write("".join(json.dumps(x) + "\n" for x in rows + proof + extra))
+                out = io.StringIO()
+                real.table(SimpleNamespace(results=[r], history=h, complete=1), file=out)
+                return out.getvalue()
+
+        absent = {"arm": "bd", "k": 0, "commit": "c0", "ok": True, "absent": True, "cpu": 0.0, "wall": 0.0,
+                  "cost": {}, "cases": 0}
+        full = [absent, bd(1, 30.0), bd(3, 39.0)]
+        self.assertEqual(sum(v[0] for v in real.account(full, "Bd", by).values()), 69.0)   # the reference build is not in it
+        text = text_of(full)
+        self.assertIn("bd: 3 commits, 2 have differential tests (4 case runs), 2 pass them", text)
+        self.assertIn("reference builds 14.0 CPU s (not charged)", text)
+        self.assertIn("(C_B1 + C_Bd) / C_R1c:  ratio 1.000: cannot be judged", text)      # (60 + 69) / 129
+        self.assertIn("(C_B1 + C_Bd) / C_Rbt:  ratio 14.333: BMB dearer", text)           # 129 / 9
+        self.assertIn("(proof + Bd) / (test build + test run):  ratio 0.786: BMB cheaper", text)   # (30 + 69) / 126
+        # a commit without a bd row is not a cost of zero: the lines are not printed
+        text = text_of([absent, bd(1, 30.0)])
+        self.assertIn("with the differential tests: not judged, bd covers 2 of the 3 b1 commits", text)
+        self.assertNotIn("(C_B1 + C_Bd)", text)
+        self.assertNotIn("(proof + Bd)", text)
+        failing = bd(3, 39.0, ok=False, exit=1, differing=["sha256"])
+        self.assertIn("fails: k=3 c3 exit 1 ['sha256']", text_of([absent, bd(1, 30.0), failing]))
+
+    def test_a_tree_without_the_tests_costs_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(real.diff_step(d), {"ok": True, "absent": True, "cpu": 0.0, "wall": 0.0, "cost": {}, "cases": 0})
+
+    def test_line_5_compares_definition_by_definition(self):
+        b = lambda arm, k, bad, ok=True, **kw: {"arm": arm, "k": k, "commit": f"c{k}", "ok": ok, "gate": "build",  # noqa: E731
+                                                "cpu": 1.0, "wall": 1.0, "unverified": bad, **kw}
+        # every definition verifies from nothing: compared, and nothing was tested
+        self.assertEqual(real.reuse_audit([b("b1", 0, []), b("b0", 0, [])]), (1, 0, [], 0))
+        # both reject the same definition: exercised, holds
+        bad = [["m::f", "failed"]]
+        self.assertEqual(real.reuse_audit([b("b1", 1, bad, ok=False), b("b0", 1, bad, ok=False)]), (1, 1, [], 0))
+        # the kept cache verifies what the empty one rejects: refuted, by name
+        self.assertEqual(real.reuse_audit([b("b1", 2, []), b("b0", 2, bad, ok=False)]), (1, 1, [(2, "m::f")], 0))
+        # the tree fails from nothing with no definition to name
+        self.assertEqual(real.reuse_audit([b("b1", 3, []), b("b0", 3, [], ok=False)]), (1, 1, [(3, None)], 0))
+        # a warm-up row, a row of the other gate and a row without the record are not compared
+        old = {"arm": "b0", "k": 4, "commit": "c4", "ok": True, "gate": "build", "cpu": 1.0, "wall": 1.0}
+        self.assertEqual(real.reuse_audit([b("b1", 4, [], initial=True), b("b1", 4, [], gate="verify"), b("b1", 4, []), old,
+                                           b("b0", 5, bad)]), (0, 0, [], 1))
+        self.assertEqual(real.statuses('{"def":"b","status":"failed"}\n{"def":"a","status":"timeout"}\n{"def":"c","status":"verified"}')[1],
+                         [["a", "timeout"], ["b", "failed"]])
+
+    def test_the_commits_of_the_audit(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = os.path.join(d, "defs.jsonl")
+            t = lambda a, c, r: {"types_added": a, "types_changed": c, "types_removed": r}  # noqa: E731
+            rows = [{"header": True}, {"k": 0, "commit": "c0", "bmb": t(["T"], [], [])}, {"k": 1, "commit": "c1", "bmb": t([], [], [])},
+                    {"k": 2, "commit": "c2"}, {"k": 3, "commit": "c3", "bmb": t([], ["T"], [])},
+                    {"k": 4, "commit": "c4", "bmb": t([], [], ["T"])}]
+            open(f, "w").write("".join(json.dumps(x) + "\n" for x in rows))
+            self.assertEqual(real.b0_commits("types:" + f), {0, 3, 4})
+        self.assertEqual(real.b0_commits("2,5"), {2, 5})
+        self.assertEqual(real.b0_commits(None), set())
+
     def test_the_band(self):
         self.assertIn("cannot be judged", real.verdict(95.0, 100.0))
         self.assertIn("BMB dearer", real.verdict(111.0, 100.0))

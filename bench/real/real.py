@@ -24,7 +24,8 @@ commits onto older trees of it, and says so).
             result check, and did the commits in between write a definition
             it writes
     real.py run H.jsonl --work W --out R.jsonl --arms b1,rust [--from K] [--upto K]
-            [--b0-at K,K..] [--noop] [--gate build|verify] [--allow-load]
+            [--b0-at K,K..|types:D.jsonl] [--noop] [--gate build|verify] [--allow-load]
+            (arms: b1, b0, bd, rust)
             the cumulative-cost replay; the same command continues a stopped run
     real.py table R.jsonl.. [--defs D.jsonl] [--complete K]
             cumulative CPU and wall per arm and subset, the draft verdict lines
@@ -37,6 +38,18 @@ Arms (bench/real/REGISTRATION-DRAFT.md says why these):
         not change those files costs nothing (its inputs are byte-identical
         to the last tree checked).
   b0    the same command with an empty cache, at the commits `--b0-at` names.
+  bd    BMB's output oracle: the port's differential tests. At every commit
+        that changes `selfhost/*.bmb`, in a checkout of that commit with its
+        `target/` kept from the commit before: `cargo build` (that commit's
+        own Rust compiler, the reference the cases compare with), then that
+        commit's `scripts/difftest.py run tests/port/cases.json`. The two are
+        timed apart. The account Bd is the second command alone: the
+        reference build is a cost of having a Rust compiler, which the rust
+        arm pays. Bd includes what the commit's script builds for its cases
+        with the commit's compiler (the port among them, proved again by a
+        compiler that is not the fixed one), so it charges BMB more than the
+        cases' runs; it is not reduced. A commit before the tests existed
+        has a row with `absent` and no cost.
   rust  Rust. At every commit that changes an input of the crate or of its
         tests (RUST_INPUTS): `cargo build`, `cargo test --no-run`,
         `cargo test`, each timed, in a checkout of that commit with a kept
@@ -525,8 +538,9 @@ def stale_summary(path, file=sys.stdout):
 # ---------------------------------------------------------------------- run
 
 def statuses(text):
-    """Counts of the `status` values in the JSONL a proof command prints, and
-    the first definitions that are not verified."""
+    """Counts of the `status` values in the JSONL a proof command prints, the
+    definitions that are not verified (every one, sorted: line 5 compares
+    them between a kept and an empty cache), and the error codes."""
     count, bad, codes = {}, [], {}
     for line in text.splitlines():
         if not line.startswith("{"):
@@ -537,11 +551,11 @@ def statuses(text):
             continue
         if "status" in r:
             count[r["status"]] = count.get(r["status"], 0) + 1
-            if r["status"] != "verified" and len(bad) < 8:
-                bad.append([r.get("def") or r.get("path"), r["status"]])
+            if r["status"] != "verified":
+                bad.append([str(r.get("def") or r.get("path")), r["status"]])
         elif r.get("severity") == "error":
             codes[r.get("code")] = codes.get(r.get("code"), 0) + 1
-    return count, bad, codes
+    return count, sorted(bad), codes
 
 
 def bmb_step(bmb, repo, cache, work, gate):
@@ -567,9 +581,9 @@ def bmb_step(bmb, repo, cache, work, gate):
         # the lists of definition names become their lengths (a late tree has thousands)
         st = {k: (len(v) if isinstance(v, list) else v) for k, v in st.items()}
     row = {"ok": code == 0, "exit": code, "cpu": round(cpu, 3), "wall": round(wall, 3), "gate": gate,
-           "files": len(files), "status": count, "stats": st}
+           "files": len(files), "status": count, "stats": st, "unverified": bad}
     if code != 0:
-        row.update(not_verified=bad, errors=codes, stderr=err[-400:])
+        row.update(not_verified=bad[:8], errors=codes, stderr=err[-400:])
     return row
 
 
@@ -609,6 +623,41 @@ def rust_step(repo, target):
     row["ok"] = ok
     row["cpu"] = round(sum(v[0] for v in row["cost"].values()), 3)
     row["wall"] = round(sum(v[1] for v in row["cost"].values()), 3)
+    return row
+
+
+def diff_step(repo):
+    """The bd commands on the tree in `repo`: (row fields). `cpu` and `wall`
+    are the differential tests alone; the reference build is in `cost`."""
+    script, cases = os.path.join("scripts", "difftest.py"), os.path.join("tests", "port", "cases.json")
+    if not (os.path.exists(os.path.join(repo, script)) and os.path.exists(os.path.join(repo, cases))):
+        return {"ok": True, "absent": True, "cpu": 0.0, "wall": 0.0, "cost": {}, "cases": 0}
+    # The commit's script finds the commit's compiler in the checkout's own target directory.
+    env = {k: v for k, v in os.environ.items() if k not in ("CARGO_TARGET_DIR", "BMB", "LANG_BMB")}
+    env["CARGO_TERM_COLOR"] = "never"
+    row = {"cost": {}, "cases": 0, "cpu": 0.0, "wall": 0.0}
+    cpu, wall, out, err, code = measure(["cargo", "build", "--quiet", "--locked"], cwd=repo, env=env)
+    row["cost"]["ref_build"] = [round(cpu, 3), round(wall, 3), code]
+    if code != 0:
+        row.update(ok=False, exit=code, stderr=err[-400:])
+        return row
+    cpu, wall, out, err, code = measure([sys.executable, script, "run", cases], cwd=repo, env=env)
+    row["cost"]["difftest"] = [round(cpu, 3), round(wall, 3), code]
+    differing = []
+    for line in out.splitlines():
+        try:
+            r = json.loads(line) if line.startswith("{") else None
+        except ValueError:
+            r = None
+        if isinstance(r, dict) and "same" in r:
+            row["cases"] += 1
+            if not r["same"]:
+                differing.append(r.get("name"))
+        elif isinstance(r, dict) and "error" in r:
+            differing.append("build " + str(r.get("build")))
+    row.update(ok=code == 0, exit=code, cpu=round(cpu, 3), wall=round(wall, 3))
+    if code != 0:
+        row.update(differing=differing[:12], stderr=err[-400:])
     return row
 
 
@@ -669,7 +718,7 @@ def run(args):
                           "load": os.getloadavg()[0], **bmb_step(bmb, repo, cache, args.work, args.gate)})
             elif arm == "b0":
                 repo = clone(args.work, "src-b0")
-                at = {int(x) for x in args.b0_at.split(",")} if args.b0_at else set()
+                at = b0_commits(args.b0_at)
                 done = {r["k"] for r in rows if r["arm"] == "b0"}
                 for c in commits:
                     if c["k"] in at and c["bmb"] and c["k"] not in done:
@@ -679,6 +728,14 @@ def run(args):
                         emit({"arm": "b0", "k": c["k"], "commit": c["commit"], "load": os.getloadavg()[0],
                               **bmb_step(bmb, repo, cache, args.work, args.gate)})
                         shutil.rmtree(cache, ignore_errors=True)
+            elif arm == "bd":
+                repo = clone(args.work, "src-bd")
+                want, _ = todo(commits, rows, "bd", "bmb", args.start, args.upto)
+                for c in want:
+                    # `target/` is not tracked: the checkout keeps it, as a developer's tree does.
+                    checkout(repo, c["commit"])
+                    emit({"arm": "bd", "k": c["k"], "commit": c["commit"], "load": os.getloadavg()[0],
+                          **diff_step(repo)})
             elif arm == "rust":
                 repo = clone(args.work, "src-rust")
                 target = os.path.join(args.work, "target-rust")
@@ -698,9 +755,54 @@ def run(args):
                 sys.exit(f"real: unknown arm {arm}")
 
 
+def b0_commits(spec):
+    """The commits `--b0-at` names: `K,K..`, or `types:DEFS.jsonl` for every
+    commit whose row of `real.py defs` adds, changes or removes a type
+    declaration (the audited commits of line 5)."""
+    if not spec:
+        return set()
+    if spec.startswith("types:"):
+        _, rows = load(spec[len("types:"):])
+        return {r["k"] for r in rows
+                if r.get("bmb") and (r["bmb"]["types_added"] or r["bmb"]["types_changed"] or r["bmb"]["types_removed"])}
+    return {int(x) for x in spec.split(",")}
+
+
+def reuse_audit(rows):
+    """Line 5. For every commit that has a b0 row and a b1 row of the same
+    gate: the definitions b0 (empty cache) does not verify and b1 (kept
+    cache) does. One such definition refutes the line; so does a tree b1
+    passes and b0 fails. Returns (audited, exercised, refuting, unread):
+    commits compared, those where b0 left any definition unverified (only
+    there can the comparison fail), [(k, definition or None)], and commits
+    whose rows predate the per-definition record."""
+    b1 = {(r["k"], r.get("gate", "build")): r for r in rows
+          if r["arm"] == "b1" and not r.get("initial") and not r.get("noop")}
+    audited = exercised = unread = 0
+    refuting = []
+    for r in rows:
+        if r["arm"] != "b0":
+            continue
+        k = (r["k"], r.get("gate", "build"))
+        if k not in b1:
+            continue
+        if "unverified" not in r or "unverified" not in b1[k]:
+            unread += 1
+            continue
+        audited += 1
+        cold = {d for d, _ in r["unverified"]}
+        warm = {d for d, _ in b1[k]["unverified"]}
+        if cold or not r["ok"]:
+            exercised += 1
+        refuting += [(r["k"], d) for d in sorted(cold - warm)]
+        if b1[k]["ok"] and not r["ok"] and not (cold - warm):
+            refuting.append((r["k"], None))
+    return audited, exercised, refuting, unread
+
+
 # -------------------------------------------------------------------- table
 
-ACCOUNTS = ("B1", "B1p", "R1", "R1c", "Rbt", "Rb", "Rtb", "Rtr")
+ACCOUNTS = ("B1", "B1p", "Bd", "R1", "R1c", "Rbt", "Rb", "Rtb", "Rtr")
 KINDS = {"R1": ("build", "test_build", "tests"), "R1c": ("build", "test_build", "tests"),
          "Rbt": ("build", "test_build"), "Rb": ("build",), "Rtb": ("test_build",), "Rtr": ("tests",)}
 
@@ -711,7 +813,9 @@ def account(rows, name, by):
     a Rust input), R1c (the same at the commits that change the crate itself,
     not only files its tests or its build script read: the cheaper reading
     of "an input changed", and the one the verdict lines use), Rbt (the two
-    builds, no test run), Rb (`cargo build`)."""
+    builds, no test run), Rb (`cargo build`). Bd: the bd rows, the port's
+    differential tests without the reference build (0 at a commit that has
+    no such tests yet)."""
     out = {}
     for r in rows:
         if r.get("initial") or r.get("noop"):
@@ -721,6 +825,8 @@ def account(rows, name, by):
             # `--gate verify`, the proof gate alone (no product build).
             if (r.get("gate", "build") == "verify") == (name == "B1p"):
                 out[r["k"]] = (r["cpu"], r["wall"])
+        elif name == "Bd" and r["arm"] == "bd":
+            out[r["k"]] = (r["cpu"], r["wall"])
         elif r["arm"] == "rust" and name in KINDS:
             if name != "R1" and not by[r["k"]]["rust_crate"]:   # every account but R1 is over the crate's commits
                 continue
@@ -767,6 +873,15 @@ def table(args, file=sys.stdout):
     b1 = [r for r in rows if r["arm"] == "b1" and not r.get("initial") and not r.get("noop")
           and r.get("gate", "build") == "build"]
     ru = [r for r in rows if r["arm"] == "rust" and not r.get("initial")]
+    bd = [r for r in rows if r["arm"] == "bd"]
+    if bd:
+        have = [r for r in bd if not r.get("absent")]
+        bad = [r for r in have if not r["ok"]]
+        p(f"bd: {len(bd)} commits, {len(have)} have differential tests ({sum(r['cases'] for r in have)} case runs), "
+          f"{len(have) - len(bad)} pass them with the commit's own compiler; reference builds "
+          f"{sum(r['cost']['ref_build'][0] for r in have):.1f} CPU s (not charged)")
+        for r in bad[:12]:
+            p(f"    fails: k={r['k']} {r['commit'][:8]} exit {r.get('exit')} {r.get('differing')}")
     if b1:
         bad = [r for r in b1 if not r["ok"]]
         p(f"b1: {len(b1)} commits, {len(b1) - len(bad)} pass the gate ({b1[0]['gate']}) with the fixed compiler")
@@ -799,6 +914,17 @@ def table(args, file=sys.stdout):
             p(f"  line 1, C_B1 / C_R1c (refuted at 1 or above):                 {verdict(tot['B1'][0], tot['R1c'][0])}")
             p(f"  line 2, C_B1 / C_Rbt (below 1: holds whatever tests Rust selects): {verdict(tot['B1'][0], tot['Rbt'][0])}")
             p(f"  wall, B1 / R1c: {tot['B1'][1] / tot['R1c'][1]:.3f}")
+        # The lines again with the output oracle charged to BMB, over the
+        # commits where both BMB replays have a row (a missing bd row is not
+        # read as a cost of zero).
+        with_d = [k for k in sel if k in ks["B1"] and k in ks["Bd"]]
+        if with_d and len(with_d) == tot["B1"][2] and tot["R1c"][2]:
+            d = tot["B1"][0] + tot["Bd"][0]
+            p(f"  with the differential tests (Bd {tot['Bd'][0]:.1f} CPU s), line 1, (C_B1 + C_Bd) / C_R1c:  "
+              f"{verdict(d, tot['R1c'][0])}")
+            p(f"  with the differential tests, line 2, (C_B1 + C_Bd) / C_Rbt:  {verdict(d, tot['Rbt'][0])}")
+        elif tot["Bd"][2]:
+            p(f"  with the differential tests: not judged, bd covers {len(with_d)} of the {tot['B1'][2]} b1 commits")
         both = [k for k in sel if k in ks["B1"] and k in ks["B1p"]]
         if both and tot["R1c"][2]:
             # by component, over the commits where the proof-only replay and
@@ -811,11 +937,28 @@ def table(args, file=sys.stdout):
             no_build = tot["Rtb"][0] + tot["Rtr"][0]
             p(f"  without the product build, proof / (test build + test run): {verdict(tot['B1p'][0], no_build)}")
             p(f"  proof / test build (no test run): {verdict(tot['B1p'][0], tot['Rtb'][0])}")
+            if all(k in ks["Bd"] for k in both) and len(both) == tot["B1p"][2]:
+                p("  with the differential tests, line 3, (proof + Bd) / (test build + test run):  "
+                  f"{verdict(tot['B1p'][0] + tot['Bd'][0], no_build)}")
     for r in rows:
         if r.get("noop"):
             p(f"\nb1 ({r.get('gate', 'build')}) again on an unchanged tree (k={r['k']}): CPU {r['cpu']:.1f} s, wall {r['wall']:.1f} s")
         if r["arm"] == "b0":
             p(f"\nb0 (empty cache) at k={r['k']}: CPU {r['cpu']:.1f} s, wall {r['wall']:.1f} s, ok {r['ok']}")
+    audited, exercised, refuting, unread = reuse_audit(rows)
+    if audited or unread:
+        p(f"\nline 5, the kept cache against an empty one: {audited} commits compared, definition by definition"
+          + (f" ({unread} more have rows without the per-definition record)" if unread else ""))
+        if refuting:
+            p(f"  REFUTED: {len(refuting)} verdict(s) of the kept cache that the empty cache does not give")
+            for k, d in refuting[:20]:
+                p(f"    k={k} " + (d if d is not None else "the tree passes with the kept cache and fails with an empty one"))
+        elif audited and not exercised:
+            p("  not exercised: the empty cache verified every definition at every one of them, so the two agree "
+              "whether or not a reuse was wrong")
+        elif audited:
+            p(f"  holds: at {exercised} of them the empty cache left a definition unverified, and the kept cache "
+              "verified none of those")
     if b1:
         p("\nb1 per commit, CPU seconds:", quantiles([round(r["cpu"], 1) for r in b1]))
     if ru:
