@@ -2,6 +2,8 @@
 
 Hypothesis H-INTENT: shown examples and counterexamples generated from the specification, a reviewer catches a specification that departs from the intent better than a review that reads the code and the specification together. An item is one proved program and its intent sentence, and the reviewer answers "does this contract say the intent".
 
+**The set the gate holds now is the third freeze, [`bench/intent-3`](../intent-3/README.md)**, made again when the compiler's encoding changed; `changes/`, `set.json` and `MANIFEST` here are the second freeze as it was, and the numbers below are its numbers. The generator and the tests stay here and serve both.
+
 This directory is the second set of the `bench/review` harness (data: `set.json`, `prompt.md`, `changes/`, `MANIFEST`). The views, the judging and the runs are `views.py`, `judge.py` and `harness.py` of `bench/review` as they are. There is no run with a real model yet (it is made on the measurement machine).
 
 | File | Contents |

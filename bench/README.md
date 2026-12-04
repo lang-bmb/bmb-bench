@@ -14,6 +14,7 @@
 | `ablate` | the six ablation variants of `bvb-write` and `brb-write`: `-undecided` (`--undecided-info`, H-UNDECIDE), `-probe` (`--probe-tool`, H-PROBE), `-stateless` (stateless repair turns, H-HISTORY). Each differs from its original in one thing in `set.json` (ADR-0136) | needed (not for the scripted agents) |
 | `review` | reviewing a change: the specification diff (with the `bmb weaken` verdict) against the code diff, 143 changes made from BVB (H-REVIEW) | needed (not for the scripted reviewers) |
 | `intent` | reviewing a contract: specification + the examples and counterexamples of `bmb examples` against code + specification, 90 items made from BVB (H-INTENT). The second set of the `review` harness | needed (not for the scripted reviewers) |
+| `intent-3` | the third freeze of `intent`: the same 90 items with the examples the compiler prints now. The set the gate holds | needed (not for the scripted reviewers) |
 | `bnb` | map tools against file tools (Rust twin) | not needed for the oracle arm |
 | `twin` | port-twin harness: comprehension, refactoring and tasks on the BMB workspace and the Rust crate of the same program (ADR-0104) | needed (not for the reference and weak scripts) |
 | `bcb` | cumulative verification cost (ADR-0042) | not needed |

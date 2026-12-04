@@ -11,6 +11,7 @@ model. Needs `bmb` ($BMB or target/debug/bmb)."""
 import concurrent.futures
 import importlib.util
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -21,6 +22,10 @@ import unittest
 HERE = os.path.dirname(os.path.abspath(__file__))
 BENCH = os.path.dirname(HERE)
 REVIEW = os.path.join(BENCH, "review")
+# The set the gate holds: the third freeze. bench/intent keeps the second
+# freeze as it was and the generator (gen.py), which both use.
+SET = os.path.join(BENCH, "intent-3")
+NAME = os.path.basename(SET)
 sys.dont_write_bytecode = True
 sys.path.insert(0, REVIEW)
 sys.path.insert(0, HERE)  # `gen` is this set's; `harness`, `judge`, `views` are bench/review's
@@ -31,9 +36,9 @@ import judge  # noqa: E402
 import views  # noqa: E402
 from model_api import OpenAIAgent  # noqa: E402
 
-harness.SET = HERE
-CFG = views.load_set(HERE)
-ITEMS = views.load_changes(HERE)
+harness.SET = SET
+CFG = views.load_set(SET)
+ITEMS = views.load_changes(SET)
 BMB = harness.bmb_bin()
 JOBS = 2
 N = len(ITEMS)
@@ -52,7 +57,7 @@ def m1_harness():
 
 def all_views(arm):
     if arm not in _views:
-        _views[arm] = {i["id"]: views.view(HERE, CFG, i, arm, BMB) for i in ITEMS}
+        _views[arm] = {i["id"]: views.view(SET, CFG, i, arm, BMB) for i in ITEMS}
     return _views[arm]
 
 
@@ -63,10 +68,10 @@ def mean_tokens(arm, label=None):
 
 class Frozen(unittest.TestCase):
     def test_manifest_matches(self):
-        with open(os.path.join(HERE, "MANIFEST")) as f:
+        with open(os.path.join(SET, "MANIFEST")) as f:
             self.assertEqual(f.read(), harness.manifest_text())
         listed = [line.split("  ", 1)[1] for line in harness.manifest_text().splitlines()]
-        for name in ("prompt.md", "set.json", "gen.py", "../review/gen.py", "../review/views.py",
+        for name in ("prompt.md", "set.json", "../intent/gen.py", "../review/gen.py", "../review/views.py",
                      "../review/judge.py", "../review/harness.py", "../bvb/MANIFEST"):
             self.assertIn(name, listed)
         self.assertEqual(sum(1 for n in listed if n.startswith("changes/")), N)
@@ -79,14 +84,14 @@ class Frozen(unittest.TestCase):
         self.assertEqual((r.returncode, r.stdout), (0, "MANIFEST ok\n"))
 
     def test_structure_without_a_compiler(self):
-        self.assertEqual(gen.structure_problems(os.path.join(HERE, "changes")), [])
+        self.assertEqual(gen.structure_problems(os.path.join(SET, "changes")), [])
         self.assertRegex(CFG["generated_with"]["compiler_commit"], r"^[0-9a-f]{8}$")
 
     def test_structure_check_sees_edits(self):
         tmp = tempfile.mkdtemp(prefix="bmb-intent-")
         self.addCleanup(shutil.rmtree, tmp, True)
         d = os.path.join(tmp, "changes")
-        shutil.copytree(os.path.join(HERE, "changes"), d)
+        shutil.copytree(os.path.join(SET, "changes"), d)
         name = "vb-mbpp-62-smallest.weak.json"
 
         def edited(f):
@@ -165,7 +170,7 @@ class Programs(unittest.TestCase):
                 task = json.load(f)
             tmp = tempfile.mkdtemp(prefix="bmb-intent-")
             try:
-                ws = views.workspace(HERE, item, "after", os.path.join(tmp, "ws"))
+                ws = views.workspace(SET, item, "after", os.path.join(tmp, "ws"))
                 r = subprocess.run([BMB, "verify", ws], capture_output=True, text=True)
                 sig_ok, got, _ = m1.judge_target(task, ws, r.returncode == 0)
                 return item, r.returncode == 0, sig_ok, got
@@ -185,11 +190,17 @@ class Examples(unittest.TestCase):
         # The reviewer is shown the committed text. This compares it with the
         # tool's output now (about a minute). The output is the solver's
         # answer under a fixed seed and resource limit: the same bytes run
-        # after run on one compiler. A compiler change that alters it fails
-        # here; the README says what then.
+        # after run on one compiler. A compiler change that alters an
+        # example fails here; the README says what then.
         with concurrent.futures.ThreadPoolExecutor(JOBS) as pool:
             texts = list(pool.map(lambda i: gen.examples(BMB, i), ITEMS))
-        differing = [i["id"] for i, t in zip(ITEMS, texts) if t != i["examples"]]
+        # The summary row's `rlimit` is what the solver spent. It moves with
+        # any change of the encoding and tells the reviewer nothing, so it
+        # is left out of the comparison; everything else is compared.
+        def spent(t):
+            return re.sub(r'"rlimit":\d+', '"rlimit":0', t)
+
+        differing = [i["id"] for i, t in zip(ITEMS, texts) if spent(t) != spent(i["examples"])]
         self.assertEqual(differing, [], "bmb examples no longer prints the committed text for these items")
 
     def test_shape(self):
@@ -220,13 +231,13 @@ class Examples(unittest.TestCase):
         self.assertEqual(got, {(A, None): 216.1, (A, "clean"): 221.4, (A, "defect"): 210.7,
                                (B, None): 359.0, (B, "clean"): 341.9, (B, "defect"): 376.1})
         self.assertEqual([round(mean_tokens(B, lab) / mean_tokens(A, lab), 3) for lab in (None, "clean", "defect")],
-                         [1.662, 1.544, 1.785])
+                         [1.661, 1.544, 1.785])
         # No item is within the criterion (1/2).
         within = [i["id"] for i in ITEMS
                   if 2 * views.size(all_views(B)[i["id"]])[1] <= views.size(all_views(A)[i["id"]])[1]]
         self.assertEqual(within, [])
         sizes = harness.sizes()
-        self.assertIn("| (전체) | 90 | 1.662 | 1.486 |", sizes)
+        self.assertIn("| (전체) | 90 | 1.661 | 1.486 |", sizes)
         self.assertIn("| reference-contract | 45 | 1.544 | 1.403 |", sizes)
         self.assertIn("| weak-contract | 45 | 1.785 | 1.572 |", sizes)
         self.assertIn("토큰 비는 spec+examples/code+spec, 기준 ≤ 1/2", sizes)
@@ -274,13 +285,13 @@ class Views(unittest.TestCase):
     def test_views_need_no_compiler(self):
         for arm in CFG["arms"]:
             for i in ITEMS[:6]:
-                self.assertEqual(views.view(HERE, CFG, i, arm, "/nonexistent/bmb"), all_views(arm)[i["id"]])
+                self.assertEqual(views.view(SET, CFG, i, arm, "/nonexistent/bmb"), all_views(arm)[i["id"]])
 
     def test_views_do_not_read_the_label(self):
         for i in ITEMS:
             other = dict(i, label="clean" if i["label"] == "defect" else "defect", kind="x", source={}, id="x")
             for arm in CFG["arms"]:
-                self.assertEqual(views.view(HERE, CFG, other, arm, BMB), all_views(arm)[i["id"]])
+                self.assertEqual(views.view(SET, CFG, other, arm, BMB), all_views(arm)[i["id"]])
                 message = views.message(i, all_views(arm)[i["id"]])
                 for hidden in ("weak_reference", "reference-contract", "weak-contract", i["id"], '"label"'):
                     self.assertNotIn(hidden, message)
@@ -290,7 +301,7 @@ class Scripted(unittest.TestCase):
     def test_oracle_detects_all_with_no_false_alarm_in_both_arms(self):
         for arm in (A, B):
             rows, s = harness.run(arm, "oracle")
-            self.assertEqual((s["task_set"], s["hypothesis"], s["arm"]), ("intent", "H-INTENT", arm))
+            self.assertEqual((s["task_set"], s["hypothesis"], s["arm"]), (NAME, "H-INTENT", arm))
             self.assertEqual((s["defects"], s["detected"], s["cleans"], s["false_alarms"], s["malformed"]),
                              (45, 45, 45, 0, 0))
             self.assertEqual({r["outcome"] for r in rows}, {"detected", "passed"})
@@ -305,7 +316,7 @@ class Scripted(unittest.TestCase):
 
     def test_cli(self):
         def cli(*args):
-            return subprocess.run([sys.executable, os.path.join(REVIEW, "harness.py"), "--set", HERE, *args],
+            return subprocess.run([sys.executable, os.path.join(REVIEW, "harness.py"), "--set", SET, *args],
                                   capture_output=True, text=True)
         self.assertEqual(cli("manifest").stdout, "MANIFEST ok\n")
         self.assertEqual(cli("run", "--arm", B, "--agent", "oracle", "--expect", "all-right").returncode, 0)
@@ -344,7 +355,7 @@ class Model(unittest.TestCase):
         rows, s = harness.run(B, "openai:qwen-test", only=set(ids), make=make)
         self.assertEqual([r["outcome"] for r in rows], ["passed", "detected", "malformed"])
         self.assertEqual((s["detected"], s["defects"], s["false_alarms"], s["cleans"], s["malformed"]), (1, 1, 0, 2, 1))
-        with open(os.path.join(HERE, "prompt.md")) as f:
+        with open(os.path.join(SET, "prompt.md")) as f:
             prompt = f.read()
         self.assertTrue(prompt.startswith("You are reviewing the contract of one function"))
         for word in ("`allowed`", "`rejected`", "`excluded`", "`undecided`", "does not mean that no\n    such example exists",
@@ -364,7 +375,7 @@ class Results(unittest.TestCase):
 
     def write(self, name, arm, agent, rate, tokens, commit="abc12345", n=None):
         ids = [i["id"] for i in ITEMS][:n]
-        head = {"header": True, "task_set": "intent", "hypothesis": "H-INTENT", "arm": arm, "agent": agent,
+        head = {"header": True, "task_set": NAME, "hypothesis": "H-INTENT", "arm": arm, "agent": agent,
                 "commit": commit, "manifest": harness.manifest_digest(), "changes": ids}
         rows, seen = [], 0
         for i in ITEMS[:n]:
@@ -422,9 +433,9 @@ class Results(unittest.TestCase):
             harness.run(arm, "oracle", out=paths[-1])
         head = harness.read(paths[0])[0]
         self.assertEqual((head["task_set"], head["hypothesis"], head["manifest"], len(head["changes"])),
-                         ("intent", "H-INTENT", harness.manifest_digest(), N))
+                         (NAME, "H-INTENT", harness.manifest_digest(), N))
         t = harness.table(paths)
-        self.assertIn("spec+examples 대 code+spec: 탐지율 차이 +0.0%p (D = 30%p), 토큰 비 1.662 "
+        self.assertIn("spec+examples 대 code+spec: 탐지율 차이 +0.0%p (D = 30%p), 토큰 비 1.661 "
                       "(기준 ≤ 1/2; 의도 포함 1.486), 규칙의 값: neither", t)
         self.assertTrue(t.endswith("H-INTENT 판정: not judged (scripted agent `oracle`, not a model)\n"))
         sys.stdout.write(t)
