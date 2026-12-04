@@ -1,4 +1,4 @@
-# Real-history replay: registration (DRAFT, not approved)
+# Real-history replay: registration (DRAFT, not registered; its open decisions were made on 2026-12-04)
 
 **This is a draft for the maintainer. Nothing is registered until it is approved, the inputs below are frozen by hash, and the harness has a `MANIFEST`. It was written knowing the pilot's figures (`results/pilot-1/`); section 10 says which choices were made after seeing them. Section 11 answers, point by point, an outside review of the generated-history results that was passed on while the pilot ran.**
 
@@ -96,16 +96,22 @@ On the real history the trunk replay would be: commit k, taken as written agains
 - **Why it is not built yet.** `real.py stale` measures the precondition: how many commits of the real history can be taken as written earlier at all. The figures are in `FEASIBILITY.md`; they decide whether this half has enough rows to be worth registering (decision D).
 - What it needs that does not exist: a definition-level merge of two real BMB trees (the trunk harness merges generated plans, not source text), and a Rust truth check that costs one full test run per distinct merged tree.
 
-## 9. Open decisions for the maintainer
+## 9. The maintainer's decisions (2026-12-04)
 
-- **A. The range and the primary subset.** The whole port (first commit `df5b9abb`), or only the commits after the port was complete (`48744ffb`), where both sides are one program but, today, few commits exist. A third option keeps the measurement honest and gives it power: register now with the first commit fixed and the last commit defined as "main on a date in the future"; the cost is that the history is then written by people who know it will be measured.
-- **B. The fixed compiler's commit**, and whether the change that halves the warm no-change time is in it.
-- **C. Whether B1 is charged for the port's differential tests** (section 4).
-- **D. Whether the trunk half is built**, given the staleness figures.
-- **E. Whether a coverage-based Rust arm is built**, which only matters if the registered result lands between Rbt and R1c.
-- **F. The 5% rule of line 4** and the 0.9 to 1.1 band: both are proposals.
-- **G. Whether a constructed several-crate Rust arm is added** (section 4; section 11, point 4), and at which commit the split is made. This draft's view: not inside this replay; if wanted, as its own labelled measurement at one commit.
-- **H. Whether a fault-injection measurement on type declarations is run beside the replay** (the limit of line 5; section 11, points 1 and 2). It is the only way to exercise line 5 and the only way to report detection by oracle.
+The eight questions this draft left open were decided on 2026-12-04, after the pilot's figures were known (section 10 says what that means). What still has to be built before registration is listed after the table.
+
+| | Question | Decision |
+| --- | --- | --- |
+| A | The range and the primary subset | The range is the whole port: first commit `df5b9abb`. The last commit is **`lang-bmb`'s main at 2026-12-18 00:00 UTC** (the last first-parent commit of main before that time), a commit that does not exist when this is written. The **primary subset is (iii)**, the commits after the port was complete (after `48744ffb`); (i) and (ii) are printed beside it and labelled secondary. Known cost: the commits between this date and the last one are written by people who know they will be measured |
+| B | The fixed compiler's commit | The last commit of the range. The change that removed the repeated work of a warm run is therefore in it; the pilot's figures (compiler `b09093b0`) are not compared with the registered ones |
+| C | Whether the BMB side is charged for the port's differential tests | Yes, as a second BMB arm: at each port commit, that commit's own Rust compiler (from the Rust arm's target directory) and that commit's cases. The cost is printed apart from the proof's, and lines 1 to 3 are judged with it included |
+| D | Whether the trunk half is built | No (`FEASIBILITY.md` section 7) |
+| E | A coverage-based Rust arm | Only if the registered result lands between Rbt and R1c; it is then its own registration |
+| F | The 5% rule of line 4 and the band 0.9 to 1.1 | As drafted |
+| G | A constructed several-crate Rust arm | Not in this replay |
+| H | A fault-injection measurement on type declarations | Yes, as a measurement of its own with its own registration, after the arm of decision C exists. Line 5 of this replay stays as drafted, with its limit |
+
+**Before registration** (none of this is done): the arm of decision C in `real.py`; the per-definition comparison of line 5 (section 11, point 1); the `MANIFEST` of the harness; sections 3 to 6 rewritten to these decisions; the history file made from the two hashes once the last commit exists. The maintainer reads the registration before the run.
 
 ## 10. Known threats
 
