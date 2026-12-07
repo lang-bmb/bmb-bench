@@ -303,4 +303,17 @@ class Report(unittest.TestCase):
             self.assertIn("| one | rust | 1/1 | 1 | 0 | 0 | 0 |", w)
 
 if __name__ == "__main__":
+    # A run that is about to be cut by the gate's limit for a job says where
+    # it stands: the stack of every thread and the processes under this one.
+    import faulthandler
+    import threading
+
+    def _where():
+        faulthandler.dump_traceback()
+        subprocess.run(["ps", "-o", "pid,ppid,etimes,time,args", "--forest", "-g", str(os.getsid(0))])
+
+    for _at in (900, 1700):
+        _t = threading.Timer(_at, _where)
+        _t.daemon = True
+        _t.start()
     unittest.main()

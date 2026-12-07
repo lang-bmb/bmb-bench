@@ -4,7 +4,7 @@ Registered 2026-12-07, before any count was made.
 
 ## The claim
 
-**H-REUSE-L.** On one codebase, the definitions newly written per task fall as the codebase grows, and they fall more in a language where a definition is found by its contract than in one where it is found by name and text.
+**H-REUSE-L** (`H-ACCRUE` in the claims of `lang-bmb`)**.** On one codebase, the definitions newly written per task fall as the codebase grows, and they fall more in a language where a definition is found by its contract than in one where it is found by name and text.
 
 Refuted when (a) the BMB curve does not fall with size, (b) the Rust curve falls as much, or (c) finding costs as much as the writing it saves. The numbers of (a) to (c) are fixed when the measure with agents is registered; this page registers only the measure below, which decides whether that one is built.
 
