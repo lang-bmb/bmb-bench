@@ -42,6 +42,29 @@ D is *reusable (upper bound)* when an earlier C is of the same form or satisfies
 - The present texts stand in for the past ones.
 - Whether smaller definitions are cheaper to prove, whether specification functions and lemmas are reused more than executable code, whether reuse widens the set an edit touches, and how often a comparison of contracts ends undecided are separate questions this count does not answer.
 
-## Result
+## Result (2026-12-07)
 
-Not counted yet.
+`lang-bmb` at `a3ec368b`, the compiler built from it, the port's proof cache of the product gate. `count.py bmb`, `count.py rust`, `count.py report`; the rows are in `results/`.
+
+| | All | Earlier half | Later half |
+| --- | --- | --- | --- |
+| BMB: carries an `ensures` clause | 106 of 3559 (3.0%) | 36 of 1779 (2.0%) | 70 of 1780 (3.9%) |
+| BMB: same form as an earlier definition | 79 of 3559 (2.2%) | 36 of 1779 (2.0%) | 43 of 1780 (2.4%) |
+| BMB: an earlier definition satisfies its contract (proved) | 1 of 3559 (0.0%) | 0 of 1779 (0.0%) | 1 of 1780 (0.1%) |
+| **BMB: reusable (upper bound)** | 80 of 3559 (2.2%) | 36 of 1779 (2.0%) | 44 of 1780 (2.5%) |
+| BMB: same signature as an earlier definition | 761 of 3559 (21.4%) | 388 of 1779 (21.8%) | 373 of 1780 (21.0%) |
+| Rust: same signature as an earlier function | 362 of 1925 (18.8%) | 143 of 962 (14.9%) | 219 of 963 (22.7%) |
+
+331 probes through the proof gate (13 proved, 307 not proved, 11 the checker rejected), 16 s of CPU. The 65 executable definitions of the standard library were candidates and are not in the denominators.
+
+**Verdict: does not hold on this material.** The reusable share is 2.2%, under the line of 10%. It is a little higher in the later half (2.5% against 2.0%), which the line asked for too, but the first condition fails by a wide margin. The search tool and the measure with agents are not opened on this evidence.
+
+What the count shows besides the verdict:
+
+- **Almost nothing can be found by contract because almost nothing carries one.** 3.0% of the port's executable definitions have an `ensures` clause; the rest promise only what the proof gate asks of every definition (no runtime error). The proved share is bounded by that 3.0% before any search.
+- **What is reusable is reusable by form, not by contract.** 79 of the 80 are definitions with the same normal form as an earlier one, which the compiler's `duplicates` query already lists without a proof.
+- **A contract that is satisfied is not yet a definition that can be reused.** Regardless of order, 10 definitions have another of the same signature that passes their contract, 13 pairs in all. Several pairs are definitions that do different things under the same weak contract (`table::level`, `table::turn_left` and `table::turn_right` satisfy one another's; `decls::first_of` is satisfied by `body::last_of`). A search by implication returns these as matches; whether the contract says enough is a separate question.
+- **Signature alone finds a fifth in either language** (21.4% and 18.8%), and proof cuts it to 0.03% in BMB. The Rust number has no such check; it is not evidence that Rust code is more reusable.
+- The order is coarse: the port's history in this checkout is 100 commits over three weeks, and definitions of one commit are not earlier than one another (12 of the 13 proved pairs are such ties).
+
+Limits, as registered, and one more: the port is a translation, so its contracts are those its author needed for the proofs of safety, not specifications written to be found. A codebase written with contracts as its interface (the packages, once they grow) is the material this claim needs; this count does not speak for it.

@@ -1,0 +1,4826 @@
+{
+ "commit": "a3ec368be4c027cc5af83d2fc4514a048d44e209",
+ "executable_definitions": 3559,
+ "candidates_from_the_standard_library": 65,
+ "with_ensures": {
+  "all": [
+   106,
+   3559
+  ],
+  "earlier": [
+   36,
+   1779
+  ],
+  "later": [
+   70,
+   1780
+  ]
+ },
+ "same_form": {
+  "all": [
+   79,
+   3559
+  ],
+  "earlier": [
+   36,
+   1779
+  ],
+  "later": [
+   43,
+   1780
+  ]
+ },
+ "same_signature": {
+  "all": [
+   761,
+   3559
+  ],
+  "earlier": [
+   388,
+   1779
+  ],
+  "later": [
+   373,
+   1780
+  ]
+ },
+ "satisfies_contract": {
+  "all": [
+   1,
+   3559
+  ],
+  "earlier": [
+   0,
+   1779
+  ],
+  "later": [
+   1,
+   1780
+  ]
+ },
+ "reusable": {
+  "all": [
+   80,
+   3559
+  ],
+  "earlier": [
+   36,
+   1779
+  ],
+  "later": [
+   44,
+   1780
+  ]
+ },
+ "probes": 331,
+ "probes_verified": 13,
+ "probe_verdicts": {
+  "failed": 307,
+  "verified": 13,
+  "rejected": 11
+ },
+ "probe_cpu_s": 16.2,
+ "defs": [
+  {
+   "path": "ast_json::Im::req",
+   "time": 1795777238,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::at",
+   "time": 1795777238,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::attr_at",
+   "time": 1795777238,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::idents_names",
+   "time": 1795777238,
+   "contract": false,
+   "same_form": [
+    "body::names_of"
+   ],
+   "same_signature": [
+    "body::names_of",
+    "consts::path_names"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::index",
+   "time": 1795777238,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::index_of",
+   "time": 1795777238,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::path_text",
+   "time": 1795777238,
+   "contract": false,
+   "same_form": [
+    "decls::path_text",
+    "workspace::ident_path"
+   ],
+   "same_signature": [
+    "decls::path_text",
+    "encode_exec::last_name",
+    "fmt::path_str",
+    "parser::path_text",
+    "workspace::ident_path"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::same_bytes",
+   "time": 1795777238,
+   "contract": false,
+   "same_form": [
+    "json::lit_bytes"
+   ],
+   "same_signature": [
+    "json::lit_bytes"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::small_num",
+   "time": 1795777238,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "ast_json::small_num_of",
+   "time": 1795777238,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::Body::arm_variant",
+   "time": 1794814949,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::adt_parts",
+   "time": 1794802535,
+   "contract": false,
+   "same_form": [
+    "decls::parts"
+   ],
+   "same_signature": [
+    "decls::parts"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::field_at",
+   "time": 1794814949,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::has_span",
+   "time": 1794810832,
+   "contract": false,
+   "same_form": [
+    "decls::has_span"
+   ],
+   "same_signature": [
+    "decls::has_span"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::has_type",
+   "time": 1794810832,
+   "contract": false,
+   "same_form": [
+    "consts::has_type"
+   ],
+   "same_signature": [
+    "consts::has_type"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::is_bool",
+   "time": 1794807435,
+   "contract": false,
+   "same_form": [
+    "decls::is_bool"
+   ],
+   "same_signature": [
+    "ast::is_ref_mut",
+    "ast::is_ref_str",
+    "ast::is_str",
+    "body::is_f64",
+    "body::is_named",
+    "body::is_never",
+    "body::is_ref",
+    "body::is_slice",
+    "body::is_str",
+    "consts::declarable",
+    "consts::scalar",
+    "decls::is_bool",
+    "decls::is_f64",
+    "decls::is_ref_like",
+    "decls::is_unit",
+    "decls::not_value",
+    "types::is_error",
+    "types::is_int",
+    "types::is_opt_res",
+    "types::is_param",
+    "types::is_ref",
+    "types::is_ref_mut",
+    "types::is_scalar"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::is_f64",
+   "time": 1794802535,
+   "contract": false,
+   "same_form": [
+    "decls::is_f64"
+   ],
+   "same_signature": [
+    "ast::is_ref_mut",
+    "ast::is_ref_str",
+    "ast::is_str",
+    "consts::declarable",
+    "consts::scalar",
+    "decls::is_bool",
+    "decls::is_f64",
+    "decls::is_ref_like",
+    "decls::is_unit",
+    "decls::not_value",
+    "types::is_error",
+    "types::is_int",
+    "types::is_opt_res",
+    "types::is_param",
+    "types::is_ref",
+    "types::is_ref_mut",
+    "types::is_scalar"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::is_ref",
+   "time": 1794802535,
+   "contract": false,
+   "same_form": [
+    "types::is_ref"
+   ],
+   "same_signature": [
+    "ast::is_ref_mut",
+    "ast::is_ref_str",
+    "ast::is_str",
+    "consts::declarable",
+    "consts::scalar",
+    "decls::is_bool",
+    "decls::is_f64",
+    "decls::is_ref_like",
+    "decls::is_unit",
+    "decls::not_value",
+    "types::is_error",
+    "types::is_int",
+    "types::is_opt_res",
+    "types::is_param",
+    "types::is_ref",
+    "types::is_ref_mut",
+    "types::is_scalar"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::is_some",
+   "time": 1794802535,
+   "contract": false,
+   "same_form": [
+    "consts::has_name",
+    "decls::has_text"
+   ],
+   "same_signature": [
+    "consts::has_name",
+    "decls::has_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::is_str",
+   "time": 1794802535,
+   "contract": false,
+   "same_form": [
+    "ast::is_str"
+   ],
+   "same_signature": [
+    "ast::is_ref_mut",
+    "ast::is_ref_str",
+    "ast::is_str",
+    "consts::declarable",
+    "consts::scalar",
+    "decls::is_bool",
+    "decls::is_f64",
+    "decls::is_ref_like",
+    "decls::is_unit",
+    "decls::not_value",
+    "types::is_error",
+    "types::is_int",
+    "types::is_opt_res",
+    "types::is_param",
+    "types::is_ref",
+    "types::is_ref_mut",
+    "types::is_scalar"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::kind_at",
+   "time": 1794814949,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::last_of",
+   "time": 1794855013,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::same_span",
+   "time": 1794802535,
+   "contract": false,
+   "same_form": [
+    "decls::span_eq"
+   ],
+   "same_signature": [
+    "decls::span_eq"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::signed",
+   "time": 1794802535,
+   "contract": false,
+   "same_form": [
+    "consts::signed"
+   ],
+   "same_signature": [
+    "consts::signed"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::str_arg",
+   "time": 1794802535,
+   "contract": false,
+   "same_form": [
+    "decls::is_str_arg"
+   ],
+   "same_signature": [
+    "decls::is_str_arg",
+    "decls::rationale_kind"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "body::type_depth",
+   "time": 1794849997,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "cache::get",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "cache::key_from",
+   "time": 1796443623,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "cache::material",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "body::variant_text",
+    "encode_sub::ite_text",
+    "encode_terms::boundary",
+    "encode_terms::ite",
+    "encode_terms::replace",
+    "encode_terms::store_len",
+    "encode_terms::utf8_at",
+    "encode_terms::utf8_before",
+    "lexer::joined",
+    "parser::cat3",
+    "types::cat3"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "cache::memory_text",
+   "time": 1796443623,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "codegen::f64_const",
+    "encode_query::pow2",
+    "encode_sub::bit_at",
+    "encode_sub::bit_set",
+    "encode_terms::dec",
+    "encode_terms::f64_lit",
+    "fix::padded",
+    "float::debug",
+    "lexer::float_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "codegen::Gen::proved",
+   "time": 1795734545,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "codegen::has_dot",
+   "time": 1795046207,
+   "contract": false,
+   "same_form": [
+    "moves::has_dot"
+   ],
+   "same_signature": [
+    "body::arith_method",
+    "body::bit_count",
+    "body::builtin_method_name",
+    "body::checked_arith",
+    "body::has_dollar",
+    "body::impl_path",
+    "body::starts_e",
+    "body::starts_lower",
+    "codegen::narrow_signed",
+    "decls::blank",
+    "decls::is_path",
+    "identity::is_trait",
+    "lexer::int_type",
+    "moves::has_dot",
+    "parser::builtin_type",
+    "parser::one_token",
+    "parser::reserved",
+    "parser::unsupported_item",
+    "parser::upper_first",
+    "stdlib::in_std",
+    "types::builtin_name",
+    "types::int_name",
+    "types::reserved_name"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "codegen::int_lit",
+   "time": 1794998569,
+   "contract": false,
+   "same_form": [
+    "consts::int_lit"
+   ],
+   "same_signature": [
+    "consts::int_lit"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "codegen::is_exec",
+   "time": 1794981569,
+   "contract": false,
+   "same_form": [
+    "body::is_exec"
+   ],
+   "same_signature": [
+    "body::is_exec",
+    "body::is_proof",
+    "body::is_spec"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "codegen::is_neg",
+   "time": 1794993888,
+   "contract": false,
+   "same_form": [
+    "body::is_neg"
+   ],
+   "same_signature": [
+    "body::is_neg"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "codegen::range_of",
+   "time": 1795026735,
+   "contract": false,
+   "same_form": [
+    "body::range_of"
+   ],
+   "same_signature": [
+    "body::range_of"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "codegen::var_name",
+   "time": 1794998569,
+   "contract": false,
+   "same_form": [
+    "ast::var_name"
+   ],
+   "same_signature": [
+    "ast::var_name",
+    "body::old_var",
+    "body::str_lit_of",
+    "body::swap_root"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "codegen::witness",
+   "time": 1795734545,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "decls::Checker::collect_impl",
+   "time": 1794753299,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "decls::first_of",
+   "time": 1794855013,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "body::last_of"
+   ]
+  },
+  {
+   "path": "decls::has_text",
+   "time": 1794753299,
+   "contract": false,
+   "same_form": [
+    "consts::has_name"
+   ],
+   "same_signature": [
+    "consts::has_name"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "decls::index_of",
+   "time": 1794753299,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "decls::is_exec",
+   "time": 1794753299,
+   "contract": false,
+   "same_form": [
+    "closures::is_exec"
+   ],
+   "same_signature": [
+    "closures::is_exec"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "decls::is_spec",
+   "time": 1794753299,
+   "contract": false,
+   "same_form": [
+    "closures::is_fn_mut"
+   ],
+   "same_signature": [
+    "closures::is_exec"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_decls::push_list",
+   "time": 1795480819,
+   "contract": false,
+   "same_form": [
+    "decls::push_names"
+   ],
+   "same_signature": [
+    "decls::push_names",
+    "lib::push_names"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_decls::trait_method",
+   "time": 1795480819,
+   "contract": false,
+   "same_form": [
+    "codegen::has_trait"
+   ],
+   "same_signature": [
+    "codegen::has_trait"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_exec::copy_exprs",
+   "time": 1795511469,
+   "contract": false,
+   "same_form": [
+    "body::exprs_copy"
+   ],
+   "same_signature": [
+    "body::exprs_copy"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_exec::extend",
+   "time": 1795506159,
+   "contract": false,
+   "same_form": [
+    "body::push_names",
+    "moves::extend"
+   ],
+   "same_signature": [
+    "body::push_names",
+    "moves::extend"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_exec::mut_ref",
+   "time": 1795506159,
+   "contract": false,
+   "same_form": [
+    "ast::is_ref_mut",
+    "types::is_ref_mut"
+   ],
+   "same_signature": [
+    "ast::is_ref_mut",
+    "ast::is_ref_str",
+    "ast::is_str",
+    "body::is_array",
+    "body::is_bool",
+    "body::is_box",
+    "body::is_char",
+    "body::is_child",
+    "body::is_f64",
+    "body::is_named",
+    "body::is_never",
+    "body::is_ref",
+    "body::is_slice",
+    "body::is_str",
+    "body::is_string",
+    "body::is_text",
+    "body::is_vec",
+    "body::owned_text",
+    "body::text_kind",
+    "codegen::is_array",
+    "codegen::is_box",
+    "codegen::is_data",
+    "codegen::is_mem",
+    "codegen::is_mem_elem",
+    "codegen::is_scalar_ty",
+    "codegen::is_signed",
+    "codegen::is_vec",
+    "codegen::ret_in_memory",
+    "codegen::scalar_array",
+    "consts::declarable",
+    "consts::scalar",
+    "decls::is_bool",
+    "decls::is_f64",
+    "decls::is_ref_like",
+    "decls::is_unit",
+    "decls::not_value",
+    "encode_decls::is_array",
+    "moves::is_child",
+    "moves::is_named",
+    "types::is_error",
+    "types::is_int",
+    "types::is_opt_res",
+    "types::is_param",
+    "types::is_ref",
+    "types::is_ref_mut",
+    "types::is_scalar"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_exec::param_name",
+   "time": 1795506159,
+   "contract": false,
+   "same_form": [
+    "types::param_name"
+   ],
+   "same_signature": [
+    "ast::named_join",
+    "decls::plain_name",
+    "types::named_path",
+    "types::param_name"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_query::find_byte",
+   "time": 1795534123,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_spec::adt_path",
+   "time": 1796071068,
+   "contract": false,
+   "same_form": [
+    "types::named_path"
+   ],
+   "same_signature": [
+    "ast::named_join",
+    "decls::plain_name",
+    "encode_exec::param_name",
+    "types::named_path",
+    "types::param_name"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_spec::all_digits",
+   "time": 1796071068,
+   "contract": false,
+   "same_form": [
+    "model::digits"
+   ],
+   "same_signature": [
+    "ast_json::all_digits",
+    "ast_json::block_number",
+    "ast_json::impl_path",
+    "ast_json::is_name",
+    "body::arith_method",
+    "body::bit_count",
+    "body::builtin_method_name",
+    "body::checked_arith",
+    "body::has_dollar",
+    "body::impl_path",
+    "body::starts_e",
+    "body::starts_lower",
+    "codegen::has_dot",
+    "codegen::narrow_signed",
+    "decls::blank",
+    "decls::is_path",
+    "encode_exec::receiver_mut",
+    "encode_spec::is_num",
+    "encode_sub::bv_binary",
+    "encode_sub::bv_compare",
+    "encode_terms::fixed_len",
+    "encode_terms::is_numeral",
+    "identity::is_trait",
+    "incremental::code_known",
+    "incremental::ident_text",
+    "lexer::int_type",
+    "lint_syntax::enclosed",
+    "map::is_level",
+    "map::is_path",
+    "model::digits",
+    "moves::has_dot",
+    "parser::builtin_type",
+    "parser::one_token",
+    "parser::reserved",
+    "parser::unsupported_item",
+    "parser::upper_first",
+    "prove::has_nonlinear_product",
+    "solver::out_of_memory",
+    "stdlib::in_std",
+    "types::builtin_name",
+    "types::int_name",
+    "types::reserved_name",
+    "udiff::metadata",
+    "workspace::is_dir",
+    "workspace::is_ident",
+    "workspace::source_name"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_spec::int_lit",
+   "time": 1795495099,
+   "contract": false,
+   "same_form": [
+    "codegen::int_lit",
+    "consts::int_lit"
+   ],
+   "same_signature": [
+    "codegen::int_lit",
+    "consts::int_lit"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_spec::rfind_byte",
+   "time": 1796071068,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "encode_query::find_byte"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::bits",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::bits_one",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::conj",
+   "time": 1795521018,
+   "contract": false,
+   "same_form": [
+    "encode_terms::and"
+   ],
+   "same_signature": [
+    "ast::join_names",
+    "closures::conj",
+    "decls::copy_list",
+    "encode_terms::and",
+    "refs::join_path"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::int_add",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::int_flip",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::int_less",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::int_make",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::int_mul",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::int_neg",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::int_sub",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_sub::parse_u32",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "encode_exec::small",
+    "std::num::parse_u64_hex"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_terms::count_hash",
+   "time": 1795685791,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "encode_exec::size",
+    "encode_terms::bool_depth",
+    "examples::fixed_count",
+    "model::shown_count",
+    "std::str::trim_ascii_end"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_terms::digits",
+   "time": 1795489192,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_terms::first_end",
+   "time": 1795489192,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_terms::join",
+   "time": 1795489192,
+   "contract": false,
+   "same_form": [
+    "types::join"
+   ],
+   "same_signature": [
+    "types::join",
+    "types::local"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_terms::shift_of",
+   "time": 1795489192,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "encode_terms::width",
+   "time": 1795489192,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "body::bits"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "examples::all",
+   "time": 1795576349,
+   "contract": false,
+   "same_form": [
+    "encode_sub::conj",
+    "encode_terms::and"
+   ],
+   "same_signature": [
+    "ast::join_names",
+    "closures::conj",
+    "decls::copy_list",
+    "encode_spec::assertions",
+    "encode_sub::conj",
+    "encode_terms::and",
+    "refs::join_path"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "examples::is_none",
+   "time": 1795576349,
+   "contract": false,
+   "same_form": [
+    "body::no_text"
+   ],
+   "same_signature": [
+    "body::is_some",
+    "body::no_text",
+    "consts::has_name",
+    "decls::has_text",
+    "fmt::is_some_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "examples::is_unit",
+   "time": 1795576349,
+   "contract": false,
+   "same_form": [
+    "decls::is_unit"
+   ],
+   "same_signature": [
+    "ast::is_ref_mut",
+    "ast::is_ref_str",
+    "ast::is_str",
+    "body::is_array",
+    "body::is_bool",
+    "body::is_box",
+    "body::is_char",
+    "body::is_child",
+    "body::is_f64",
+    "body::is_named",
+    "body::is_never",
+    "body::is_ref",
+    "body::is_slice",
+    "body::is_str",
+    "body::is_string",
+    "body::is_text",
+    "body::is_vec",
+    "body::owned_text",
+    "body::text_kind",
+    "codegen::is_array",
+    "codegen::is_box",
+    "codegen::is_data",
+    "codegen::is_mem",
+    "codegen::is_mem_elem",
+    "codegen::is_scalar_ty",
+    "codegen::is_signed",
+    "codegen::is_vec",
+    "codegen::ret_in_memory",
+    "codegen::scalar_array",
+    "consts::declarable",
+    "consts::scalar",
+    "decls::is_bool",
+    "decls::is_f64",
+    "decls::is_ref_like",
+    "decls::is_unit",
+    "decls::not_value",
+    "encode_decls::is_array",
+    "encode_exec::growable",
+    "encode_exec::mut_ref",
+    "model::is_bool",
+    "moves::is_child",
+    "moves::is_named",
+    "types::is_error",
+    "types::is_int",
+    "types::is_opt_res",
+    "types::is_param",
+    "types::is_ref",
+    "types::is_ref_mut",
+    "types::is_scalar"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "float::bit_len",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "wide::bit_len64"
+   ]
+  },
+  {
+   "path": "float::capped",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "fmt::bin_prec",
+   "time": 1794704760,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "fmt::is_some_text",
+   "time": 1794873857,
+   "contract": false,
+   "same_form": [
+    "body::is_some",
+    "consts::has_name",
+    "decls::has_text"
+   ],
+   "same_signature": [
+    "body::is_some",
+    "body::no_text",
+    "consts::has_name",
+    "decls::has_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "identity::lesser",
+   "time": 1794873857,
+   "contract": false,
+   "same_form": [
+    "types::min2"
+   ],
+   "same_signature": [
+    "types::min2"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "identity::num",
+   "time": 1794873857,
+   "contract": false,
+   "same_form": [
+    "body::at_or_zero"
+   ],
+   "same_signature": [
+    "body::at_or_zero"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::check_line",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::entry_keys",
+   "time": 1796400650,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::escape",
+   "time": 1796493250,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "ast_json::escape",
+    "ast_json::impl_base",
+    "ast_json::impl_type",
+    "body::char_missing",
+    "body::f64_missing",
+    "body::method_missing",
+    "body::text_missing",
+    "body::vec_missing",
+    "cache::line_of",
+    "cache::path",
+    "closures::last_seg",
+    "codegen::bare",
+    "codegen::big_stack",
+    "codegen::fn_sym",
+    "codegen::io_wrapper",
+    "codegen::mem",
+    "codegen::sys_callee",
+    "codegen::sys_helpers",
+    "decls::unit_of",
+    "encode_decls::sym",
+    "encode_query::canonical",
+    "encode_query::quantified",
+    "encode_query::quote",
+    "encode_query::unbarred",
+    "encode_spec::binder_sort",
+    "encode_spec::generic_path",
+    "encode_spec::macro_ext",
+    "encode_sub::helper_defs",
+    "encode_terms::byte_image",
+    "encode_terms::cont",
+    "encode_terms::inside",
+    "encode_terms::scalar",
+    "encode_terms::text_decls",
+    "encode_terms::utf8_len",
+    "fmt::escape",
+    "fmt::joined_lines",
+    "fmt::last_seg",
+    "fmt::paren",
+    "fmt::trim",
+    "fmt::trim_start",
+    "identity::hex",
+    "identity::path_of",
+    "identity::sha",
+    "incremental::last_segment",
+    "incremental::script_digest",
+    "lint::debug_str",
+    "lint_syntax::squash",
+    "mcp::whole_line",
+    "model::f64_interpreted",
+    "model::last_part",
+    "model::more_of",
+    "model::no_inputs_help",
+    "moves::parent_of",
+    "moves::root_of",
+    "mutate::squash",
+    "parser::tick",
+    "parser::tick_write",
+    "parser::trim_end",
+    "parser::unparen",
+    "probe::candidate_text",
+    "prove::reason",
+    "prove::unticked",
+    "solver::reason_text",
+    "view::compact",
+    "workspace::file_stem",
+    "workspace::src_dir",
+    "workspace::unbracketed"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::escape_path",
+   "time": 1796493250,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "ast_json::escape",
+    "ast_json::impl_base",
+    "ast_json::impl_type",
+    "body::char_missing",
+    "body::f64_missing",
+    "body::method_missing",
+    "body::text_missing",
+    "body::vec_missing",
+    "cache::line_of",
+    "cache::path",
+    "closures::last_seg",
+    "codegen::bare",
+    "codegen::big_stack",
+    "codegen::fn_sym",
+    "codegen::io_wrapper",
+    "codegen::mem",
+    "codegen::sys_callee",
+    "codegen::sys_helpers",
+    "decls::unit_of",
+    "encode_decls::sym",
+    "encode_query::canonical",
+    "encode_query::quantified",
+    "encode_query::quote",
+    "encode_query::unbarred",
+    "encode_spec::binder_sort",
+    "encode_spec::generic_path",
+    "encode_spec::macro_ext",
+    "encode_sub::helper_defs",
+    "encode_terms::byte_image",
+    "encode_terms::cont",
+    "encode_terms::inside",
+    "encode_terms::scalar",
+    "encode_terms::text_decls",
+    "encode_terms::utf8_len",
+    "fmt::escape",
+    "fmt::joined_lines",
+    "fmt::last_seg",
+    "fmt::paren",
+    "fmt::trim",
+    "fmt::trim_start",
+    "identity::hex",
+    "identity::path_of",
+    "identity::sha",
+    "incremental::last_segment",
+    "incremental::script_digest",
+    "lint::debug_str",
+    "lint_syntax::squash",
+    "mcp::whole_line",
+    "model::f64_interpreted",
+    "model::last_part",
+    "model::more_of",
+    "model::no_inputs_help",
+    "moves::parent_of",
+    "moves::root_of",
+    "mutate::squash",
+    "parser::tick",
+    "parser::tick_write",
+    "parser::trim_end",
+    "parser::unparen",
+    "probe::candidate_text",
+    "prove::reason",
+    "prove::unticked",
+    "solver::reason_text",
+    "view::compact",
+    "workspace::file_stem",
+    "workspace::src_dir",
+    "workspace::unbracketed"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::escape_with",
+   "time": 1796493250,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "encode_terms::f64_decls",
+    "lib::with_written"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::find",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::get",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::holds_at",
+   "time": 1796302054,
+   "contract": false,
+   "same_form": [
+    "body::has_usize",
+    "probe::has"
+   ],
+   "same_signature": [
+    "body::has_usize",
+    "encode_spec::covers",
+    "probe::has"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::last_segment",
+   "time": 1795594846,
+   "contract": false,
+   "same_form": [
+    "model::last_part"
+   ],
+   "same_signature": [
+    "body::char_missing",
+    "body::f64_missing",
+    "body::method_missing",
+    "body::text_missing",
+    "body::vec_missing",
+    "cache::line_of",
+    "cache::path",
+    "closures::last_seg",
+    "codegen::bare",
+    "codegen::big_stack",
+    "codegen::fn_sym",
+    "codegen::io_wrapper",
+    "codegen::mem",
+    "codegen::sys_callee",
+    "codegen::sys_helpers",
+    "decls::unit_of",
+    "encode_decls::sym",
+    "encode_query::canonical",
+    "encode_query::quantified",
+    "encode_query::quote",
+    "encode_query::unbarred",
+    "encode_spec::binder_sort",
+    "encode_spec::macro_ext",
+    "encode_sub::helper_defs",
+    "encode_terms::cont",
+    "encode_terms::inside",
+    "encode_terms::scalar",
+    "encode_terms::text_decls",
+    "encode_terms::utf8_len",
+    "fmt::escape",
+    "fmt::joined_lines",
+    "fmt::last_seg",
+    "fmt::paren",
+    "fmt::trim",
+    "fmt::trim_start",
+    "identity::hex",
+    "identity::path_of",
+    "identity::sha",
+    "lint::debug_str",
+    "model::f64_interpreted",
+    "model::last_part",
+    "model::more_of",
+    "model::no_inputs_help",
+    "moves::parent_of",
+    "moves::root_of",
+    "parser::tick",
+    "parser::tick_write",
+    "parser::trim_end",
+    "parser::unparen",
+    "solver::reason_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::last_valid",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::lookup",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "incremental::unescape",
+   "time": 1796493250,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "body::trait_decl_of",
+    "encode_query::declared",
+    "encode_terms::first_term",
+    "toolchain::parse_llvm_major",
+    "toolchain::parse_z3_version",
+    "udiff::header_path"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lexer::at",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lexer::fwd",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "lexer::past"
+   ]
+  },
+  {
+   "path": "lexer::hexval",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lexer::past",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "lexer::fwd"
+   ]
+  },
+  {
+   "path": "lexer::take_digits",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lexer::trim_hi",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "source::chars"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lexer::trim_lo",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "source::chars"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lib::is_some",
+   "time": 1795627599,
+   "contract": false,
+   "same_form": [
+    "body::is_some",
+    "consts::has_name",
+    "decls::has_text",
+    "fmt::is_some_text"
+   ],
+   "same_signature": [
+    "body::is_some",
+    "body::no_text",
+    "consts::has_name",
+    "decls::has_text",
+    "examples::is_none",
+    "fmt::is_some_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lint_syntax::is_lt_or_shl",
+   "time": 1795809584,
+   "contract": false,
+   "same_form": [
+    "fmt::splits_cast"
+   ],
+   "same_signature": [
+    "closures::is_and",
+    "consts::is_and",
+    "consts::is_shl",
+    "fmt::splits_cast",
+    "moves::shorts"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lint_syntax::is_some_box",
+   "time": 1795809584,
+   "contract": false,
+   "same_form": [
+    "fmt::is_some_box"
+   ],
+   "same_signature": [
+    "fmt::is_some_box"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "lint_syntax::shares",
+   "time": 1795809584,
+   "contract": false,
+   "same_form": [
+    "body::any_in"
+   ],
+   "same_signature": [
+    "ast_json::starts",
+    "body::any_in",
+    "body::comp_lt",
+    "decls::same_set",
+    "incremental::same_list",
+    "workspace::same",
+    "workspace::starts"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "main::is_ok",
+   "time": 1795818513,
+   "contract": false,
+   "same_form": [
+    "solver::is_ok"
+   ],
+   "same_signature": [
+    "sat::is_err",
+    "solver::failed_for_memory",
+    "solver::failed_too_long",
+    "solver::is_ok"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "map::is_set",
+   "time": 1795744783,
+   "contract": false,
+   "same_form": [
+    "prove::is_found"
+   ],
+   "same_signature": [
+    "body::no_index",
+    "prove::is_found",
+    "prove::is_none"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "map::push_strs",
+   "time": 1795744783,
+   "contract": false,
+   "same_form": [
+    "decls::push_names",
+    "encode_decls::push_list"
+   ],
+   "same_signature": [
+    "decls::push_names",
+    "encode_decls::push_list",
+    "incremental::names",
+    "lib::push_names"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "mcp::after_char",
+   "time": 1795792294,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "std::json::digits",
+    "std::json::skip_ws",
+    "std::utf8::width",
+    "toolchain::bad_len"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "mcp::is_null",
+   "time": 1795792294,
+   "contract": false,
+   "same_form": [
+    "ast_json::is_null"
+   ],
+   "same_signature": [
+    "ast_json::is_null",
+    "view::empty"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "mcp::last_start",
+   "time": 1795792294,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "mcp::s",
+   "time": 1795792294,
+   "contract": false,
+   "same_form": [
+    "ast_json::s"
+   ],
+   "same_signature": [
+    "ast_json::s"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "methodize::call_of",
+   "time": 1794875788,
+   "contract": false,
+   "same_form": [
+    "body::call_of"
+   ],
+   "same_signature": [
+    "body::call_of"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "methodize::word",
+   "time": 1794875788,
+   "contract": false,
+   "same_form": [
+    "identity::word"
+   ],
+   "same_signature": [
+    "identity::word"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "moves::extend",
+   "time": 1794865491,
+   "contract": false,
+   "same_form": [
+    "body::push_names"
+   ],
+   "same_signature": [
+    "body::push_names"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "moves::is_named",
+   "time": 1794865491,
+   "contract": false,
+   "same_form": [
+    "body::is_named"
+   ],
+   "same_signature": [
+    "ast::is_ref_mut",
+    "ast::is_ref_str",
+    "ast::is_str",
+    "body::is_array",
+    "body::is_bool",
+    "body::is_box",
+    "body::is_char",
+    "body::is_child",
+    "body::is_f64",
+    "body::is_named",
+    "body::is_never",
+    "body::is_ref",
+    "body::is_slice",
+    "body::is_str",
+    "body::is_string",
+    "body::is_text",
+    "body::is_vec",
+    "body::owned_text",
+    "body::text_kind",
+    "consts::declarable",
+    "consts::scalar",
+    "decls::is_bool",
+    "decls::is_f64",
+    "decls::is_ref_like",
+    "decls::is_unit",
+    "decls::not_value",
+    "types::is_error",
+    "types::is_int",
+    "types::is_opt_res",
+    "types::is_param",
+    "types::is_ref",
+    "types::is_ref_mut",
+    "types::is_scalar"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "moves::key",
+   "time": 1794865491,
+   "contract": false,
+   "same_form": [
+    "body::span_key"
+   ],
+   "same_signature": [
+    "body::span_key"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "moves::pad10",
+   "time": 1794865491,
+   "contract": false,
+   "same_form": [
+    "body::pad10"
+   ],
+   "same_signature": [
+    "body::pad10",
+    "lexer::push_code",
+    "lexer::push_hex"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "moves::sorted_set",
+   "time": 1794865491,
+   "contract": false,
+   "same_form": [
+    "body::sorted_set"
+   ],
+   "same_signature": [
+    "body::sorted_set",
+    "consts::names_copy",
+    "decls::sorted"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "moves::st_at",
+   "time": 1794865491,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "parser::Parser::clause_kw",
+   "time": 1794704760,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "parser::Parser::enter",
+   "time": 1794704760,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "parser::Toks::at",
+   "time": 1794704760,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "parser::cat3",
+   "time": 1794704760,
+   "contract": false,
+   "same_form": [
+    "lexer::joined"
+   ],
+   "same_signature": [
+    "lexer::joined"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "parser::param_named",
+   "time": 1794704760,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "probe::has",
+   "time": 1795792294,
+   "contract": false,
+   "same_form": [
+    "body::has_usize"
+   ],
+   "same_signature": [
+    "body::has_usize"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "probe::is_expr",
+   "time": 1795792294,
+   "contract": false,
+   "same_form": [
+    "fmt::is_some"
+   ],
+   "same_signature": [
+    "ast_json::else_ok",
+    "fmt::is_some"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "probe::is_text",
+   "time": 1795792294,
+   "contract": false,
+   "same_form": [
+    "body::is_some",
+    "consts::has_name",
+    "decls::has_text",
+    "fmt::is_some_text",
+    "lib::is_some"
+   ],
+   "same_signature": [
+    "body::is_some",
+    "body::no_text",
+    "consts::has_name",
+    "decls::has_text",
+    "examples::is_none",
+    "fmt::is_some_text",
+    "lib::is_some"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "prove::ans_of",
+   "time": 1795734545,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "prove::ident",
+   "time": 1795567243,
+   "contract": false,
+   "same_form": [
+    "codegen::word_byte"
+   ],
+   "same_signature": [
+    "codegen::word_byte",
+    "encode_query::symbol_char"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "prove::is_none",
+   "time": 1795567243,
+   "contract": false,
+   "same_form": [
+    "body::no_index"
+   ],
+   "same_signature": [
+    "body::no_index"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "prove::lookup",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "prove::same_span",
+   "time": 1795818513,
+   "contract": false,
+   "same_form": [
+    "body::same_span",
+    "decls::span_eq"
+   ],
+   "same_signature": [
+    "body::place_lt",
+    "body::same_span",
+    "decls::span_eq",
+    "methodize::inside"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "query::def_at",
+   "time": 1795754714,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "query::type_at",
+   "time": 1795754714,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "sha256::block",
+   "time": 1794873857,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "sha256::digest",
+   "time": 1794873857,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::answer_lines",
+   "time": 1795615803,
+   "contract": false,
+   "same_form": [
+    "toolchain::pinned_advisory_rlimit"
+   ],
+   "same_signature": [
+    "encode_sub::max_width",
+    "solver::advisory_memory_mb",
+    "solver::advisory_rlimit",
+    "solver::backstop_ms",
+    "solver::hard_secs",
+    "solver::memory_mb",
+    "solver::rlimit",
+    "toolchain::pinned_advisory_memory_mb",
+    "toolchain::pinned_advisory_rlimit",
+    "toolchain::pinned_memory_mb",
+    "toolchain::pinned_rlimit"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::close",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::ended",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::is_none",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::proc_ask",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::proc_close",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::read_response",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::retire",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::start_proc",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::verdict_word",
+   "time": 1795734545,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "solver::working_memory_mb",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "float::bit_len",
+    "wide::bit_len64"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "source::chars",
+   "time": 1794661268,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "source::starts",
+   "time": 1794661268,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "table::Table::find",
+   "time": 1794725741,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "table::Table::nth",
+   "time": 1794725741,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "table::level",
+   "time": 1795231530,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "table::turn_left",
+    "table::turn_right"
+   ]
+  },
+  {
+   "path": "table::renew",
+   "time": 1795231530,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "table::seek",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "table::turn_left",
+   "time": 1795231530,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "table::level",
+    "table::turn_right"
+   ]
+  },
+  {
+   "path": "table::turn_right",
+   "time": 1795231530,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "table::level",
+    "table::turn_left"
+   ]
+  },
+  {
+   "path": "toolchain::bad_len",
+   "time": 1795546419,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "std::json::digits",
+    "std::utf8::width"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "toolchain::pinned_memory_mb",
+   "time": 1795546419,
+   "contract": false,
+   "same_form": [
+    "encode_sub::max_width"
+   ],
+   "same_signature": [
+    "encode_sub::max_width"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "toolchain::z3_version",
+   "time": 1795830667,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "cache::magic",
+    "codegen_text::head",
+    "codegen_text::head_rest",
+    "codegen_text::heap_runtime",
+    "codegen_text::print_f64",
+    "codegen_text::sys_args",
+    "codegen_text::sys_child",
+    "codegen_text::sys_clock",
+    "codegen_text::sys_cpath",
+    "codegen_text::sys_dirs",
+    "codegen_text::sys_eprint",
+    "codegen_text::sys_exit",
+    "codegen_text::sys_fs",
+    "codegen_text::sys_io_common",
+    "codegen_text::sys_meta",
+    "codegen_text::sys_proc",
+    "codegen_text::sys_run",
+    "codegen_text::sys_stdin",
+    "codegen_text::text_cmp",
+    "codegen_text::text_grow",
+    "codegen_text::text_utf8",
+    "codegen_text::vec_runtime",
+    "diag::codes_jsonl",
+    "diag::codes_markdown",
+    "encode_sub::deep",
+    "encode_sub::too_wide",
+    "encode_terms::f64_exact",
+    "encode_terms::mul_bound_lemma",
+    "encode_terms::prelude",
+    "incremental::compiler_id",
+    "incremental::magic",
+    "incremental::unknown_id",
+    "lib::dump_runtime",
+    "main::usage",
+    "map::header",
+    "mcp::version",
+    "model::not_f64",
+    "solver::out_of_memory_text",
+    "solver::too_long_text",
+    "toolchain::llvm_major"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "types::cat3",
+   "time": 1794753299,
+   "contract": false,
+   "same_form": [
+    "lexer::joined",
+    "parser::cat3"
+   ],
+   "same_signature": [
+    "lexer::joined",
+    "parser::cat3"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "types::is_ref_mut",
+   "time": 1794753299,
+   "contract": false,
+   "same_form": [
+    "ast::is_ref_mut"
+   ],
+   "same_signature": [
+    "ast::is_ref_mut",
+    "ast::is_ref_str",
+    "ast::is_str",
+    "consts::declarable",
+    "consts::scalar"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "types::sub_at",
+   "time": 1794753299,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "types::text",
+   "time": 1794753299,
+   "contract": false,
+   "same_form": [
+    "consts::kind_text"
+   ],
+   "same_signature": [
+    "consts::kind_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "uses_fill::line_start",
+   "time": 1795792294,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "std::json::digits",
+    "std::json::skip_ws",
+    "std::utf8::width",
+    "toolchain::bad_len"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "weaken::head",
+   "time": 1795818513,
+   "contract": false,
+   "same_form": [
+    "types::join_head"
+   ],
+   "same_signature": [
+    "ast_json::here",
+    "ast_json::off",
+    "types::join_head"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "weaken::is_text",
+   "time": 1795818513,
+   "contract": false,
+   "same_form": [
+    "body::is_some",
+    "consts::has_name",
+    "decls::has_text",
+    "fmt::is_some_text",
+    "lib::is_some",
+    "probe::is_text"
+   ],
+   "same_signature": [
+    "body::is_some",
+    "body::no_text",
+    "consts::has_name",
+    "decls::has_text",
+    "examples::is_none",
+    "fmt::is_some_text",
+    "lib::is_some",
+    "probe::is_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "weaken::push_opt",
+   "time": 1795818513,
+   "contract": false,
+   "same_form": [
+    "decls::push_opt"
+   ],
+   "same_signature": [
+    "decls::push_opt",
+    "map::push_display",
+    "map::push_summary"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "weaken::push_strs",
+   "time": 1795818513,
+   "contract": false,
+   "same_form": [
+    "decls::push_names",
+    "encode_decls::push_list",
+    "map::push_strs"
+   ],
+   "same_signature": [
+    "decls::push_names",
+    "encode_decls::push_list",
+    "incremental::names",
+    "lib::push_names",
+    "map::push_strs"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "weaken::text_is",
+   "time": 1795818513,
+   "contract": false,
+   "same_form": [
+    "view::is"
+   ],
+   "same_signature": [
+    "view::is"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::add",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::bit_len",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "wide::trailing_zeros"
+   ]
+  },
+  {
+   "path": "wide::bit_len64",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "float::bit_len"
+   ],
+   "satisfied_by": [
+    "float::bit_len"
+   ],
+   "satisfied_by_any_time": [
+    "float::bit_len"
+   ]
+  },
+  {
+   "path": "wide::div_small",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::equal",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::less",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::mul",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::mul64",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::mul_add",
+   "time": 1794668947,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::sub",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "wide::trailing_zeros",
+   "time": 1795521018,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [],
+   "satisfied_by": [],
+   "satisfied_by_any_time": [
+    "wide::bit_len"
+   ]
+  },
+  {
+   "path": "workspace::contains",
+   "time": 1795767283,
+   "contract": false,
+   "same_form": [
+    "codegen::in_ir"
+   ],
+   "same_signature": [
+    "codegen::in_ir",
+    "encode_decls::ends_with",
+    "encode_decls::has_text",
+    "encode_query::has",
+    "map::under",
+    "moves::starts_with",
+    "query::hit",
+    "std::str::ends_with",
+    "std::str::starts_with"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "workspace::copy",
+   "time": 1795767283,
+   "contract": false,
+   "same_form": [
+    "encode_query::to_vec"
+   ],
+   "same_signature": [
+    "body::sorted_set",
+    "consts::names_copy",
+    "decls::sorted",
+    "encode_query::to_vec",
+    "encode_query::trust_closed",
+    "identity::sorted",
+    "moves::sorted_set"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "workspace::ident_path",
+   "time": 1795767283,
+   "contract": false,
+   "same_form": [
+    "decls::path_text"
+   ],
+   "same_signature": [
+    "decls::path_text",
+    "encode_exec::last_name",
+    "fmt::path_str",
+    "parser::path_text"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "workspace::is_method",
+   "time": 1795767283,
+   "contract": false,
+   "same_form": [
+    "methodize::is_method"
+   ],
+   "same_signature": [
+    "methodize::is_method"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  },
+  {
+   "path": "workspace::source_name",
+   "time": 1795767283,
+   "contract": true,
+   "same_form": [],
+   "same_signature": [
+    "body::arith_method",
+    "body::bit_count",
+    "body::builtin_method_name",
+    "body::checked_arith",
+    "body::has_dollar",
+    "body::impl_path",
+    "body::starts_e",
+    "body::starts_lower",
+    "codegen::has_dot",
+    "codegen::narrow_signed",
+    "decls::blank",
+    "decls::is_path",
+    "encode_exec::receiver_mut",
+    "encode_spec::is_num",
+    "encode_sub::bv_binary",
+    "encode_sub::bv_compare",
+    "encode_terms::fixed_len",
+    "encode_terms::is_numeral",
+    "identity::is_trait",
+    "incremental::code_known",
+    "incremental::ident_text",
+    "lexer::int_type",
+    "map::is_level",
+    "map::is_path",
+    "model::digits",
+    "moves::has_dot",
+    "parser::builtin_type",
+    "parser::one_token",
+    "parser::reserved",
+    "parser::unsupported_item",
+    "parser::upper_first",
+    "prove::has_nonlinear_product",
+    "solver::out_of_memory",
+    "stdlib::in_std",
+    "types::builtin_name",
+    "types::int_name",
+    "types::reserved_name"
+   ],
+   "satisfied_by": [],
+   "satisfied_by_any_time": []
+  }
+ ],
+ "probe_rows": [
+  {
+   "d": "body::last_of",
+   "c": "decls::first_of",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "body::last_of",
+   "c": "encode_query::find",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "body::variant_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "encode_sub::ite_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "encode_terms::boundary",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "encode_terms::ite",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "encode_terms::replace",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "encode_terms::store_len",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "encode_terms::utf8_at",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "encode_terms::utf8_before",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "lexer::joined",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "parser::cat3",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::material",
+   "c": "types::cat3",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "codegen::f64_const",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "encode_query::pow2",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "encode_sub::bit_at",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "encode_sub::bit_set",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "encode_terms::dec",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "encode_terms::f64_lit",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "fix::padded",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "float::debug",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "cache::memory_text",
+   "c": "lexer::float_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "decls::first_of",
+   "c": "body::last_of",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "decls::first_of",
+   "c": "encode_query::find",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_query::find_byte",
+   "c": "encode_spec::rfind_byte",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_spec::rfind_byte",
+   "c": "encode_query::find_byte",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::int_add",
+   "c": "encode_sub::int_mul",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::int_add",
+   "c": "encode_sub::int_sub",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::int_mul",
+   "c": "encode_sub::int_add",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::int_mul",
+   "c": "encode_sub::int_sub",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::int_sub",
+   "c": "encode_sub::int_add",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::int_sub",
+   "c": "encode_sub::int_mul",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::parse_u32",
+   "c": "ast_json::float_bits",
+   "earlier": false,
+   "verdict": "rejected"
+  },
+  {
+   "d": "encode_sub::parse_u32",
+   "c": "cache::number",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::parse_u32",
+   "c": "encode_exec::small",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::parse_u32",
+   "c": "solver::rlimit_of",
+   "earlier": false,
+   "verdict": "rejected"
+  },
+  {
+   "d": "encode_sub::parse_u32",
+   "c": "stability::parse_seeds",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::parse_u32",
+   "c": "std::num::parse_u64",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_sub::parse_u32",
+   "c": "std::num::parse_u64_hex",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_terms::count_hash",
+   "c": "encode_exec::size",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_terms::count_hash",
+   "c": "encode_terms::bool_depth",
+   "earlier": true,
+   "verdict": "rejected"
+  },
+  {
+   "d": "encode_terms::count_hash",
+   "c": "examples::fixed_count",
+   "earlier": true,
+   "verdict": "rejected"
+  },
+  {
+   "d": "encode_terms::count_hash",
+   "c": "model::shown_count",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_terms::count_hash",
+   "c": "std::str::trim_ascii_end",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_terms::count_hash",
+   "c": "std::str::trim_ascii_start",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "encode_terms::width",
+   "c": "body::bits",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "float::bit_len",
+   "c": "solver::working_memory_mb",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "float::bit_len",
+   "c": "wide::bit_len64",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "fmt::bin_prec",
+   "c": "consts::bit_class",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "fmt::bin_prec",
+   "c": "consts::int_class",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "fmt::bin_prec",
+   "c": "consts::op_class",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "ast_json::escape",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "ast_json::impl_base",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "ast_json::impl_type",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "body::char_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "body::f64_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "body::method_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "body::text_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "body::vec_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "cache::line_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "cache::path",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "closures::last_seg",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "codegen::bare",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "codegen::big_stack",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "codegen::fn_sym",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "codegen::io_wrapper",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "codegen::mem",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "codegen::sys_callee",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "codegen::sys_helpers",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "decls::unit_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_decls::sym",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_query::canonical",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_query::quantified",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_query::quote",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_query::unbarred",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_spec::binder_sort",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_spec::generic_path",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_spec::macro_ext",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_sub::helper_defs",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_terms::byte_image",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_terms::cont",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_terms::inside",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_terms::scalar",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_terms::text_decls",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "encode_terms::utf8_len",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "fmt::escape",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "fmt::joined_lines",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "fmt::last_seg",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "fmt::paren",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "fmt::trim",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "fmt::trim_start",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "identity::hex",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "identity::path_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "identity::sha",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "incremental::escape_path",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "incremental::last_segment",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "incremental::script_digest",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "lint::debug_str",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "lint_syntax::squash",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "mcp::whole_line",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "model::f64_interpreted",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "model::last_part",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "model::more_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "model::no_inputs_help",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "moves::parent_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "moves::root_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "mutate::squash",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "parser::tick",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "parser::tick_write",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "parser::trim_end",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "parser::unparen",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "probe::candidate_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "prove::reason",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "prove::unticked",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "solver::reason_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "view::compact",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "workspace::file_stem",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "workspace::src_dir",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape",
+   "c": "workspace::unbracketed",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "ast_json::escape",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "ast_json::impl_base",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "ast_json::impl_type",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "body::char_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "body::f64_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "body::method_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "body::text_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "body::vec_missing",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "cache::line_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "cache::path",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "closures::last_seg",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "codegen::bare",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "codegen::big_stack",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "codegen::fn_sym",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "codegen::io_wrapper",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "codegen::mem",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "codegen::sys_callee",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "codegen::sys_helpers",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "decls::unit_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_decls::sym",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_query::canonical",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_query::quantified",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_query::quote",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_query::unbarred",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_spec::binder_sort",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_spec::generic_path",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_spec::macro_ext",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_sub::helper_defs",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_terms::byte_image",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_terms::cont",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_terms::inside",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_terms::scalar",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_terms::text_decls",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "encode_terms::utf8_len",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "fmt::escape",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "fmt::joined_lines",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "fmt::last_seg",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "fmt::paren",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "fmt::trim",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "fmt::trim_start",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "identity::hex",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "identity::path_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "identity::sha",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "incremental::escape",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "incremental::last_segment",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "incremental::script_digest",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "lint::debug_str",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "lint_syntax::squash",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "mcp::whole_line",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "model::f64_interpreted",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "model::last_part",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "model::more_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "model::no_inputs_help",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "moves::parent_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "moves::root_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "mutate::squash",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "parser::tick",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "parser::tick_write",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "parser::trim_end",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "parser::unparen",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "probe::candidate_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "prove::reason",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "prove::unticked",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "solver::reason_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "view::compact",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "workspace::file_stem",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "workspace::src_dir",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_path",
+   "c": "workspace::unbracketed",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_with",
+   "c": "encode_terms::f64_decls",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::escape_with",
+   "c": "lib::with_written",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::unescape",
+   "c": "body::trait_decl_of",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::unescape",
+   "c": "encode_query::declared",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::unescape",
+   "c": "encode_terms::first_term",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::unescape",
+   "c": "toolchain::parse_llvm_major",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::unescape",
+   "c": "toolchain::parse_z3_version",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "incremental::unescape",
+   "c": "udiff::header_path",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "lexer::fwd",
+   "c": "lexer::past",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "lexer::hexval",
+   "c": "body::after4",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "lexer::past",
+   "c": "lexer::fwd",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "lexer::trim_hi",
+   "c": "lexer::trim_lo",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "lexer::trim_hi",
+   "c": "source::chars",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "lexer::trim_lo",
+   "c": "lexer::trim_hi",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "lexer::trim_lo",
+   "c": "source::chars",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "mcp::after_char",
+   "c": "std::json::digits",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "mcp::after_char",
+   "c": "std::json::skip_ws",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "mcp::after_char",
+   "c": "std::utf8::width",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "mcp::after_char",
+   "c": "toolchain::bad_len",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "mcp::after_char",
+   "c": "uses_fill::line_start",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "parser::Parser::clause_kw",
+   "c": "parser::Parser::left",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "solver::is_none",
+   "c": "solver::holds_alone",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "solver::working_memory_mb",
+   "c": "float::bit_len",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "solver::working_memory_mb",
+   "c": "wide::bit_len64",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "source::chars",
+   "c": "lexer::trim_hi",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "source::chars",
+   "c": "lexer::trim_lo",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "source::starts",
+   "c": "types::chars",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "table::level",
+   "c": "table::turn_left",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "table::level",
+   "c": "table::turn_right",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "table::turn_left",
+   "c": "table::level",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "table::turn_left",
+   "c": "table::turn_right",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "table::turn_right",
+   "c": "table::level",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "table::turn_right",
+   "c": "table::turn_left",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "toolchain::bad_len",
+   "c": "mcp::after_char",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::bad_len",
+   "c": "std::json::digits",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::bad_len",
+   "c": "std::json::skip_ws",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::bad_len",
+   "c": "std::utf8::width",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::bad_len",
+   "c": "uses_fill::line_start",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "cache::magic",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::head",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::head_rest",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::heap_runtime",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::print_f64",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_args",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_child",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_clock",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_cpath",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_dirs",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_eprint",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_exit",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_fs",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_io_common",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_meta",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_proc",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_run",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::sys_stdin",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::text_cmp",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::text_grow",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::text_utf8",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "codegen_text::vec_runtime",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "diag::codes_jsonl",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "diag::codes_markdown",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "encode_sub::deep",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "encode_sub::too_wide",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "encode_terms::f64_exact",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "encode_terms::mul_bound_lemma",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "encode_terms::prelude",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "incremental::compiler_id",
+   "earlier": true,
+   "verdict": "rejected"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "incremental::magic",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "incremental::unknown_id",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "lib::dump_runtime",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "main::usage",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "map::header",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "mcp::version",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "model::not_f64",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "solver::out_of_memory_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "solver::too_long_text",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "toolchain::z3_version",
+   "c": "toolchain::llvm_major",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "uses_fill::line_start",
+   "c": "mcp::after_char",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "uses_fill::line_start",
+   "c": "std::json::digits",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "uses_fill::line_start",
+   "c": "std::json::skip_ws",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "uses_fill::line_start",
+   "c": "std::utf8::width",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "uses_fill::line_start",
+   "c": "toolchain::bad_len",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::add",
+   "c": "wide::mul",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::add",
+   "c": "wide::sub",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::bit_len",
+   "c": "wide::trailing_zeros",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "wide::bit_len64",
+   "c": "float::bit_len",
+   "earlier": true,
+   "verdict": "verified"
+  },
+  {
+   "d": "wide::bit_len64",
+   "c": "solver::working_memory_mb",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::equal",
+   "c": "wide::less",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::less",
+   "c": "wide::equal",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::mul",
+   "c": "wide::add",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::mul",
+   "c": "wide::sub",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::mul64",
+   "c": "stability::hundredths",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::sub",
+   "c": "wide::add",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::sub",
+   "c": "wide::mul",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "wide::trailing_zeros",
+   "c": "wide::bit_len",
+   "earlier": false,
+   "verdict": "verified"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "ast_json::all_digits",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "ast_json::block_number",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "ast_json::impl_path",
+   "earlier": false,
+   "verdict": "rejected"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "ast_json::is_name",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "body::arith_method",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "body::bit_count",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "body::builtin_method_name",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "body::checked_arith",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "body::has_dollar",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "body::impl_path",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "body::starts_e",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "body::starts_lower",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "codegen::has_dot",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "codegen::narrow_signed",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "decls::blank",
+   "earlier": true,
+   "verdict": "rejected"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "decls::is_path",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "encode_exec::receiver_mut",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "encode_spec::all_digits",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "encode_spec::is_num",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "encode_sub::bv_binary",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "encode_sub::bv_compare",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "encode_terms::fixed_len",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "encode_terms::is_numeral",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "identity::is_trait",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "incremental::code_known",
+   "earlier": true,
+   "verdict": "rejected"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "incremental::has_mark",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "incremental::ident_text",
+   "earlier": true,
+   "verdict": "rejected"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "incremental::item_text",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "lexer::int_type",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "lint_syntax::enclosed",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "map::is_level",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "map::is_path",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "model::digits",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "moves::has_dot",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "parser::builtin_type",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "parser::one_token",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "parser::reserved",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "parser::unsupported_item",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "parser::upper_first",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "prove::has_nonlinear_product",
+   "earlier": true,
+   "verdict": "rejected"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "solver::out_of_memory",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "stdlib::in_std",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "types::builtin_name",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "types::int_name",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "types::reserved_name",
+   "earlier": true,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "udiff::metadata",
+   "earlier": false,
+   "verdict": "failed"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "workspace::is_dir",
+   "earlier": false,
+   "verdict": "rejected"
+  },
+  {
+   "d": "workspace::source_name",
+   "c": "workspace::is_ident",
+   "earlier": false,
+   "verdict": "failed"
+  }
+ ]
+}
