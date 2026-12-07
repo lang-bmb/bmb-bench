@@ -306,6 +306,7 @@ added: bench/real/results/pilot-1/rust.jsonl
 added: bench/real/results/pilot-1/stale.jsonl
 added: bench/real/results/pilot-1/table.txt
 added: bench/real/test_real.py
+added: bench/reuse/README.md
 added: bench/recheck-2026-12/README.md
 added: bench/recheck-2026-12/earlier-pairs.json
 added: bench/recheck-2026-12/recheck.py
