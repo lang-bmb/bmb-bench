@@ -1103,9 +1103,19 @@ def set_up(task, arm, dest, work):
     return dest
 
 
+# `PAIR_SESSIONS=DIR`: a record per session (`bench/m1/sessionlog.py`: every
+# tool call with its arguments and the result text the model got, and each
+# model request's stop reason, tokens and visible text) as
+# `DIR/<task id>-<arm>[-stepK].json.gz`. Nothing of it is shown to the model
+# and the rows are the same with or without it.
+SESSIONS = os.environ.get("PAIR_SESSIONS")
+SESSION_ID = None
+
+
 def drive(agent, tools, comprehend):
     """One session: the agent's calls against `tools` until it stops or
     reaches the call limit. Returns the counts and the answer."""
+    record = [] if SESSIONS and SESSION_ID else None
     if hasattr(agent, "set_tools"):
         agent.set_tools(tools.tools + ([harness.ANSWER_TOOL] if comprehend else []))
     m = {"tool_calls": 0, "resp_bytes": 0, "req_bytes": 0, "limit_hit": False, "calls_by_tool": {},
@@ -1132,8 +1142,14 @@ def drive(agent, tools, comprehend):
                 m["resp_bytes"] += len(text.encode())
             m["tool_errors"] += int(bool(err))
             last.append((name, args, text, err))
+            if record is not None:
+                record.append({"tool": name, "args": args, "result": text, "error": bool(err)})
         if m["limit_hit"]:
             break
+    if record is not None:
+        import sessionlog
+        sessionlog.write(SESSIONS, {"id": SESSION_ID, "calls": record,
+                                    "requests": list(getattr(agent, "requests", []))})
     return {**m, "tokens": math.ceil(m["resp_bytes"] / 4), "req_tokens": math.ceil(m["req_bytes"] / 4),
             "wall_s": round(time.perf_counter() - t0, 3), "model_usage": agent.usage,
             "stop": getattr(agent, "stop", None)}, answer
@@ -1149,6 +1165,7 @@ def run_task(task, arm, agent_kind, script=None):
         tools = make_tools(task, arm, root, os.path.join(work, "target"))
         comprehend = task["kind"] == "comprehend"
         try:
+            globals()["SESSION_ID"] = f"{task['id']}-{arm}"
             m, answer = drive(make_agent(agent_kind, arm, task, script), tools, comprehend)
         finally:
             tools.close()
@@ -1191,6 +1208,7 @@ def run_history(task, arm, agent_kind, script=None):
             before = defs_of(task, arm, root)
             tools = make_tools(task, arm, root, os.path.join(work, "target"))
             try:
+                globals()["SESSION_ID"] = f"{task['id']}-{arm}-step{k}"
                 m, _ = drive(make_agent(agent_kind, arm, sub, None if script is None else script[k]), tools, False)
             finally:
                 tools.close()
