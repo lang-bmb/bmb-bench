@@ -446,11 +446,17 @@ added: bench/twin/results/3p-23-small/sonnet-1-bmb.jsonl
 added: bench/twin/results/3p-23-small/sonnet-1-rust.jsonl
 added: bench/twin/results/3p-23-small/sonnet-1-unlearned.jsonl
 added: bench/twin/results/gate-d/README.md
+added: bench/twin/results/gate-d/run-h2.sh
 added: bench/twin/results/gate-d/run.sh
 added: bench/twin/results/gate-d/sonnet-1-bmb-port-rename-both.jsonl
 added: bench/twin/results/gate-d/sonnet-1-bmb-port.jsonl
 added: bench/twin/results/gate-d/sonnet-1-rust-port-rename-both.jsonl
 added: bench/twin/results/gate-d/sonnet-1-rust-port.jsonl
+added: bench/twin/results/gate-d/sonnet-2-bmb-port-rename-both.jsonl
+added: bench/twin/results/gate-d/sonnet-2-rust-port-rename-both.jsonl
+added: bench/twin/results/gate-d/sonnet-3-bmb-port-rename-both.jsonl
+added: bench/twin/results/gate-d/sonnet-3-rust-port-rename-both.jsonl
+added: bench/twin/results/gate-d/unshown.py
 added: bench/twin/test_gate_d.py
 added: bench/twin/test_gate_d_h2.py
 added: bench/twin/test_parity.py
