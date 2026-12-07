@@ -90,6 +90,16 @@ def bmb_bin():
     return harness.bmb_bin()
 
 
+def proof_bin():
+    """The compiler that proves the BMB side of a repository fixture:
+    `BMB_PROOF_BMB` where it is set (the check sets it to the optimized
+    build of the same sources), else the compiler of the sessions. The
+    proofs are the same; the debug build takes about ten times as long to
+    write the queries, which put a first build of a fixture's cache past the
+    limit of a job where no cache was kept."""
+    return os.environ.get("BMB_PROOF_BMB") or bmb_bin()
+
+
 # ---------- fixtures ----------
 
 def fixture_dir(name):
@@ -376,7 +386,7 @@ def proof_cache(commit, spec):
         seed = lang_bmb.path("target", "port-proof")
         if os.path.isdir(seed) and not os.path.exists(d):
             shutil.copytree(seed, d)
-        r = subprocess.run([bmb_bin(), "verify", "--cache", d, *files], capture_output=True, text=True)
+        r = subprocess.run([proof_bin(), "verify", "--cache", d, *files], capture_output=True, text=True)
         bad = [ln for ln in r.stdout.splitlines() if '"status":"verified"' not in ln]
         if r.returncode != 0 or bad:
             raise RuntimeError(f"the port does not prove at {commit}: {bad[:5]}{r.stderr[-1000:]}")

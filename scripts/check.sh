@@ -260,6 +260,8 @@ else
   # run proves what it does not hold.
   step "port proof"
   proof_bmb="$LANG_BMB/target/release/bmb"
+  # The twin harness proves its fixtures' caches with it too (bench/twin/pair.py).
+  export BMB_PROOF_BMB="$proof_bmb"
   if [ ! -d "$LANG_BMB/target/port-proof" ]; then
     (cd "$LANG_BMB" && python3 scripts/port_proof.py --bmb "$proof_bmb" target/port-proof selfhost/*.bmb > /dev/null)
   fi
