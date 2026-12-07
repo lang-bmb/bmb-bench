@@ -33,6 +33,27 @@ Reading: the change is said to lower the cost on these tasks only when line 1 is
 
 One run cannot bound the spread: the three earlier runs differ by 1.31 times in tokens. That is why the lines ask for a result outside what the earlier runs cover.
 
-## Result
+## Result (2026-12-07)
 
-Not run yet.
+The compiler built from `lang-bmb` `2ffe5397` (the commit with ADR-0182), one run, `bmb.jsonl` and `sessions/`.
+
+| | run 2 | run 3 | diagnosis | **after the change** |
+| --- | --- | --- | --- | --- |
+| API tokens (input and output) | 2,004,162 | 1,527,106 | 1,577,014 | **1,684,571** |
+| Requests | 102 | 87 | 94 | **86** |
+| Writes refused with E0310 | | | 7 | **0** |
+| Writes refused, any reason | | | 12 | **2** |
+| Input tokens per request (session records) | | | 16,213 | 19,026 |
+| Bytes of an `overview` result | | | 32,569 | 13,091 |
+| Successes of the four tasks other than the history | 3 | 3 | 4 | 3 (`t03` fails, as in runs 1 to 3) |
+| The history `h07`, steps passed of 5 | 5 | 3 | 1 | 5 |
+
+By the lines:
+
+1. **The round trip: removed.** No write was refused with E0310 (7 before). The two refusals left are type errors of the agent's own edit.
+2. **Requests: lower**, at the line (86; each earlier run had more).
+3. **API tokens: within the spread** (above run 3 and the diagnosis, below run 2).
+
+**Reading, as registered: the round trip is gone; one run does not show a change of cost.** The change did what it was made for, and the cost of these tasks stays inside what three runs of the unchanged compiler cover. The input per request did not fall although `overview` is 2.5 times shorter: one task (`t01`, 404,661 tokens against 157,658 to 230,740 before) outweighs what the others saved. No success that held in all earlier runs was lost.
+
+What this leaves: the refusals were about 8% of the tokens in the diagnosis sessions, and the spread between runs is 31%. A change of this size cannot be seen in one run of five tasks; seeing it needs repeated runs, which this page did not register.
