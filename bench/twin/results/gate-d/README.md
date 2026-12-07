@@ -56,3 +56,41 @@ Without the rename tool the `bmb` arm spends about ten times the input tokens of
 ## The run
 
 The four files sum to 25,274,316 input tokens (12,433,618 read from the cache) and 712,605 output tokens. The `bmb` arm of the judged condition was cut several times (the two-hour limit of a background command, and once the gateway's daily spending limit at 63 of 72 tasks) and went on from its rows; a task that was in flight when the run was cut ran again from its start, and no finished task ran twice.
+
+## Runs 2 and 3
+
+The judged condition only (`port-rename-both`), both arms, 72 tasks each (`run-h2.sh`): the 64 tasks that are not histories from the set `gate-d`, the 8 histories from `gate-d-h2` (the same tasks with complete statements). The history rows of run 1 are not part of the comparison: their statements were incomplete.
+
+| Run | Arm | Success | Comprehension | Refactoring | Replay | History | Input tokens | Output tokens |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2 | `bmb` | 60/72 | 36/40 | 20/20 | 1/4 | 3/8 | 15,800,711 | 433,599 |
+| 2 | `rust` | 58/72 | 33/40 | 20/20 | 3/4 | 2/8 | 9,707,277 | 197,432 |
+| 3 | `bmb` | 58/72 | 36/40 | 20/20 | 1/4 | 1/8 | 15,536,570 | 434,724 |
+| 3 | `rust` | 57/72 | 32/40 | 20/20 | 3/4 | 2/8 | 9,743,551 | 196,947 |
+
+The arms compared (`report.py diff` over the two runs, each run's two files joined): BMB minus Rust in success, and per task the ratio BMB / Rust of the mean session tokens the API counted (input and output), its median over the tasks with the exact order-statistic 95% interval.
+
+| Kind | BMB successes (per run) | Rust successes (per run) | Difference, points (95% interval) | API tokens BMB / Rust: median (interval) |
+| --- | --- | --- | --- | --- |
+| comprehension | 36/40, 36/40 | 33/40, 32/40 | +8.8 (−7.1 to +24.6) | 0.29 (0.24 to 0.38) |
+| rename | 12/12, 12/12 | 12/12, 12/12 | 0 | 0.71 (0.57 to 0.77) |
+| swap | 8/8, 8/8 | 8/8, 8/8 | 0 | 7.85 (3.31 to 18.04) |
+| replay | 1/4, 1/4 | 3/4, 3/4 | −50.0 (−75.2 to −1.8), provisional | 2.86 (four tasks: no interval) |
+| history | 3/8, 1/8 | 2/8, 2/8 | 0 (−158.8 to +158.8) | 1.65 (1.58 to 2.58) |
+
+The histories, per task (tokens are the mean of the two runs; steps passed of five, run 2 and run 3):
+
+| Task | `bmb` tokens | `rust` tokens | Ratio | `bmb` succeeded | `rust` succeeded | Steps `bmb` | Steps `rust` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `h01-history-e1002` | 1,462,986 | 905,056 | 1.62 | no, no | no, no | 0, 4 | 0, 0 |
+| `h02-history-e0408` | 3,908,988 | 2,445,058 | 1.60 | no, no | no, no | 0, 0 | 4, 4 |
+| `h03-history-e0216` | 1,993,622 | 774,028 | 2.58 | yes, no | yes, yes | 5, 4 | 5, 5 |
+| `h04-history-e0308` | 1,540,187 | 938,223 | 1.64 | no, no | no, no | 4, 4 | 4, 3 |
+| `h05-history-e0213` | 1,326,636 | 797,356 | 1.66 | no, no | no, no | 2, 2 | 4, 4 |
+| `h06-history-e0604` | 1,418,464 | 699,841 | 2.03 | yes, yes | yes, yes | 5, 5 | 5, 5 |
+| `h07-history-e0702` | 941,757 | 370,767 | 2.54 | yes, no | no, no | 5, 3 | 0, 0 |
+| `h08-history-e0701` | 869,346 | 550,789 | 1.58 | no, no | no, no | 4, 4 | 4, 4 |
+
+Histories that did not pass their last step, over the two runs: 12 of 16 in `bmb`, 12 of 16 in `rust`. Three histories (`h01`, `h05`, `h08`) and one replay (`t04`) are judged on rows whose wording no statement shows (`unshown.py`), so neither arm can pass them. Without those three histories: five tasks, median ratio 2.03 (1.60, 1.64, 2.03, 2.54, 2.58; five tasks give no 95% interval), 6 of 10 not passed in each arm.
+
+The run: the `bmb` arm was cut by the gateway's daily spending limit after 2 and 1 of its 8 histories and went on from its rows on another machine. The 13 sessions run there used a release build of the same compiler commit made on that machine (its bytes differ from the first machine's build; `test_gate_d.py`, `test_gate_d_h2.py` and `pair.py check` of `gate-d-h2` passed with it before the sessions) and ran two at a time. No session of the 13 reached a limit or was cut.
