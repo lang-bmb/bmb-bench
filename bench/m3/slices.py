@@ -80,8 +80,9 @@ def definitions(root):
 
 
 def measure(name, root, twin=None):
-    defs = definitions(root)
     size = {f: os.path.getsize(f) for f in files_of(root)}
+    # The map also lists the standard library's definitions the program uses; they are not the program's.
+    defs = [d for d in definitions(root) if d[2] in size]
     total = sum(size.values())
     s = Mcp(root)
     rows = []
