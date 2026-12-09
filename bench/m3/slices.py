@@ -5,8 +5,9 @@
       For every definition of each program: the bytes of `query slice DEF`
       through one `bmb mcp` server per program (no window), with the bytes of
       the file the definition is in and of the whole program. --program names
-      a workspace (a directory with src/) or a directory of .bmb files, which
-      is copied to W as a workspace. The definitions are the L0 rows of the
+      a package (a directory with src/) or a directory of .bmb files, and after
+      `+` the packages it depends on; their sources are copied to W as one
+      workspace and only the first one's definitions are measured. The definitions are the L0 rows of the
       server's `query units` that are not the standard library's. --bnb generates the
       workspace of each size with gen.py (default parameters, seed 1) under
       WORK and its Rust twin (bench/bnb/twin.py), and records for each
@@ -69,17 +70,20 @@ def files_of(root):
     return sorted(out)
 
 
-def workspace_of(root, work):
-    """The workspace directory the server reads: ROOT when its sources are in ROOT/src, else a copy of ROOT's
-    .bmb files as WORK/src (the server takes a directory with src/ and refuses symbolic links)."""
-    if os.path.isdir(os.path.join(root, "src")):
-        return root
-    ws = os.path.join(work, "ws-" + os.path.basename(root.rstrip("/")))
+def sources_of(root):
+    return files_of(os.path.join(root, "src") if os.path.isdir(os.path.join(root, "src")) else root)
+
+
+def workspace_of(name, roots, work):
+    """The workspace directory the server reads (a directory with src/; it refuses symbolic links): a copy of the
+    sources of ROOTS, the program first and then the packages it depends on. Returns it with the program's own files."""
+    ws = os.path.join(work, "ws-" + name)
     shutil.rmtree(ws, ignore_errors=True)
     os.makedirs(os.path.join(ws, "src"))
-    for f in files_of(root):
-        shutil.copy(f, os.path.join(ws, "src", os.path.basename(f)))
-    return ws
+    for root in roots:
+        for f in sources_of(root):
+            shutil.copy(f, os.path.join(ws, "src", os.path.basename(f)))
+    return ws, {os.path.basename(f) for f in sources_of(roots[0])}
 
 
 def unit_file(path):
@@ -87,10 +91,10 @@ def unit_file(path):
     return path.lstrip("<").split("::", 1)[0] + ".bmb"
 
 
-def measure(name, root, work, twin=None):
-    ws = workspace_of(root, work)
+def measure(name, roots, work, twin=None):
+    ws, own = workspace_of(name, roots, work)
     src = os.path.join(ws, "src")
-    size = {os.path.basename(f): os.path.getsize(f) for f in files_of(src)}
+    size = {os.path.basename(f): os.path.getsize(f) for f in files_of(src) if os.path.basename(f) in own}
     total = sum(size.values())
     s = Mcp(ws)
     err, text = s.call("query", {"name": "units", "args": []})
@@ -98,9 +102,9 @@ def measure(name, root, work, twin=None):
         sys.exit(f"slices.py: {name}: {text[:300]}")
     # The L0 rows of the program's own definitions; the standard library's carry `library`.
     defs = [(r["path"], r["def_kind"]) for r in map(json.loads, text.splitlines())
-            if r.get("kind") == "def" and "library" not in r]
+            if r.get("kind") == "def" and "library" not in r and unit_file(r["path"]) in own]
     if not defs:
-        sys.exit(f"slices.py: no definitions in {root}")
+        sys.exit(f"slices.py: no definitions in {roots[0]}")
     rows = []
     for path, kind in defs:
         err, text = s.call("query", {"name": "slice", "args": [path]})
@@ -149,7 +153,7 @@ def cmd_run(a):
     os.makedirs(work, exist_ok=True)
     for spec in a.program:
         name, root = spec.split("=", 1)
-        emit(name, measure(name, os.path.abspath(root), work))
+        emit(name, measure(name, [os.path.abspath(r) for r in root.split("+")], work))
     for n in a.sizes if a.bnb else []:
         d = os.path.join(os.path.abspath(a.bnb), f"n{n:05d}")
         t = os.path.join(os.path.abspath(a.bnb), f"r{n:05d}")
@@ -157,7 +161,7 @@ def cmd_run(a):
                        capture_output=True)
         subprocess.run([sys.executable, os.path.join(HERE, "..", "bnb", "twin.py"), t, "--defs", str(n)],
                        check=True, capture_output=True)
-        emit(f"bnb-{n}", measure(f"bnb-{n}", d, work, t))
+        emit(f"bnb-{n}", measure(f"bnb-{n}", [d], work, t))
 
 
 def cmd_table(a):
