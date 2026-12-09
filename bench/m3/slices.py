@@ -14,6 +14,22 @@
       definition the bytes of the twin's file of the same unit.
       One JSON line per definition, then one `summary` line per program.
 
+  slices.py kinds F.jsonl [--window 32768]
+      Per program, the slice bytes of the functions (fn, spec fn, proof fn)
+      and of the other declarations (types, traits, constants) apart: how many have a
+      slice, the median, p90 and maximum, and how many are over the window.
+
+  slices.py compare BEFORE.jsonl AFTER.jsonl
+      The definitions with a slice in both: how many differ in bytes or in
+      the digest of the text (`slice_sha`), and the definitions that have a
+      slice in one file only, by kind.
+
+  slices.py windows F.jsonl --root DIR [--window 32768]
+      For each definition of F whose slice is over the window: reads it with
+      `bmb query --budget WINDOW --offset K slice DEF` from K = 1 until no
+      `truncated` row is left, and reports the pages, the largest page, and
+      whether the rows read in pages are the rows of the whole answer.
+
   slices.py table F.jsonl   the Markdown tables: per program the median, p90
       and maximum of the slice bytes and of slice bytes over file bytes; for
       the BNB sizes, the definitions of the smaller size whose neighbourhood
@@ -23,6 +39,7 @@
 The binary is $BMB. Python 3 standard library only.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -115,6 +132,7 @@ def measure(name, roots, work, twin=None):
             r["no_slice"] = text[:120]
         else:
             r["slice_bytes"] = len(text.encode("utf-8"))
+            r["slice_sha"] = hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
         if twin:
             t = os.path.join(twin, "src", file[:-4] + ".rs")
             r["twin_file_bytes"] = os.path.getsize(t) if os.path.isfile(t) else None
@@ -192,6 +210,69 @@ def cmd_table(a):
         print(f"Slice bytes over the Rust twin's file bytes, median: {small} {tw[small]:.4f}, {large} {tw[large]:.4f}.")
 
 
+FUNCTIONS = ("fn", "spec fn", "proof fn")
+
+
+def cmd_kinds(a):
+    rows = [json.loads(x) for x in open(a.file, encoding="utf-8")]
+    print(f"| Program | Kind | Definitions | With a slice | Median | p90 | Max | Over {a.window:,} |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    for prog in dict.fromkeys(r["program"] for r in rows if "program" in r):
+        for label, pick in (("functions", lambda k: k in FUNCTIONS), ("declarations", lambda k: k not in FUNCTIONS)):
+            rs = [r for r in rows if r.get("program") == prog and pick(r["def_kind"])]
+            b = [r["slice_bytes"] for r in rs if "slice_bytes" in r]
+            if not rs:
+                continue
+            if b:
+                print(f"| {prog} | {label} | {len(rs):,} | {len(b):,} | {statistics.median(b):,.0f} | {pct(b, 0.9):,} | "
+                      f"{max(b):,} | {sum(x > a.window for x in b)} |")
+            else:
+                print(f"| {prog} | {label} | {len(rs):,} | 0 | | | | |")
+
+
+def cmd_compare(a):
+    def load(f):
+        return {(r["program"], r["path"]): r for r in map(json.loads, open(f, encoding="utf-8")) if "program" in r}
+    x, y = load(a.before), load(a.after)
+    both = [k for k in x if k in y and "slice_bytes" in x[k] and "slice_bytes" in y[k]]
+    differ = [k for k in both if x[k]["slice_bytes"] != y[k]["slice_bytes"] or x[k].get("slice_sha") != y[k].get("slice_sha")]
+    print(f"{len(both):,} definitions with a slice in both; {len(differ)} differ in bytes or in the digest of the text.")
+    for k in differ[:20]:
+        print(f"- `{k[1]}` ({k[0]}): {x[k]['slice_bytes']} against {y[k]['slice_bytes']}")
+    for name, p, q in (("only in the second", y, x), ("only in the first", x, y)):
+        only = [k for k in p if "slice_bytes" in p[k] and "slice_bytes" not in q.get(k, {})]
+        kinds = {}
+        for k in only:
+            kinds[p[k]["def_kind"]] = kinds.get(p[k]["def_kind"], 0) + 1
+        print(f"With a slice {name}: {len(only):,} {json.dumps(kinds, sort_keys=True)}")
+    for name, p in (("first", x), ("second", y)):
+        print(f"Without a slice in the {name}: {sum('slice_bytes' not in r for r in p.values()):,} of {len(p):,}")
+
+
+def cmd_windows(a):
+    rows = [json.loads(x) for x in open(a.file, encoding="utf-8")]
+    files = sources_of(os.path.abspath(a.root))
+    big = [r for r in rows if r.get("slice_bytes", 0) > a.window]
+    print(f"| Definition | Kind | Whole answer | Rows | Pages | Largest page | Pages over {a.window:,} | Same rows |")
+    print("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    for r in big:
+        def ask(extra):
+            p = subprocess.run([BMB, "query"] + extra + ["slice", r["path"], "--"] + files, capture_output=True,
+                               text=True, encoding="utf-8")
+            return [x for x in p.stdout.splitlines() if x.strip()]
+        whole = [x for x in ask([]) if '"schema"' not in x]
+        pages, got, k = [], [], 1
+        while k is not None and len(pages) < 10000:
+            page = ask(["--budget", str(a.window), "--offset", str(k)])
+            body = [x for x in page if '"schema"' not in x and '"truncated"' not in x]
+            cut = [json.loads(x) for x in page if '"truncated"' in x]
+            pages.append(sum(len(x.encode("utf-8")) + 1 for x in page))
+            got += body
+            k = cut[0].get("next") if cut and body else None
+        print(f"| `{r['path']}` | {r['def_kind']} | {r['slice_bytes']:,} | {len(whole)} | {len(pages)} | {max(pages):,} | "
+              f"{sum(x > a.window for x in pages)} | {'yes' if got == whole else 'no'} |")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -203,8 +284,18 @@ def main():
     r.add_argument("--sizes", type=int, nargs="+", default=[1000, 10000])
     t = sub.add_parser("table")
     t.add_argument("file")
+    k = sub.add_parser("kinds")
+    k.add_argument("file")
+    k.add_argument("--window", type=int, default=32768)
+    c = sub.add_parser("compare")
+    c.add_argument("before")
+    c.add_argument("after")
+    w = sub.add_parser("windows")
+    w.add_argument("file")
+    w.add_argument("--root", required=True)
+    w.add_argument("--window", type=int, default=32768)
     a = ap.parse_args()
-    {"run": cmd_run, "table": cmd_table}[a.cmd](a)
+    {"run": cmd_run, "table": cmd_table, "kinds": cmd_kinds, "compare": cmd_compare, "windows": cmd_windows}[a.cmd](a)
 
 
 if __name__ == "__main__":
