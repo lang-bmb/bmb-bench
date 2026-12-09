@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Slice size per definition (the packet an agent reads to change one definition).
 
-  slices.py run --out F.jsonl [--program NAME=DIR]... [--bnb WORK --sizes 1000 10000]
+  slices.py run --out F.jsonl --work W [--program NAME=DIR]... [--bnb WORK --sizes 1000 10000]
       For every definition of each program: the bytes of `query slice DEF`
       through one `bmb mcp` server per program (no window), with the bytes of
       the file the definition is in and of the whole program. --program names
-      a directory of .bmb files (searched recursively). --bnb generates the
+      a workspace (a directory with src/) or a directory of .bmb files, which
+      is copied to W as a workspace. The definitions are the L0 rows of the
+      server's `query units` that are not the standard library's. --bnb generates the
       workspace of each size with gen.py (default parameters, seed 1) under
       WORK and its Rust twin (bench/bnb/twin.py), and records for each
       definition the bytes of the twin's file of the same unit.
@@ -23,6 +25,7 @@ import argparse
 import json
 import math
 import os
+import shutil
 import statistics
 import subprocess
 import sys
@@ -66,36 +69,50 @@ def files_of(root):
     return sorted(out)
 
 
-def definitions(root):
-    """(path, kind, file) of every definition, from the L1 map."""
-    p = subprocess.run([BMB, "map", "L1"] + files_of(root), capture_output=True, text=True)
-    out = []
-    for line in p.stdout.splitlines():
-        r = json.loads(line)
-        if r.get("level") == "L1" and "def_kind" in r and "file" in r:
-            out.append((r["path"], r["def_kind"], r["file"]))
-    if not out:
-        sys.exit(f"slices.py: no definitions in {root}: {p.stdout[:300]}{p.stderr[:300]}")
-    return out
+def workspace_of(root, work):
+    """The workspace directory the server reads: ROOT when its sources are in ROOT/src, else a copy of ROOT's
+    .bmb files as WORK/src (the server takes a directory with src/ and refuses symbolic links)."""
+    if os.path.isdir(os.path.join(root, "src")):
+        return root
+    ws = os.path.join(work, "ws-" + os.path.basename(root.rstrip("/")))
+    shutil.rmtree(ws, ignore_errors=True)
+    os.makedirs(os.path.join(ws, "src"))
+    for f in files_of(root):
+        shutil.copy(f, os.path.join(ws, "src", os.path.basename(f)))
+    return ws
 
 
-def measure(name, root, twin=None):
-    size = {f: os.path.getsize(f) for f in files_of(root)}
-    # The map also lists the standard library's definitions the program uses; they are not the program's.
-    defs = [d for d in definitions(root) if d[2] in size]
+def unit_file(path):
+    """The file of a definition's unit: the first segment of its path (`<a::T as b::Tr>::f` is in a's file)."""
+    return path.lstrip("<").split("::", 1)[0] + ".bmb"
+
+
+def measure(name, root, work, twin=None):
+    ws = workspace_of(root, work)
+    src = os.path.join(ws, "src")
+    size = {os.path.basename(f): os.path.getsize(f) for f in files_of(src)}
     total = sum(size.values())
-    s = Mcp(root)
+    s = Mcp(ws)
+    err, text = s.call("query", {"name": "units", "args": []})
+    if err:
+        sys.exit(f"slices.py: {name}: {text[:300]}")
+    # The L0 rows of the program's own definitions; the standard library's carry `library`.
+    defs = [(r["path"], r["def_kind"]) for r in map(json.loads, text.splitlines())
+            if r.get("kind") == "def" and "library" not in r]
+    if not defs:
+        sys.exit(f"slices.py: no definitions in {root}")
     rows = []
-    for path, kind, file in defs:
+    for path, kind in defs:
         err, text = s.call("query", {"name": "slice", "args": [path]})
-        r = {"program": name, "path": path, "def_kind": kind, "file": os.path.relpath(file, root),
-             "file_bytes": size[file], "program_bytes": total}
+        file = unit_file(path)
+        r = {"program": name, "path": path, "def_kind": kind, "file": file,
+             "file_bytes": size.get(file), "program_bytes": total}
         if err:
             r["no_slice"] = text[:120]
         else:
             r["slice_bytes"] = len(text.encode("utf-8"))
         if twin:
-            t = os.path.join(twin, "src", os.path.basename(file)[:-4] + ".rs")
+            t = os.path.join(twin, "src", file[:-4] + ".rs")
             r["twin_file_bytes"] = os.path.getsize(t) if os.path.isfile(t) else None
         rows.append(r)
     s.close()
@@ -108,7 +125,7 @@ def pct(xs, p):
 
 
 def summary(name, rows):
-    b = [r["slice_bytes"] for r in rows if "slice_bytes" in r]
+    b = [r["slice_bytes"] for r in rows if "slice_bytes" in r and r["file_bytes"]]
     ratio = [r["slice_bytes"] / r["file_bytes"] for r in rows if "slice_bytes" in r]
     return {"summary": name, "definitions": len(rows), "with_slice": len(b),
             "program_bytes": rows[0]["program_bytes"], "files": len({r["file"] for r in rows}),
@@ -128,9 +145,11 @@ def cmd_run(a):
         out.flush()
         print(json.dumps(s), flush=True)
 
+    work = os.path.abspath(a.work)
+    os.makedirs(work, exist_ok=True)
     for spec in a.program:
         name, root = spec.split("=", 1)
-        emit(name, measure(name, os.path.abspath(root)))
+        emit(name, measure(name, os.path.abspath(root), work))
     for n in a.sizes if a.bnb else []:
         d = os.path.join(os.path.abspath(a.bnb), f"n{n:05d}")
         t = os.path.join(os.path.abspath(a.bnb), f"r{n:05d}")
@@ -138,7 +157,7 @@ def cmd_run(a):
                        capture_output=True)
         subprocess.run([sys.executable, os.path.join(HERE, "..", "bnb", "twin.py"), t, "--defs", str(n)],
                        check=True, capture_output=True)
-        emit(f"bnb-{n}", measure(f"bnb-{n}", d, t))
+        emit(f"bnb-{n}", measure(f"bnb-{n}", d, work, t))
 
 
 def cmd_table(a):
@@ -175,6 +194,7 @@ def main():
     r = sub.add_parser("run")
     r.add_argument("--out", required=True)
     r.add_argument("--program", action="append", default=[])
+    r.add_argument("--work", required=True)
     r.add_argument("--bnb")
     r.add_argument("--sizes", type=int, nargs="+", default=[1000, 10000])
     t = sub.add_parser("table")
