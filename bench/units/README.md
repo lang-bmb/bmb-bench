@@ -23,7 +23,7 @@ All were measured in one cloud container (4 cores), each as the only job on it. 
 | File | Script | Measured (UTC) | Compiler | Material |
 | --- | --- | --- | --- | --- |
 | `2026-12-09-n1-body-contract.jsonl.gz` | `ttv.py run` | 2026-12-09 02:51 to 03:14 | `4775fbc1` | the port (`selfhost/*.bmb` of that commit, 3,416 definitions) |
-| `2026-12-09-n1-type.jsonl.gz` | `ttv_type.py` | 2026-12-09 07:45 to 08:36 | `79d26c3a` | the port of that commit (3,416 definitions) |
+| `2026-12-09-n1-type.jsonl.gz` | `ttv_type.py` | 2026-12-09 07:45 to 08:36 | `79d26c3a` | the port of `4775fbc1` (3,416 definitions; the ten sites its rows name are the sites of that tree) |
 @@N1ROWS@@
 | `2026-12-09-n2-port.jsonl` | `mutants3.py port` | 2026-12-09 | `79d26c3a` | the escape round trip of the port: the definitions of unit `incremental` that `escape_with` and `unescape` reach |
 | `2026-12-09-n2-percent_encoding.jsonl` | `mutants3.py package` | 2026-12-09 | `79d26c3a`, gotgan `7b66221` | package `percent_encoding` of bmb-packages `84a4f8c` |
