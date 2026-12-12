@@ -553,6 +553,8 @@ added: bench/units/results/2026-12-11-n2-run-percent_encoding.jsonl
 added: bench/units/results/2026-12-11-n2-run-port.jsonl
 added: bench/units/results/2026-12-11-n2-search-percent_encoding.jsonl
 added: bench/units/results/2026-12-11-n2-search-port.jsonl
+added: bench/units/results/2026-12-12-n1-type-459aab5a.jsonl.gz
+added: bench/units/results/2026-12-12-n1-type-a9d0b413.jsonl.gz
 added: bench/units/run.py
 added: bench/units/selftest.py
 added: bench/units/ttv.py

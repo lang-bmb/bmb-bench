@@ -24,7 +24,8 @@ All were measured in one cloud container (4 cores), each as the only job on it. 
 | --- | --- | --- | --- | --- |
 | `2026-12-09-n1-body-contract.jsonl.gz` | `ttv.py run` | 2026-12-09 02:51 to 03:14 | `4775fbc1` | the port (`selfhost/*.bmb` of that commit, 3,416 definitions) |
 | `2026-12-09-n1-type.jsonl.gz` | `ttv_type.py` | 2026-12-09 07:45 to 08:36 | `79d26c3a` | the port of `4775fbc1` (3,416 definitions; the ten sites its rows name are the sites of that tree) |
-@@N1ROWS@@
+| `2026-12-12-n1-type-459aab5a.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-12 03:50 to 04:34 | `459aab5a` | the same port of `4775fbc1`, the same ten sites |
+| `2026-12-12-n1-type-a9d0b413.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-12 05:20 to 06:25 | `a9d0b413` | the same |
 | `2026-12-09-n2-port.jsonl` | `mutants3.py port` | 2026-12-09 | `79d26c3a` | the escape round trip of the port: the definitions of unit `incremental` that `escape_with` and `unescape` reach |
 | `2026-12-09-n2-percent_encoding.jsonl` | `mutants3.py package` | 2026-12-09 | `79d26c3a`, gotgan `7b66221` | package `percent_encoding` of bmb-packages `84a4f8c` |
 | `2026-12-11-n2-search-port.jsonl`, `-percent_encoding.jsonl` | `bounded.py run` | 2026-12-11 | `a9896f02` | the mutants of the two files above that were caught only as undecided |
@@ -49,7 +50,10 @@ N1 (medians over ten sites, three runs a site; the multiple is against the floor
 | `2026-12-09-n1-body-contract` | 3.95 s | body | 4.06 s | 1.03 | 3.95 s to 4.23 s |
 | | | contract | 5.84 s | 1.48 | 4.26 s to 12.24 s |
 | `2026-12-09-n1-type` | 3.29 s | type declaration | 28.94 s | 8.81 | 3.96 s to 437.68 s |
-@@N1VALUES@@
+| `2026-12-12-n1-type-459aab5a` | 3.68 s | type declaration | 23.83 s | 6.47 | 4.51 s to 372.41 s |
+| `2026-12-12-n1-type-a9d0b413` | 3.69 s | type declaration | 40.57 s | 11.00 | 5.10 s to 540.42 s |
+
+The two files of 2026-12-12 were measured one after the other on the same machine, each compiler with a cache it warmed itself and one discarded run before the floor: `a9d0b413` is the compiler before `bmb verify` stopped searching a query's whole text for every declaration, `459aab5a` the one after. Values of different days are not compared in seconds (the same compiler and sites differed by a fifth or more between days); the multiple of the floor of the same run is what the unit reads.
 
 N2:
 
