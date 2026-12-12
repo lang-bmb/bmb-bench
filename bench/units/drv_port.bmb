@@ -1,0 +1,75 @@
+#[summary("Driver of the bounded runs over incremental::escape_with and incremental::unescape: the first argument is the operation (e0, e1: escape_with without and with spaces; u: unescape), standard input holds one input a line in hex, and one line is written for each (the result in hex; for unescape N for None and S and the hex for Some)")]
+mod brun {
+    #[effects(alloc, io, nondet)]
+    fn main() -> () {
+        let args: Vec<String> = std::env::args();
+        let mut input: Vec<u8> = Vec::new();
+        match std::io::read_to_end(&mut input) {
+            Ok(n) => {},
+            Err(e) => std::process::exit(2),
+        }
+        let op: String = args[1].clone();
+        let mut at: usize = 0;
+        while at < input.len()
+            decreases input.len() - at,
+        {
+            let mut end: usize = at;
+            while end < input.len() && input[end] != 10
+                decreases input.len() - end,
+            {
+                end = end + 1;
+            }
+            let mut bytes: Vec<u8> = Vec::new();
+            let mut k: usize = at;
+            while k + 1 < end
+                decreases end - k,
+            {
+                bytes.push(nib(input[k]) * 16 + nib(input[k + 1]));
+                k = k + 2;
+            }
+            at = end + 1;
+            let s: String = match String::from_utf8(bytes) {
+                Ok(t) => t,
+                Err(bad) => { std::process::exit(3); String::new() },
+            };
+            if op == "u" {
+                match incremental::unescape(s.as_str()) {
+                    None => print_str("N\n"),
+                    Some(o) => { print_str("S"); show(o.as_bytes()); },
+                }
+            } else {
+                let r: String = incremental::escape_with(s.as_str(), op == "e1");
+                show(r.as_bytes());
+            }
+        }
+    }
+
+    #[effects(pure)]
+    fn hexd(x: u8) -> u8 {
+        if x < 10 {
+            x + 48
+        } else {
+            x + 87
+        }
+    }
+
+    #[effects(pure)]
+    fn nib(c: u8) -> u8 {
+        if c >= 97 {
+            c - 87
+        } else {
+            c - 48
+        }
+    }
+
+    #[effects(alloc, io)]
+    fn show(b: &[u8]) -> () {
+        let mut out: Vec<u8> = Vec::new();
+        for i in 0..b.len() {
+            out.push(hexd(b[i] / 16));
+            out.push(hexd(b[i] % 16));
+        }
+        out.push(10);
+        print_bytes(out.as_slice());
+    }
+}

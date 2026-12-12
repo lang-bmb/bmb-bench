@@ -1,0 +1,79 @@
+#[summary("Driver of the bounded runs over percent_encoding::percent_decode and percent_encode: the first argument is the operation (d: decode; e and a set name, one of empty, all, percent, controls: encode under the set), standard input holds one input a line in hex, and one line is written for each (the result in hex)")]
+mod brun {
+    #[effects(alloc, io, nondet)]
+    fn main() -> () {
+        let args: Vec<String> = std::env::args();
+        let mut input: Vec<u8> = Vec::new();
+        match std::io::read_to_end(&mut input) {
+            Ok(n) => {},
+            Err(e) => std::process::exit(2),
+        }
+        let op: String = args[1].clone();
+        let mut set: percent_encoding::AsciiSet = percent_encoding::EMPTY;
+        if op == "e" {
+            if args[2] == "all" {
+                set = percent_encoding::complement(percent_encoding::EMPTY);
+            } else if args[2] == "percent" {
+                set = percent_encoding::add(percent_encoding::EMPTY, 37);
+            } else if args[2] == "controls" {
+                set = percent_encoding::CONTROLS;
+            }
+        }
+        let mut at: usize = 0;
+        while at < input.len()
+            decreases input.len() - at,
+        {
+            let mut end: usize = at;
+            while end < input.len() && input[end] != 10
+                decreases input.len() - end,
+            {
+                end = end + 1;
+            }
+            let mut bytes: Vec<u8> = Vec::new();
+            let mut k: usize = at;
+            while k + 1 < end
+                decreases end - k,
+            {
+                bytes.push(nib(input[k]) * 16 + nib(input[k + 1]));
+                k = k + 2;
+            }
+            at = end + 1;
+            if op == "d" {
+                let v: Vec<u8> = percent_encoding::percent_decode(bytes.as_slice());
+                show(v.as_slice());
+            } else {
+                let t: String = percent_encoding::percent_encode(bytes.as_slice(), set);
+                show(t.as_bytes());
+            }
+        }
+    }
+
+    #[effects(pure)]
+    fn hexd(x: u8) -> u8 {
+        if x < 10 {
+            x + 48
+        } else {
+            x + 87
+        }
+    }
+
+    #[effects(pure)]
+    fn nib(c: u8) -> u8 {
+        if c >= 97 {
+            c - 87
+        } else {
+            c - 48
+        }
+    }
+
+    #[effects(alloc, io)]
+    fn show(b: &[u8]) -> () {
+        let mut out: Vec<u8> = Vec::new();
+        for i in 0..b.len() {
+            out.push(hexd(b[i] / 16));
+            out.push(hexd(b[i] % 16));
+        }
+        out.push(10);
+        print_bytes(out.as_slice());
+    }
+}

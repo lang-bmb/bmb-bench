@@ -1,0 +1,80 @@
+# Units: the rows and scripts behind N1 and N2
+
+lang-bmb's `docs/CLAIMS.md` ("Units") registers two numbers that are measured without a model: **N1**, the wall-clock from one edit to a verdict, and **N2**, the share of mutants the proof gate does not catch. This directory holds the scripts that measured the values that table cites and the rows they wrote. The lines and the refutation conditions are in `docs/CLAIMS.md`; nothing here sets or changes a line.
+
+The scripts are standard-library Python. They take the compiler as `--bmb` and write one JSON row a line. Nothing here is frozen and nothing is a task set; the gate of this repository does not run them (they need a built compiler and, for N1, a machine with nothing else running).
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `ttv.py` | N1. `prepare` copies a program and proves it from nothing into a cache; `run` measures the floor (no edit) and then, for sites spread evenly over the program, one edit of a body (a statement added) or of a contract (a clause added), each run from a fresh copy of the cache; `table` prints the medians as multiples of the floor (it reads `.jsonl` and `.jsonl.gz`) |
+| `ttv_type.py` | N1, the edit of a type declaration: the first two fields of a struct swapped, then only the fixes the compiler gives with its field-order diagnostics applied, so that the literals of that struct are in order again. Rows of kind `type+fix`; `ttv.py table` reads them |
+| `mutants3.py` | N2. Every mutant `bmb mutate` makes of the named definitions (`port`) or of a package's executable functions (`package`), the whole program proved for each, and each mutant counted by where it is caught: the changed definition, only others, nowhere. `undecided` marks a mutant with no obligation refuted and some left undecided |
+| `bounded.py` | The mutants caught only as undecided, made again and proved with `--bounded-search`: whether the search gives a counterexample |
+| `run.py` | The same mutants built with every runtime check and run on every short input: whether a check stops the run or the output breaks the postcondition (written out by hand as checking functions in this file). `drv_port.bmb` and `drv_pe.bmb` are the drivers it builds. The compiler has no such command; this is a measuring script |
+| `selftest.py` | Whether the checking functions of `run.py` reject a wrong output: right outputs with one byte changed, cut or added must not be accepted |
+| `results/` | The rows, below |
+
+## Rows
+
+All were measured in one cloud container (4 cores), each as the only job on it. "Compiler" is the lang-bmb commit of the release build that ran.
+
+| File | Script | Measured (UTC) | Compiler | Material |
+| --- | --- | --- | --- | --- |
+| `2026-12-09-n1-body-contract.jsonl.gz` | `ttv.py run` | 2026-12-09 02:51 to 03:14 | `4775fbc1` | the port (`selfhost/*.bmb` of that commit, 3,416 definitions) |
+| `2026-12-09-n1-type.jsonl.gz` | `ttv_type.py` | 2026-12-09 07:45 to 08:36 | `79d26c3a` | the port of that commit (3,416 definitions) |
+@@N1ROWS@@
+| `2026-12-09-n2-port.jsonl` | `mutants3.py port` | 2026-12-09 | `79d26c3a` | the escape round trip of the port: the definitions of unit `incremental` that `escape_with` and `unescape` reach |
+| `2026-12-09-n2-percent_encoding.jsonl` | `mutants3.py package` | 2026-12-09 | `79d26c3a`, gotgan `7b66221` | package `percent_encoding` of bmb-packages `84a4f8c` |
+| `2026-12-11-n2-search-port.jsonl`, `-percent_encoding.jsonl` | `bounded.py run` | 2026-12-11 | `a9896f02` | the mutants of the two files above that were caught only as undecided |
+| `2026-12-11-n2-run-port.jsonl`, `-percent_encoding.jsonl` | `run.py run` | 2026-12-11 | `d34ea05d` | the same mutants |
+
+The rows are as the scripts wrote them, with one exception in the first row of a file (`start` or `setup`): its `bmb` field held a path of the measuring machine and reads `<measuring machine>/<file name>` here, and its `prior` field, which names the rows a script started from, names the file in `results/` here. No other row was touched. The first file also holds 420 rows of kind `type`: the swap of two fields alone, which passed the type check at no site (a struct literal names its fields in declaration order), so that kind has no value and `ttv_type.py` was written.
+
+## What the rows give
+
+```
+python3 bench/units/ttv.py table bench/units/results/2026-12-09-n1-body-contract.jsonl.gz
+python3 bench/units/ttv.py table bench/units/results/2026-12-09-n1-type.jsonl.gz
+python3 bench/units/mutants3.py table bench/units/results/2026-12-09-n2-port.jsonl bench/units/results/2026-12-09-n2-percent_encoding.jsonl
+python3 bench/units/bounded.py table bench/units/results/2026-12-11-n2-search-*.jsonl
+python3 bench/units/run.py table bench/units/results/2026-12-11-n2-run-*.jsonl
+```
+
+N1 (medians over ten sites, three runs a site; the multiple is against the floor of the same run):
+
+| Rows | Floor | Kind | Median | Times the floor | Sites, least to most |
+| --- | ---: | --- | ---: | ---: | --- |
+| `2026-12-09-n1-body-contract` | 3.95 s | body | 4.06 s | 1.03 | 3.95 s to 4.23 s |
+| | | contract | 5.84 s | 1.48 | 4.26 s to 12.24 s |
+| `2026-12-09-n1-type` | 3.29 s | type declaration | 28.94 s | 8.81 | 3.96 s to 437.68 s |
+@@N1VALUES@@
+
+N2:
+
+| Material | Mutants | Caught in the changed definition | Caught only in others | Not caught | Caught only as undecided |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| port (escape round trip) | 54 | 54 | 0 | 0 | 50 |
+| `percent_encoding` | 76 | 74 | 0 | 2 (3%) | 34 |
+
+The two mutants not caught were read and are equivalent to the original (that reading is not in the rows). Of the 84 caught only as undecided, `--bounded-search` gave a counterexample for none (class `silent`: 50 and 34). Run on every short input, all 84 violate the contract: a runtime check stops the run for 53 (29 and 24) and the output breaks the postcondition for 31 (21 and 10); the unmutated programs have no violation on the same inputs.
+
+## Running them
+
+```
+python3 bench/units/ttv.py prepare --bmb BMB --src DIR --work W
+python3 bench/units/ttv.py run --bmb BMB --work W --out rows.jsonl [--per-kind 10] [--reps 3] [--floor 5]
+python3 bench/units/ttv_type.py --bmb BMB --work W --out rows-type.jsonl [--per-kind 10] [--reps 3] [--floor 3]
+python3 bench/units/mutants3.py package --bmb BMB --gotgan GOTGAN --dir PKG --out m.jsonl [--def PATH]
+python3 bench/units/bounded.py run --bmb BMB --prior m.jsonl --out b.jsonl -- FILE..
+python3 bench/units/run.py run --bmb BMB --material port|pe --prior b.jsonl --out r.jsonl -- FILE..
+python3 bench/units/selftest.py
+```
+
+The head of each script says the rest. Things to know before a run:
+
+- The cache `ttv.py prepare` makes is good only for the compiler that made it: measure a compiler with a cache it warmed itself.
+- N1 is wall-clock. Run it alone on the machine; each row keeps the one-minute load average. Give the compiler an address-space limit (a wrapper script as `--bmb`): one site of the port takes minutes and gigabytes.
+- `mutants3.py` and `run.py` build and run mutated programs, some of which allocate without end. The scripts limit the address space of what they start; do not run two of them at once.
+- `run.py`'s inputs and checking functions are written for the two materials above (`--material port` and `pe`). For another material they have to be written again.

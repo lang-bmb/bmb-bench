@@ -20,6 +20,7 @@
 | `bcb` | cumulative verification cost (ADR-0042) | not needed |
 | `trunk` | trunk replay: commits written against a stale head on one trunk, BMB arms against Rust with merges and a merge queue (H-TRUNK) | not needed |
 | `recheck-2026-12` | figures of `bcb` and `trunk` recomputed from their committed rows (cost by component, defect counts by what caught them, the pair set by compiler); a script and its output, no harness | not needed |
+| `units` | the rows and scripts behind the two units of lang-bmb's `docs/CLAIMS.md`: wall-clock from one edit to a verdict (N1) and the share of mutants the proof gate does not catch (N2); scripts and their rows, no frozen set | not needed |
 | `m3` | generated code bases | not needed |
 | `baseline` | performance baseline (against safe Rust) | not needed |
 
