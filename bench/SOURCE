@@ -291,6 +291,8 @@ added: bench/intent-3/changes/vc-vv0135-compare.weak.json
 added: bench/intent-3/prompt.md
 added: bench/intent-3/set.json
 added: bench/lang_bmb.py
+added: bench/lib/results/2026-12-13.jsonl
+added: bench/lib/results/2026-12-13.md
 added: bench/m3/results/2026-12-08-slices.jsonl
 added: bench/m3/results/2026-12-08-slices.md
 added: bench/m3/results/2026-12-09-type-slices-after-same-source.jsonl.gz
@@ -555,6 +557,8 @@ added: bench/units/results/2026-12-11-n2-search-percent_encoding.jsonl
 added: bench/units/results/2026-12-11-n2-search-port.jsonl
 added: bench/units/results/2026-12-12-n1-type-459aab5a.jsonl.gz
 added: bench/units/results/2026-12-12-n1-type-a9d0b413.jsonl.gz
+added: bench/units/results/2026-12-13-n1-type-7f4cf07e.jsonl.gz
+added: bench/units/results/2026-12-13-n1-type-8a39cd20.jsonl.gz
 added: bench/units/run.py
 added: bench/units/selftest.py
 added: bench/units/ttv.py

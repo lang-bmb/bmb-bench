@@ -26,6 +26,8 @@ All were measured in one cloud container (4 cores), each as the only job on it. 
 | `2026-12-09-n1-type.jsonl.gz` | `ttv_type.py` | 2026-12-09 07:45 to 08:36 | `79d26c3a` | the port of `4775fbc1` (3,416 definitions; the ten sites its rows name are the sites of that tree) |
 | `2026-12-12-n1-type-459aab5a.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-12 03:50 to 04:34 | `459aab5a` | the same port of `4775fbc1`, the same ten sites |
 | `2026-12-12-n1-type-a9d0b413.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-12 05:20 to 06:25 | `a9d0b413` | the same |
+| `2026-12-13-n1-type-7f4cf07e.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-13 11:01 to 11:41 | `7f4cf07e` | the same |
+| `2026-12-13-n1-type-8a39cd20.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-13 11:42 to 12:20 | `8a39cd20` | the same. Its five floor runs spread by 0.71 s (0.21 of their median), outside the condition set before the run (0.5 s or 0.10): its multiple of the floor is not used |
 | `2026-12-09-n2-port.jsonl` | `mutants3.py port` | 2026-12-09 | `79d26c3a` | the escape round trip of the port: the definitions of unit `incremental` that `escape_with` and `unescape` reach |
 | `2026-12-09-n2-percent_encoding.jsonl` | `mutants3.py package` | 2026-12-09 | `79d26c3a`, gotgan `7b66221` | package `percent_encoding` of bmb-packages `84a4f8c` |
 | `2026-12-11-n2-search-port.jsonl`, `-percent_encoding.jsonl` | `bounded.py run` | 2026-12-11 | `a9896f02` | the mutants of the two files above that were caught only as undecided |
@@ -52,8 +54,12 @@ N1 (medians over ten sites, three runs a site; the multiple is against the floor
 | `2026-12-09-n1-type` | 3.29 s | type declaration | 28.94 s | 8.81 | 3.96 s to 437.68 s |
 | `2026-12-12-n1-type-459aab5a` | 3.68 s | type declaration | 23.83 s | 6.47 | 4.51 s to 372.41 s |
 | `2026-12-12-n1-type-a9d0b413` | 3.69 s | type declaration | 40.57 s | 11.00 | 5.10 s to 540.42 s |
+| `2026-12-13-n1-type-7f4cf07e` | 3.18 s | type declaration | 20.65 s | 6.49 | 3.84 s to 347.24 s |
+| `2026-12-13-n1-type-8a39cd20` | 3.40 s (spread outside the condition) | type declaration | 18.74 s | not used (5.52) | 3.69 s to 336.21 s |
 
 The two files of 2026-12-12 were measured one after the other on the same machine, each compiler with a cache it warmed itself and one discarded run before the floor: `a9d0b413` is the compiler before `bmb verify` stopped searching a query's whole text for every declaration, `459aab5a` the one after. Values of different days are not compared in seconds (the same compiler and sites differed by a fifth or more between days); the multiple of the floor of the same run is what the unit reads.
+
+The two files of 2026-12-13 were measured the same way, one after the other: `7f4cf07e` is the compiler before `bmb verify` stopped searching a definition's whole script for every base of its constants, `8a39cd20` the one after. The floor runs of the second spread by 0.71 s (3.11 s to 3.82 s), outside the condition written down before the run (at most 0.5 s, or at most 0.10 of the median), so its multiple is not a value of the unit and the run was not repeated. In seconds the median over the sites went from 20.65 s to 18.74 s, and nine of the ten sites took less time.
 
 N2:
 
