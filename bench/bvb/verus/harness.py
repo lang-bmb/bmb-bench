@@ -37,6 +37,7 @@ the binary). Standard library only.
 """
 import argparse
 import concurrent.futures
+import hashlib
 import importlib.util
 import json
 import os
@@ -383,18 +384,54 @@ def load_results(p):
     return next((r for r in recs if r.get("summary")), {}), [r for r in recs if not r.get("summary")]
 
 
+# The sets `bench/edit/gen.py` makes from bench/bvb: the same tasks and seed
+# behind another write surface. A run of one pairs with a Verus run as bvb does.
+VARIANTS = ("bvb-write",)
+
+
+def manifest_lines(set_dir):
+    """(digest of the MANIFEST of a set, its lines for tasks and the seed)."""
+    with open(os.path.join(set_dir, "MANIFEST"), "rb") as f:
+        raw = f.read()
+    lines = [l for l in raw.decode().splitlines() if l.split("  ", 1)[-1].startswith(("tasks/", "seed/"))]
+    return hashlib.sha256(raw).hexdigest(), lines
+
+
+def variant_problem(name, bmb_manifest, verus_manifest, bench=None):
+    """Why a run of variant `name` does not pair with a Verus run, or None.
+
+    A variant has a MANIFEST of its own (its prompt and tool surface differ),
+    so the two digests are not compared with each other. Each run must have
+    used the MANIFEST its set has now, and the two sets must agree on every
+    task and seed file.
+    """
+    bench = bench or os.path.dirname(BVB)
+    var_digest, var_lines = manifest_lines(os.path.join(bench, name))
+    bvb_digest, bvb_lines = manifest_lines(os.path.join(bench, "bvb"))
+    if bmb_manifest != var_digest:
+        return f"the BMB run did not use the MANIFEST {name} has now"
+    if verus_manifest != bvb_digest:
+        return "the Verus run did not use the MANIFEST bvb has now"
+    if var_lines != bvb_lines:
+        return f"{name} and bvb differ in a task or in the seed"
+    return None
+
+
 def compare(bmb_path, verus_path):
-    """Markdown table pairing a BMB run (`--set bench/bvb`) with a Verus run."""
-    def load(p, want_set):
+    """Markdown table pairing a BMB run (`--set bench/bvb`, or a variant of it) with a Verus run."""
+    def load(p, want_sets):
         head, recs = load_results(p)
-        if head.get("task_set") != want_set:
-            sys.exit(f"{p}: task_set {head.get('task_set')!r}, expected {want_set!r}")
+        if head.get("task_set") not in want_sets:
+            sys.exit(f"{p}: task_set {head.get('task_set')!r}, expected {' or '.join(map(repr, want_sets))}")
         return head, {r["id"]: r for r in recs}
 
-    bh, b = load(bmb_path, "bvb")
-    vh, v = load(verus_path, "bvb-verus")
-    if bh.get("manifest") != vh.get("manifest"):
-        sys.exit("the two runs used different BVB manifests")
+    bh, b = load(bmb_path, ("bvb", *VARIANTS))
+    vh, v = load(verus_path, ("bvb-verus",))
+    if bh["task_set"] == "bvb":
+        if bh.get("manifest") != vh.get("manifest"):
+            sys.exit("the two runs used different BVB manifests")
+    elif why := variant_problem(bh["task_set"], bh.get("manifest"), vh.get("manifest")):
+        sys.exit(why)
 
     def cell(r):
         if r is None:
@@ -407,6 +444,7 @@ def compare(bmb_path, verus_path):
     ids = sorted(set(b) | set(v))
     both = [i for i in ids if i in b and i in v]
     rows = ["| Metric | BMB | Verus |", "| --- | --- | --- |",
+            f"| Task set | {bh.get('task_set')} | {vh.get('task_set')} |",
             f"| Agent | {bh.get('agent')} | {vh.get('agent')} |",
             f"| Commit | {str(bh.get('commit'))[:12]} | {str(vh.get('commit'))[:12]} |",
             f"| Verus version | — | {vh.get('verus_version')} |",

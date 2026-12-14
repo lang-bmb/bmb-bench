@@ -291,6 +291,48 @@ class Compare(unittest.TestCase):
         with self.assertRaises(SystemExit):
             harness.compare(b, v)
 
+    def sets(self, variant_tasks="t1  tasks/a.json\n"):
+        """A bench directory holding a bvb and a bvb-write MANIFEST."""
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__("shutil").rmtree, d)
+        for name, text in (("bvb", "p1  prompt.md\ns1  seed/src/given.bmb\nt1  tasks/a.json\n"),
+                           ("bvb-write", "p2  prompt.md\nc1  set.json\ns1  seed/src/given.bmb\n" + variant_tasks)):
+            os.makedirs(os.path.join(d, name))
+            with open(os.path.join(d, name, "MANIFEST"), "w") as f:
+                f.write(text)
+        return d
+
+    def test_a_variant_pairs_when_tasks_and_seed_agree(self):
+        d = self.sets()
+        var = harness.manifest_lines(os.path.join(d, "bvb-write"))[0]
+        bvb = harness.manifest_lines(os.path.join(d, "bvb"))[0]
+        self.assertNotEqual(var, bvb)
+        self.assertIsNone(harness.variant_problem("bvb-write", var, bvb, bench=d))
+        self.assertIn("did not use", harness.variant_problem("bvb-write", bvb, bvb, bench=d))
+        self.assertIn("did not use", harness.variant_problem("bvb-write", var, var, bench=d))
+
+    def test_a_variant_with_another_task_is_refused(self):
+        d = self.sets(variant_tasks="t2  tasks/a.json\n")
+        var = harness.manifest_lines(os.path.join(d, "bvb-write"))[0]
+        bvb = harness.manifest_lines(os.path.join(d, "bvb"))[0]
+        self.assertIn("differ", harness.variant_problem("bvb-write", var, bvb, bench=d))
+
+    def test_the_committed_variant_agrees_with_bvb(self):
+        bench = os.path.dirname(os.path.dirname(HERE))
+        for name in harness.VARIANTS:
+            self.assertEqual(harness.manifest_lines(os.path.join(bench, name))[1],
+                             harness.manifest_lines(os.path.join(bench, "bvb"))[1])
+
+    def test_a_variant_run_is_named_in_the_table(self):
+        bench = os.path.dirname(os.path.dirname(HERE))
+        b = self.write([self.row("a", True), {"summary": True, "task_set": "bvb-write", "agent": "x",
+                                              "manifest": harness.manifest_lines(os.path.join(bench, "bvb-write"))[0]}])
+        v = self.write([self.row("a", True), {"summary": True, "task_set": "bvb-verus", "agent": "x",
+                                              "manifest": harness.manifest_lines(os.path.join(bench, "bvb"))[0]}])
+        table = harness.compare(b, v)
+        self.assertIn("| Task set | bvb-write | bvb-verus |", table)
+        self.assertIn("| First-attempt success rate | 1/1 | 1/1 |", table)
+
 
 class Install(unittest.TestCase):
     def test_pins(self):
