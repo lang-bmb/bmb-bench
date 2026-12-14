@@ -28,6 +28,9 @@ All were measured in one cloud container (4 cores), each as the only job on it. 
 | `2026-12-12-n1-type-a9d0b413.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-12 05:20 to 06:25 | `a9d0b413` | the same |
 | `2026-12-13-n1-type-7f4cf07e.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-13 11:01 to 11:41 | `7f4cf07e` | the same |
 | `2026-12-13-n1-type-8a39cd20.jsonl.gz` | `ttv_type.py`, floor 5 | 2026-12-13 11:42 to 12:20 | `8a39cd20` | the same. Its five floor runs spread by 0.71 s (0.21 of their median), outside the condition set before the run (0.5 s or 0.10): its multiple of the floor is not used |
+| `2026-12-14-n1-type-c0814652.jsonl.gz` | `ttv_type.py`, floor 15 | 2026-12-14 01:14 to 01:53 | `c0814652` | the same |
+| `2026-12-14-n1-type-4f289dee.jsonl.gz` | `ttv_type.py`, floor 15 | 2026-12-14 06:06 to 06:44 | `4f289dee` | the same. Its floor runs spread outside the condition: its multiple of the floor is not used |
+| `2026-12-14-n1-type-df4119f1.jsonl.gz` | `ttv_type.py`, floor 15 | 2026-12-14 15:41 to 16:18 | `df4119f1` | the same, in another container (also 4 cores), as its first job after the build and the warming of the cache |
 | `2026-12-09-n2-port.jsonl` | `mutants3.py port` | 2026-12-09 | `79d26c3a` | the escape round trip of the port: the definitions of unit `incremental` that `escape_with` and `unescape` reach |
 | `2026-12-09-n2-percent_encoding.jsonl` | `mutants3.py package` | 2026-12-09 | `79d26c3a`, gotgan `7b66221` | package `percent_encoding` of bmb-packages `84a4f8c` |
 | `2026-12-11-n2-search-port.jsonl`, `-percent_encoding.jsonl` | `bounded.py run` | 2026-12-11 | `a9896f02` | the mutants of the two files above that were caught only as undecided |
@@ -58,6 +61,7 @@ N1 (medians over ten sites, three runs a site; the multiple is against the floor
 | `2026-12-13-n1-type-8a39cd20` | 3.40 s (spread outside the condition) | type declaration | 18.74 s | not used (5.52) | 3.69 s to 336.21 s |
 | `2026-12-14-n1-type-c0814652` | 3.44 s (15 runs) | type declaration | 19.49 s | 5.67 | 4.48 s to 323.15 s |
 | `2026-12-14-n1-type-4f289dee` | 4.17 s (15 runs, spread outside the condition) | type declaration | 17.50 s | not used (4.20) | 4.10 s to 336.44 s |
+| `2026-12-14-n1-type-df4119f1` | 3.43 s (15 runs) | type declaration | 17.30 s | 5.05 | 3.90 s to 316.80 s |
 
 The two files of 2026-12-12 were measured one after the other on the same machine, each compiler with a cache it warmed itself and one discarded run before the floor: `a9d0b413` is the compiler before `bmb verify` stopped searching a query's whole text for every declaration, `459aab5a` the one after. Values of different days are not compared in seconds (the same compiler and sites differed by a fifth or more between days); the multiple of the floor of the same run is what the unit reads.
 
@@ -66,6 +70,8 @@ The two files of 2026-12-13 were measured the same way, one after the other: `7f
 The file of 2026-12-14 has one compiler, `c0814652` (the one after the canonical text of a script was made by scanning bytes), and a condition on the floor written down before the run in place of the earlier one: the floor is run fifteen times, its value is the median, and the interquartile range must be at most 0.10 of the median. It was 0.14 s against 3.44 s (0.040; least 3.29 s, most 3.62 s). The new condition would also have passed the floor runs of `8a39cd20` the day before, which is why that run's multiple stays unused and only this run's is a value of the unit. The median over the sites less the floor is 16.05 s.
 
 The second file of 2026-12-14 was measured later the same day on the same machine with `4f289dee` (the compiler after the relation between datatype declarations was read once per program), under the same condition. The floor runs spread from 3.62 s to 4.88 s: the interquartile range is 0.57 s against a median of 4.17 s (0.137), outside the condition (at most 0.10), so the multiple is not a value of the unit and the run was not repeated. In seconds the median over the sites went from 19.49 s to 17.50 s, and nine of the ten sites took less time (the longest, 323 s before, took 336 s).
+
+The third file of 2026-12-14 was measured in a new container, as the first job on it after the release build and the warming of the cache, with `df4119f1` (the compiler after a counterexample's missing constants are asked for in a query of their own; that change does not touch a program with no failing obligation). The floor ran fifteen times from 3.15 s to 3.67 s: the interquartile range is 0.31 s against a median of 3.43 s (0.089), inside the condition (at most 0.10), so its multiple is a value of the unit: 5.05 times (17.30 s against 3.43 s; the median over the sites less the floor is 13.87 s). The line is 5 times. Before the run, a gate of another repository was started by mistake and stopped after about two minutes; the run began after the one-minute load average fell under 0.3.
 
 N2:
 
