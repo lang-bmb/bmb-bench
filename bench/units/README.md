@@ -56,10 +56,13 @@ N1 (medians over ten sites, three runs a site; the multiple is against the floor
 | `2026-12-12-n1-type-a9d0b413` | 3.69 s | type declaration | 40.57 s | 11.00 | 5.10 s to 540.42 s |
 | `2026-12-13-n1-type-7f4cf07e` | 3.18 s | type declaration | 20.65 s | 6.49 | 3.84 s to 347.24 s |
 | `2026-12-13-n1-type-8a39cd20` | 3.40 s (spread outside the condition) | type declaration | 18.74 s | not used (5.52) | 3.69 s to 336.21 s |
+| `2026-12-14-n1-type-c0814652` | 3.44 s (15 runs) | type declaration | 19.49 s | 5.67 | 4.48 s to 323.15 s |
 
 The two files of 2026-12-12 were measured one after the other on the same machine, each compiler with a cache it warmed itself and one discarded run before the floor: `a9d0b413` is the compiler before `bmb verify` stopped searching a query's whole text for every declaration, `459aab5a` the one after. Values of different days are not compared in seconds (the same compiler and sites differed by a fifth or more between days); the multiple of the floor of the same run is what the unit reads.
 
 The two files of 2026-12-13 were measured the same way, one after the other: `7f4cf07e` is the compiler before `bmb verify` stopped searching a definition's whole script for every base of its constants, `8a39cd20` the one after. The floor runs of the second spread by 0.71 s (3.11 s to 3.82 s), outside the condition written down before the run (at most 0.5 s, or at most 0.10 of the median), so its multiple is not a value of the unit and the run was not repeated. In seconds the median over the sites went from 20.65 s to 18.74 s, and nine of the ten sites took less time.
+
+The file of 2026-12-14 has one compiler, `c0814652` (the one after the canonical text of a script was made by scanning bytes), and a condition on the floor written down before the run in place of the earlier one: the floor is run fifteen times, its value is the median, and the interquartile range must be at most 0.10 of the median. It was 0.14 s against 3.44 s (0.040; least 3.29 s, most 3.62 s). The new condition would also have passed the floor runs of `8a39cd20` the day before, which is why that run's multiple stays unused and only this run's is a value of the unit. The median over the sites less the floor is 16.05 s.
 
 N2:
 
