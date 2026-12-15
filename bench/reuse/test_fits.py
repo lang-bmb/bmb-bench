@@ -51,6 +51,10 @@ def stages():
     rejected = [m for m in ms if m["mutant"] == "failed"]
     assert rejected and all(m["verdict"] == "unproved" for m in rejected), ms
     assert not any(m["verdict"] == "fits" and m["mutant"] == "failed" for m in ms)
+    # The sample: the rows end at the rejected mutant of the lowest site.
+    one = fits.mutants(prog, row, sample=True)
+    first = min(rejected, key=lambda m: int(m["what"].split()[1].rstrip(":")))
+    assert [m["mutant"] for m in one].count("failed") == 1 and one[-1]["what"] == first["what"], (one, first)
 
 
 if __name__ == "__main__":

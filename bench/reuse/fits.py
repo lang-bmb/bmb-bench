@@ -11,8 +11,10 @@ changed; this script writes the probes and reads the gate's rows.
         the definitions a measure would ask about, per program
     fits.py questions LANG_BMB BMB_PACKAGES [--def PATH]... [--limit N]
         the questions of the four conditions, as JSONL, without asking them
-    fits.py ask LANG_BMB BMB_PACKAGES OUT.jsonl [--def PATH]... [--limit N]
-        ask them: a row per question, then a summary on stdout
+    fits.py ask LANG_BMB BMB_PACKAGES OUT.jsonl [--def PATH]... [--limit N] [--sample]
+        ask them: a row per question, then a summary on stdout. With
+        `--sample`, condition (a) asks about one mutant per definition: of
+        the mutants the gate rejects, the one with the lowest site number
 
 The repository is asked as programs (`programs`): the port with the five
 packages (the standard-library units they name come along as `std::..`), and
@@ -347,17 +349,21 @@ def questions(prog, row):
     return out
 
 
-def mutants(prog, row):
+def mutants(prog, row, sample=False):
     """Condition (a): per body mutation of D, whether the gate rejects the
-    mutant and what a probe of D's contract over a call of it is given."""
+    mutant and what a probe of D's contract over a call of it is given.
+    With `sample`, the mutants are taken by site number and the rows end at
+    the first one the gate rejects: that one is the definition's sample, and
+    the rows before it are mutants the gate did not reject."""
     path = row["path"]
     f = prog.file_of(row)
     r = subprocess.run([prog.exe, "mutate", "--def", path, *prog.files], capture_output=True, text=True)
     out = []
     base = requirement(prog, row)
-    for m in map(json.loads, r.stdout.splitlines()):
-        if "text" not in m:
-            continue
+    ms = [m for m in map(json.loads, r.stdout.splitlines()) if "text" in m]
+    if sample:
+        ms.sort(key=lambda m: m["site"])
+    for m in ms:
         cand = prog.shape(row)
         way = tuple(range(len(base["params"])))
         answers = []
@@ -367,6 +373,8 @@ def mutants(prog, row):
         mutant = answers[0].get("also", {}).get(path, "rejected")
         v, by = verdict(mutant in ("verified", "none"), answers[0], answers[1])
         out.append({"cond": "a", "what": f"site {m['site']}: `{m['before']}` -> `{m['after']}`", "mutant": mutant, "verdict": v, "by": by})
+        if sample and mutant == "failed":
+            break
     return out
 
 
@@ -408,13 +416,15 @@ def main(argv):
     root, packages = Path(argv[2]).resolve(), Path(argv[3]).resolve()
     rest = argv[4:]
     out_path = Path(rest.pop(0)) if argv[1] == "ask" else None
-    only, limit = set(), None
+    only, limit, sample = set(), None, False
     while rest:
         flag = rest.pop(0)
         if flag == "--def":
             only.add(rest.pop(0))
         elif flag == "--limit":
             limit = int(rest.pop(0))
+        elif flag == "--sample" and argv[1] == "ask":
+            sample = True
         else:
             sys.exit(__doc__)
     cache = Path(os.environ.get("BMB_CACHE", str(root / "target/port-proof")))
@@ -445,12 +455,12 @@ def main(argv):
         totals["probes"] += n
         for (row, q), a in zip(qs, answers):
             mine = next((x for x in a if x["def"] == row["path"]), None)
-            rows.append({"program": name, "def": row["path"], "cond": q["cond"], "what": q["what"],
+            rows.append({"program": name, "group": group_of(prog, row), "def": row["path"], "cond": q["cond"], "what": q["what"],
                          "found": bool(mine and mine["verdict"] == "fits"), "own": mine, "candidates": a})
         for row in ds:
-            for m in mutants(prog, row):
+            for m in mutants(prog, row, sample):
                 totals["probes"] += 2
-                rows.append(dict(m, program=name, **{"def": row["path"]}))
+                rows.append(dict(m, program=name, group=group_of(prog, row), **{"def": row["path"]}))
     if argv[1] == "materials":
         print(json.dumps({k: totals[k] for k in ("std", "packages", "port")}))
         return 0
