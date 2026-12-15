@@ -212,7 +212,8 @@ def check(exe, files, mine, leaves, above):
                 break
             target = copies[files.index(str(Path(mine[leaf]["file"]).resolve()))]
             original = Path(target).read_text(encoding="utf-8")
-            for m in map(json.loads, run(exe, "mutate", "--def", leaf, *copies).stdout.splitlines()):
+            # A leaf `bmb mutate` does not take (a method) prints a sentence, not rows.
+            for m in map(json.loads, (l for l in run(exe, "mutate", "--def", leaf, *copies).stdout.splitlines() if l.startswith("{"))):
                 if "text" not in m or len(out) >= CHECK:
                     continue
                 warm = work / "warm"
