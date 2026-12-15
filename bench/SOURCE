@@ -320,10 +320,15 @@ added: bench/recheck-2026-12/earlier-pairs.json
 added: bench/recheck-2026-12/recheck.py
 added: bench/recheck-2026-12/tables.md
 added: bench/reuse/README.md
+added: bench/reuse/across.py
 added: bench/reuse/count.py
+added: bench/reuse/fits.py
+added: bench/reuse/results/across-2026-12-15.json
 added: bench/reuse/results/bmb.json
 added: bench/reuse/results/rust.json
+added: bench/reuse/test_across.py
 added: bench/reuse/test_count.py
+added: bench/reuse/test_fits.py
 added: bench/trunk/MANIFEST
 added: bench/trunk/README.md
 added: bench/trunk/judge.py
@@ -493,6 +498,8 @@ added: bench/twin/results/gate-d-diagnosis/sessions/t01-replay-e1001-rust.json.g
 added: bench/twin/results/gate-d-diagnosis/sessions/t03-replay-e0241-bmb.json.gz
 added: bench/twin/results/gate-d-diagnosis/sessions/t03-replay-e0241-rust.json.gz
 added: bench/twin/results/gate-d/README.md
+added: bench/twin/results/gate-d/cost.md
+added: bench/twin/results/gate-d/cost.py
 added: bench/twin/results/gate-d/run-h2.sh
 added: bench/twin/results/gate-d/run.sh
 added: bench/twin/results/gate-d/sonnet-1-bmb-port-rename-both.jsonl
@@ -559,9 +566,10 @@ added: bench/units/results/2026-12-12-n1-type-459aab5a.jsonl.gz
 added: bench/units/results/2026-12-12-n1-type-a9d0b413.jsonl.gz
 added: bench/units/results/2026-12-13-n1-type-7f4cf07e.jsonl.gz
 added: bench/units/results/2026-12-13-n1-type-8a39cd20.jsonl.gz
-added: bench/units/results/2026-12-14-n1-type-c0814652.jsonl.gz
 added: bench/units/results/2026-12-14-n1-type-4f289dee.jsonl.gz
+added: bench/units/results/2026-12-14-n1-type-c0814652.jsonl.gz
 added: bench/units/results/2026-12-14-n1-type-df4119f1.jsonl.gz
+added: bench/units/results/2026-12-15-n1-type-92394965.jsonl.gz
 added: bench/units/run.py
 added: bench/units/selftest.py
 added: bench/units/ttv.py
