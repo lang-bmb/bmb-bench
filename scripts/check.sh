@@ -67,6 +67,7 @@ quick_jobs=(
   --job "bench bvb verus harness (stub verifier)=python3 bench/bvb/verus/test_harness.py"
   --job "bench waiting (measurement queue)=python3 bench/test_waiting.py"
   --job "bench reuse count (H-REUSE-L)=python3 bench/reuse/test_count.py"
+  --job "bench reuse across programs (the counts on made inputs)=python3 bench/reuse/test_across.py"
   --job "bench twin gate-d cost (the rows in wall clock, requests and weighted tokens)=python3 bench/twin/results/gate-d/cost.py --check"
   --job "bench brb adequacy=python3 bench/brb/harness.py adequacy --jobs 2 > /dev/null"
   --job "bench brb tests=python3 bench/brb/test_brb.py"
