@@ -162,8 +162,9 @@ def probe_text(n, req, cand, way, uses):
 
 def run_probes(prog, probes, replace=None):
     """The gate's answer to each probe {unit, text, extra}: status
-    (`verified`, `failed`, `rejected`, `not probed`) and whether a refuted
-    clause came with a counterexample. `replace` maps a file to another text
+    (`verified`, `failed`, `rejected`, `not probed`), whether a refuted
+    clause came with a counterexample, and whether one of them is `confirmed`
+    (a model of everything the clause names, none of it left unknown). `replace` maps a file to another text
     for this run (a mutant)."""
     src = dict(prog.src)
     src.update(replace or {})
@@ -212,14 +213,16 @@ def run_probes(prog, probes, replace=None):
             out = [json.loads(x) for x in r.stdout.splitlines() if x.startswith("{")]
             status = {x["def"]: x["status"] for x in out if "def" in x and "status" in x}
             if status:
-                cex = collections.Counter()
+                cex, sure = collections.Counter(), collections.Counter()
                 for x in out:
                     if x.get("severity") == "error" and "counterexample" in x.get("message", ""):
                         n = where.get((x.get("file"), x.get("line")))
                         if n is not None:
                             cex[n] += 1
+                            sure[n] += "; counterexample: " in x["message"]
                 for n, _ in live:
-                    answers[n] = {"status": status.get(f"{probes[n]['unit']}::fits_probe_{n}", "failed"), "counterexample": cex[n] > 0}
+                    answers[n] = {"status": status.get(f"{probes[n]['unit']}::fits_probe_{n}", "failed"),
+                                  "counterexample": cex[n] > 0, "confirmed": sure[n] > 0}
                     for d in probes[n].get("also", ()):
                         answers[n].setdefault("also", {})[d] = status.get(d, "failed")
                 break

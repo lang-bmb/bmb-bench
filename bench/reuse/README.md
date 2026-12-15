@@ -128,7 +128,7 @@ Read with the registration: the expectation was "does not overlap", and it does 
 
 ## Found by its contract
 
-`fits.py` is the device for the next question of H-REUSE-L: given a requirement (a declaration without a body: signature, effects, `requires`, `ensures`), which definitions of a repository meet it. It is a script over the compiler's rows and the proof gate; the compiler is not changed. **No measure has been run with it**: what is here is the device and its self-check (`test_fits.py`).
+`fits.py` is the device for the next question of H-REUSE-L: given a requirement (a declaration without a body: signature, effects, `requires`, `ensures`), which definitions of a repository meet it. It is a script over the compiler's rows and the proof gate; the compiler is not changed. Its self-check is `test_fits.py`; the one measure run with it is below.
 
 - *Front.* The executable definitions with the same multiset of parameter types, the same result type and generics, and effects within the requirement's. Each way of matching the parameters by type is tried, up to six per candidate.
 - *Judge.* A definition with the requirement's declaration whose body is the call of the candidate, given to `bmb verify --def`: once as written, once with `#[uses(..)]` of the spec fns the two contracts name.
@@ -139,3 +139,29 @@ The judgment is the gate's: a wrong `fits` would be a soundness defect of the ga
 The repository is asked as programs: the port with the five packages of `bmb-packages` (they check as one program; the standard-library units they name come along), and each standard-library unit file on its own (a probe cannot be added to a library unit, and the library's files given beside the port collide with the port's unit `json`).
 
 `fits.py questions` prints, without asking, the questions a measure would put about each definition that has a postcondition: its contract with one `ensures` clause left out or one `requires` clause added, with the parameters reversed, and with one spec fn replaced by a copy under a new name; `fits.py ask` asks them and, per body mutation of the definition that the gate rejects, checks that the mutant is not reported as fitting. With `--sample` it takes one mutant per definition: of the mutants the gate rejects, the one with the lowest site number.
+
+### Result (`results/fits-2026-12-15.jsonl`, summary beside it)
+
+One run, in series, with `--sample`: `lang-bmb` `28297bfd`, `bmb-packages` `84a4f8c`, Z3 4.15.4. 256 definitions with a postcondition (standard library 94, packages 73, port 89); 6,902 probes, 3,915 s of CPU.
+
+| Condition | Questions | The definition found | Not found: the probe did not pass the checker | refuted | undecided |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| (a) a mutant the gate rejects, asked with the definition's contract | 196 | 0 reported as fitting (the line: 0) | | | |
+| (b) one `ensures` clause left out, or one `requires` clause added | 305 | 237 (77.7%) | 68 | 0 | 0 |
+| (c) the parameters reversed | 176 | 144 (81.8%) | 27 | 5 | 0 |
+| (d) one spec fn replaced by a copy under a new name | 196 | 167 (85.2%) | 23 | 4 | 2 |
+
+- (a) No mutant was reported as fitting. Every one of the 196 was `unproved`: the script does not count a candidate that is not proved, so this condition checks the script's rule, not the solver. 30 of the 226 definitions that have mutants gave no question (no mutant of theirs was rejected by the gate, or their probe did not pass the checker), and 30 definitions have no mutant.
+- (b) is below the registered line of 90% and above the line of 70%. All 68 misses, and all 118 over the three conditions, are of 30 definitions whose probe the checker refuses, for two reasons that are the script's: it writes no `-> ()` for a definition without a result (26 definitions, every one takes `&mut`), and it does not write out the type arguments of a generic candidate (5). Where the probe is well formed the definition was found in 237 of 237 (b), 144 of 149 (c) and 167 of 173 (d). The run is not repeated with the script mended.
+- (c) The five refuted are definitions with four or six parameters of repeated types, where the reversed order is not among the six matchings tried. (d) The four refuted name a recursive spec fn, whose copy the solver does not see as the same; the two undecided are the two hashes of `siphash`.
+- Other definitions fit too: 101 times over 48 pairs (58, 28 and 15 by condition). Under (b) this is expected (`hex::encode_upper` fits `hex::encode` with the clause about case left out).
+- Of the 844, 409 and 579 candidates that passed the front, the median per question is 2 (maximum 66, 12, 66). All but two that fit did so as written, without unfolding.
+- By material, found of asked: (b) standard library 75/129, packages 83/96, port 79/80; (c) 37/58, 51/61, 56/57; (d) 74/89, 52/65, 41/42. The port's definitions with a postcondition are few and simple; its numbers say little about contracts of function.
+
+## The same predicate twice
+
+`vocab.py` asks how much of the vocabulary of predicates (`spec fn`) is written twice across programs. Two predicates of different programs are *of the same form* when the compiler gives them the same `id` (taken from the rows of `across.py`), and *proved the same* when their parameter and result types are the same text and the gate proves a lemma with an empty body, `ensures f(args) == g(args)`, whose `#[uses]` lists both and everything they reach. A confirmed counterexample makes a pair `different`; everything else is `undecided`. The parameters are passed in the order written. A second table takes the packages in the order they entered the repository and gives, for each, how many of its predicates were already there under either rule. `vocab.py pairs` counts without asking the gate; `test_vocab.py` is the self-check.
+
+## Above the leaves
+
+`tree.py` measures what the upper nodes of a contract tree cost. A node is an executable definition with proof obligations; its depth is 0 when it calls no other executable definition of its program, else one more than the deepest it calls (a cycle is one node). Per node it takes the solver resource of the proof and three counts of lines (body, contract, proof text); the rules that split the lines are in the script. One check goes with it: a leaf's body is mutated and, when the leaf is still proved, the program is proved again over a warm cache; a proved upper node that is encoded again would mean its proof read the leaf's body. The same run counts, per `proof fn` and per executable definition, the definitions that call it. The programs are the standard-library unit files and the five packages; the port is not measured. `test_tree.py` is the self-check.

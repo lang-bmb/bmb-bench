@@ -1,0 +1,58 @@
+{
+ "definitions": 256,
+ "probes": 6902,
+ "cpu_s": 3915.2,
+ "wall_s": 3963.3,
+ "conditions": {
+  "a": {
+   "mutants": 671,
+   "rejected_by_the_gate": 196,
+   "verdicts": {
+    "unproved": 196
+   },
+   "wrong_passes": 0
+  },
+  "b": {
+   "questions": 305,
+   "found": 237,
+   "own_verdicts": {
+    "fits": 237,
+    "rejected": 68
+   },
+   "by": {
+    "as written": 237
+   },
+   "candidates": 844,
+   "others_that_fit": 58
+  },
+  "c": {
+   "questions": 176,
+   "found": 144,
+   "own_verdicts": {
+    "fits": 144,
+    "rejected": 27,
+    "misses": 5
+   },
+   "by": {
+    "as written": 144
+   },
+   "candidates": 409,
+   "others_that_fit": 28
+  },
+  "d": {
+   "questions": 196,
+   "found": 167,
+   "own_verdicts": {
+    "fits": 167,
+    "rejected": 23,
+    "misses": 4,
+    "undecided": 2
+   },
+   "by": {
+    "as written": 167
+   },
+   "candidates": 579,
+   "others_that_fit": 15
+  }
+ }
+}
