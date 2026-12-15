@@ -152,6 +152,7 @@ grep -qF "\"spec_accepted\": 0, \"eligible\": 45" <<< "$st" || { echo "bvb weak:
   --job "bench bvb tests=python3 bench/bvb/port.py check && python3 bench/bvb/test_bvb.py"
   --job "bench m3 generator=python3 bench/m3/test_gen.py > /dev/null"
   --job "bench bnb=python3 bench/bnb/test_bnb.py > /dev/null"
+  --job "bench reuse fits (found by its contract: the verdict rules, and the three stages on a standard-library unit)=python3 bench/reuse/test_fits.py"
   --job "bench twin=python3 bench/twin/test_pair.py"
   --job "bench twin tool parity=python3 bench/twin/parity.py check > /dev/null && python3 bench/twin/test_parity.py > /dev/null"
   --job "bench twin gate-d (the frozen set at full size: generated, no target of the first set, two questions)=python3 bench/twin/test_gate_d.py"

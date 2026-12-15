@@ -125,3 +125,17 @@ The forms:
 - spec fn, trivial: `hmac: hmac::same_upto`; `std: bytes::same_upto`
 
 Read with the registration: the expectation was "does not overlap", and it does not. Every function-like form shared between programs is a one-line predicate (`digit`, `digits`, `kept`, `same`, `fits`, `same_upto`); the others are types of the same shape (a pair of `u64`, a two-variant enum) that mean different things. No executable `fn` and no `proof fn` has its form in another program.
+
+## Found by its contract
+
+`fits.py` is the device for the next question of H-REUSE-L: given a requirement (a declaration without a body: signature, effects, `requires`, `ensures`), which definitions of a repository meet it. It is a script over the compiler's rows and the proof gate; the compiler is not changed. **No measure has been run with it**: what is here is the device and its self-check (`test_fits.py`).
+
+- *Front.* The executable definitions with the same multiset of parameter types, the same result type and generics, and effects within the requirement's. Each way of matching the parameters by type is tried, up to six per candidate.
+- *Judge.* A definition with the requirement's declaration whose body is the call of the candidate, given to `bmb verify --def`: once as written, once with `#[uses(..)]` of the spec fns the two contracts name.
+- *Verdict.* `fits` (a probe is proved), `misses` (a clause is refuted with a counterexample), `undecided`, `unproved` (the candidate itself is not proved, so it never fits), `rejected` (no probe passes the checker).
+
+The judgment is the gate's: a wrong `fits` would be a soundness defect of the gate, not of this script. What the script does not do: match a concrete requirement to a generic candidate by substitution, call methods, or try more than six parameter matchings (a definition with four parameters of one type, asked with the parameters reversed, is not found).
+
+The repository is asked as programs: the port with the five packages of `bmb-packages` (they check as one program; the standard-library units they name come along), and each standard-library unit file on its own (a probe cannot be added to a library unit, and the library's files given beside the port collide with the port's unit `json`).
+
+`fits.py questions` prints, without asking, the questions a measure would put about each definition that has a postcondition: its contract with one `ensures` clause left out or one `requires` clause added, with the parameters reversed, and with one spec fn replaced by a copy under a new name; `fits.py ask` asks them and, per body mutation of the definition that the gate rejects, checks that the mutant is not reported as fitting.
