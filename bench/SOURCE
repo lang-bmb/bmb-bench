@@ -600,6 +600,11 @@ added: bench/units/results/2026-12-14-n1-type-df4119f1.jsonl.gz
 added: bench/units/results/2026-12-15-n1-type-92394965.jsonl.gz
 added: bench/units/results/2026-12-16-brun-percent_encoding.jsonl
 added: bench/units/results/2026-12-16-brun-port.jsonl
+added: bench/units/results/2026-12-16-brun2-hex.jsonl
+added: bench/units/results/2026-12-16-brun2-percent_encoding.jsonl
+added: bench/units/results/2026-12-16-brun2-port.jsonl
+added: bench/units/results/2026-12-16-brun2-semver.jsonl
+added: bench/units/results/2026-12-16-brun2-siphash.jsonl
 added: bench/units/run.py
 added: bench/units/selftest.py
 added: bench/units/ttv.py
