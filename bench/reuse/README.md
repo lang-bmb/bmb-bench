@@ -195,3 +195,33 @@ One run: `lang-bmb` `28297bfd`, `bmb-packages` `84a4f8c`, Z3 4.15.4; 46 s of pro
 - The registered line (a median of at most 2 above the leaves, at least 30 such nodes) holds: **the tree stands at the depth of this material**, which is shallow (12 nodes at depth 4 or 5). The four upper nodes above 2 include the two round-trip theorems (`percent_encoding::round_trip`: 3 body lines, 16 of proof text).
 - The check: 47 mutants of leaves that left the leaf proved; no proved node above the leaves was encoded again.
 - Laws: 39 `proof fn`, median 1 caller (maximum 3), none called from another program; 224 executable definitions, median 1 (maximum 7), six called from another program. **Laws are not called more than executable definitions on this material.**
+
+## The same form in real crates
+
+Registered in the project's working records; not yet counted. The measures above count BMB code by one author. This one asks the question on Rust code by many: in real crates, how large is the share of functions whose form another function has, inside the crate and in another crate, and how does that share move as the form is made coarser. There is no result here until the count has been made once.
+
+**Material** (`crates_fetch.py`, `crates-2026-12-16.json`). The ranking of crates.io by downloads of the last 90 days, copied on the day of registration, walked from the top; the first 20 crates that pass every rule, nothing picked or dropped by hand: the crate's default version (the highest that is not yanked); a licence expression that lets one use it under MIT or Apache-2.0; the `.crate` archive has the sha256 crates.io gives; not a proc-macro crate; no build script whose output the source includes (`include!` or `#[path]` from `OUT_DIR`, read from the text). The file holds the ranking down to the last crate examined, the 20 with version and sha256, and every rejected crate with the rule it failed. No crate source is kept in this repository: `crates_fetch.py fetch` downloads the archives, checks each sha256 and unpacks each into its own directory (paths checked, nothing in an archive is run).
+
+**Unit.** A `fn` with a body: a free function, a method of an `impl`, a default method of a trait, also when it stands inside another function's body. Left out: what is under `#[cfg(test)]` (a `cfg` that holds only in a test build), `#[test]` and `#[bench]` functions, the files a `#[cfg(test)] mod name;` names, and directories named `tests`, `benches`, `examples`.
+
+**Tool** (`rs-canon/`, Rust, reads syntax with `syn`; `cargo test` holds its rules on made inputs and on twelve pairs taken from the crates `hex` and `semver`). `rs-canon rows [NAME=]DIR..` prints one JSON line per function with its place, kind, flags (`has_unsafe`: the token `unsafe` is in its signature or body; `has_macro_call`), size (statements of the body block; expression nodes) and the sha256 of its form at three levels; `rs-canon show FILE.rs` prints the forms themselves.
+
+- **K0**: the function's tokens from its signature (`const`/`async`/`unsafe`/`extern`, `fn`, name, generics, parameters, result, `where`) through its body. Whitespace and comments are gone, doc comments too; the function's own attributes and visibility are not part of it.
+- **K1**: the syntax tree with the function's own name erased and every name the function declares replaced by a number in the order the tree is walked: its type, const and lifetime parameters, its parameters, the names bound by `let`, `if let`, `while let`, `match` arms, `for` and closure parameters, `for<'a>` lifetimes, labels. Scopes are lexical, so a `let` that shadows and a fresh name are the same form. Kept as written: `self`, `Self`, called paths, method and field names, types, literals, and every name the function does not declare (the generics of its `impl` included). Field shorthand is written out first (`S { a }` as `S { a: a }`). In a free function a call of its own name is erased with the name.
+- **K1'**: K1 with every literal replaced by its kind.
+
+Equal at K0 implies equal at K1 implies equal at K1'. K1 is meant to stand where the BMB side's `id` stands; it is not claimed to be the same relation.
+
+**Counted** (`crates.py`, self-check `test_crates.py`), per level and per threshold (every function; the body has at least 3 statements or at least 20 expression nodes): the share of functions with a twin in the same crate and in another crate; the foldable share (per group its size less one, within crates and across); both without the trivial functions (one expression, at most one callee, as on the BMB side) and split by `has_unsafe` and `has_macro_call`; the sizes of the groups and the ten largest with one place each. The lines are on K1 over the threshold: within a crate at least 5% *overlaps*, under 2% *does not overlap*; across crates at least 2% and under 0.5%; between them *not separated*.
+
+**Limits of the tool.**
+
+- Macros are not expanded: a function a macro invocation produces is not seen (the item-level invocations are counted per file), and repetition stamped out by macros is not counted. The counts are lower bounds.
+- Inside a macro invocation the tokens are not parsed. A local that stands there as a value is numbered by a token rule (not after `.` or `::`, not before a single `:` or as a macro's name); names the invocation binds itself and names inside format strings stay as written.
+- A lone name in a pattern is read as a binding unless its first letter is upper case; syntax cannot tell a binding from a constant or a unit variant.
+- No `cfg` is evaluated except the test rule: the alternatives of a `cfg` are all counted, so two variants of one function for two targets can be each other's twin.
+- The files are every `.rs` file under `src/`; the module tree is not followed, so a file no module declares is counted, and a crate whose sources are elsewhere gives no functions (its `crate` row says `has_src: false`).
+- Nested items inside a body are kept as written in the enclosing function's form.
+- The statements of the threshold are those of the body block itself; `stmts_all` in the rows counts them at any depth.
+- A file that does not parse is a `parse_error` row and is reported with the counts, never dropped silently.
+

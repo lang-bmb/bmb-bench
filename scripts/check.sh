@@ -68,6 +68,11 @@ quick_jobs=(
   --job "bench waiting (measurement queue)=python3 bench/test_waiting.py"
   --job "bench reuse count (H-REUSE-L)=python3 bench/reuse/test_count.py"
   --job "bench reuse across programs (the counts on made inputs)=python3 bench/reuse/test_across.py"
+  --job "bench reuse crates (the counts on made rows; the licence, build-script, archive and selection rules, no network)=python3 bench/reuse/test_crates.py"
+  --job 'bench reuse rs-canon (the canonical forms of Rust functions: the rules on made inputs, twelve pairs from two crates)=t=$(mktemp -d); trap "rm -rf $t" EXIT
+# The build goes to a temporary directory, so that nothing is left in the tree.
+cd bench/reuse/rs-canon
+CARGO_TARGET_DIR="$t" cargo test --locked --offline --quiet -j2 > "$t/log" 2>&1 || CARGO_TARGET_DIR="$t" cargo test --locked --quiet -j2'
   --job "bench twin gate-d cost (the rows in wall clock, requests and weighted tokens)=python3 bench/twin/results/gate-d/cost.py --check"
   --job "bench brb adequacy=python3 bench/brb/harness.py adequacy --jobs 2 > /dev/null"
   --job "bench brb tests=python3 bench/brb/test_brb.py"

@@ -322,6 +322,9 @@ added: bench/recheck-2026-12/tables.md
 added: bench/reuse/README.md
 added: bench/reuse/across.py
 added: bench/reuse/count.py
+added: bench/reuse/crates-2026-12-16.json
+added: bench/reuse/crates.py
+added: bench/reuse/crates_fetch.py
 added: bench/reuse/fits.py
 added: bench/reuse/results/across-2026-12-15.json
 added: bench/reuse/results/bmb.json
@@ -330,8 +333,16 @@ added: bench/reuse/results/fits-2026-12-15.summary.json
 added: bench/reuse/results/rust.json
 added: bench/reuse/results/tree-2026-12-15.json
 added: bench/reuse/results/vocab-2026-12-15.json
+added: bench/reuse/rs-canon/Cargo.lock
+added: bench/reuse/rs-canon/Cargo.toml
+added: bench/reuse/rs-canon/src/lib.rs
+added: bench/reuse/rs-canon/src/main.rs
+added: bench/reuse/rs-canon/src/sha256.rs
+added: bench/reuse/rs-canon/src/tests.rs
+added: bench/reuse/rs-canon/tests/pairs.rs
 added: bench/reuse/test_across.py
 added: bench/reuse/test_count.py
+added: bench/reuse/test_crates.py
 added: bench/reuse/test_fits.py
 added: bench/reuse/test_tree.py
 added: bench/reuse/test_vocab.py

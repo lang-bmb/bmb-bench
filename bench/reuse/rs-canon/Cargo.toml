@@ -1,0 +1,22 @@
+[package]
+name = "rs-canon"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Canonical forms of the functions of Rust crates at three levels (K0, K1, K1'), as rows for bench/reuse/crates.py"
+publish = false
+
+[lib]
+name = "rs_canon"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rs-canon"
+path = "src/main.rs"
+
+[dependencies]
+syn = { version = "=2.0.119", default-features = false, features = ["full", "parsing", "printing", "clone-impls", "visit", "visit-mut"] }
+proc-macro2 = { version = "=1.0.107", default-features = false, features = ["span-locations"] }
+quote = { version = "=1.0.47", default-features = false }
+
+[workspace]
