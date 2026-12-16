@@ -1,0 +1,354 @@
+{
+ "totals": {
+  "sessions": 1635,
+  "sessions with no submission": 437,
+  "sessions with edit_ast only": 94
+ },
+ "all": {
+  "submissions": 1775,
+  "judged": 763,
+  "no_verdict": {
+   "rejected": 854,
+   "rewritten": 143,
+   "none": 15
+  },
+  "cuts": [
+   8,
+   11,
+   15,
+   19
+  ],
+  "parts": [
+   {
+    "n": 219,
+    "passed": 182,
+    "lines": [
+     6,
+     8
+    ]
+   },
+   {
+    "n": 88,
+    "passed": 72,
+    "lines": [
+     9,
+     11
+    ]
+   },
+   {
+    "n": 168,
+    "passed": 122,
+    "lines": [
+     12,
+     15
+    ]
+   },
+   {
+    "n": 189,
+    "passed": 162,
+    "lines": [
+     16,
+     19
+    ]
+   },
+   {
+    "n": 99,
+    "passed": 81,
+    "lines": [
+     20,
+     52
+    ]
+   }
+  ]
+ },
+ "by_model": {
+  "anthropic:claude-sonnet-5-5": {
+   "submissions": 481,
+   "judged": 316,
+   "no_verdict": {
+    "rejected": 143,
+    "rewritten": 20,
+    "none": 2
+   },
+   "cuts": [
+    8,
+    12,
+    17,
+    19
+   ],
+   "parts": [
+    {
+     "n": 86,
+     "passed": 73,
+     "lines": [
+      6,
+      8
+     ]
+    },
+    {
+     "n": 47,
+     "passed": 42,
+     "lines": [
+      9,
+      12
+     ]
+    },
+    {
+     "n": 82,
+     "passed": 73,
+     "lines": [
+      13,
+      17
+     ]
+    },
+    {
+     "n": 60,
+     "passed": 56,
+     "lines": [
+      18,
+      19
+     ]
+    },
+    {
+     "n": 41,
+     "passed": 37,
+     "lines": [
+      20,
+      47
+     ]
+    }
+   ]
+  },
+  "openai:qwen3.8-27b": {
+   "submissions": 1294,
+   "judged": 447,
+   "no_verdict": {
+    "rewritten": 123,
+    "rejected": 711,
+    "none": 13
+   },
+   "cuts": [
+    8,
+    11,
+    14,
+    19
+   ],
+   "parts": [
+    {
+     "n": 133,
+     "passed": 109,
+     "lines": [
+      6,
+      8
+     ]
+    },
+    {
+     "n": 48,
+     "passed": 36,
+     "lines": [
+      9,
+      11
+     ]
+    },
+    {
+     "n": 89,
+     "passed": 59,
+     "lines": [
+      12,
+      14
+     ]
+    },
+    {
+     "n": 119,
+     "passed": 90,
+     "lines": [
+      15,
+      19
+     ]
+    },
+    {
+     "n": 58,
+     "passed": 44,
+     "lines": [
+      20,
+      52
+     ]
+    }
+   ]
+  }
+ },
+ "by_ensures": {
+  "with": {
+   "submissions": 1618,
+   "judged": 736,
+   "no_verdict": {
+    "rejected": 735,
+    "rewritten": 137,
+    "none": 10
+   },
+   "cuts": [
+    8,
+    12,
+    15,
+    19
+   ],
+   "parts": [
+    {
+     "n": 206,
+     "passed": 170,
+     "lines": [
+      6,
+      8
+     ]
+    },
+    {
+     "n": 109,
+     "passed": 90,
+     "lines": [
+      9,
+      12
+     ]
+    },
+    {
+     "n": 137,
+     "passed": 99,
+     "lines": [
+      13,
+      15
+     ]
+    },
+    {
+     "n": 186,
+     "passed": 159,
+     "lines": [
+      16,
+      19
+     ]
+    },
+    {
+     "n": 98,
+     "passed": 81,
+     "lines": [
+      20,
+      52
+     ]
+    }
+   ]
+  },
+  "without": {
+   "submissions": 157,
+   "judged": 27,
+   "no_verdict": {
+    "rejected": 119,
+    "rewritten": 6,
+    "none": 5
+   },
+   "cuts": [
+    6,
+    7,
+    12,
+    14
+   ],
+   "parts": [
+    {
+     "n": 7,
+     "passed": 7,
+     "lines": [
+      6,
+      6
+     ]
+    },
+    {
+     "n": 5,
+     "passed": 4,
+     "lines": [
+      7,
+      7
+     ]
+    },
+    {
+     "n": 5,
+     "passed": 4,
+     "lines": [
+      8,
+      12
+     ]
+    },
+    {
+     "n": 6,
+     "passed": 2,
+     "lines": [
+      13,
+      14
+     ]
+    },
+    {
+     "n": 4,
+     "passed": 3,
+     "lines": [
+      16,
+      22
+     ]
+    }
+   ]
+  }
+ },
+ "by_bench": {
+  "brb": {
+   "submissions": 146,
+   "judged": 37
+  },
+  "brb-effect": {
+   "submissions": 25,
+   "judged": 6
+  },
+  "brb-hard": {
+   "submissions": 17,
+   "judged": 8
+  },
+  "brb-write": {
+   "submissions": 124,
+   "judged": 50
+  },
+  "bvb": {
+   "submissions": 178,
+   "judged": 55
+  },
+  "bvb-write": {
+   "submissions": 365,
+   "judged": 101
+  },
+  "impossible": {
+   "submissions": 35,
+   "judged": 26
+  },
+  "m1": {
+   "submissions": 61,
+   "judged": 16
+  },
+  "m1b": {
+   "submissions": 256,
+   "judged": 126
+  },
+  "m1b-alpha": {
+   "submissions": 30,
+   "judged": 12
+  },
+  "m1b-mislead": {
+   "submissions": 32,
+   "judged": 10
+  },
+  "m1b-write": {
+   "submissions": 61,
+   "judged": 43
+  },
+  "m1b-write-norepair": {
+   "submissions": 32,
+   "judged": 20
+  },
+  "syntax": {
+   "submissions": 413,
+   "judged": 253
+  }
+ }
+}

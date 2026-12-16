@@ -339,6 +339,8 @@ added: bench/reuse/tree.py
 added: bench/reuse/vocab.py
 added: bench/size/README.md
 added: bench/size/first.py
+added: bench/size/results/first-2026-12-16.jsonl
+added: bench/size/results/first-2026-12-16.summary.json
 added: bench/size/test_first.py
 added: bench/trunk/MANIFEST
 added: bench/trunk/README.md
