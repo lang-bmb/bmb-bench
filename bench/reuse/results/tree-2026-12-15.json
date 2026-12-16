@@ -1,0 +1,5989 @@
+{
+ "bmb_packages": "84a4f8cbe54e1d468d5611f99db65930b816e346",
+ "callers": [
+  [
+   "hex",
+   "calls",
+   "hex::decode",
+   "hex::round_trip",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::encode",
+   "hex::round_trip",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::encode_to_string",
+   "hex::encode",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::encode_to_string",
+   "hex::encode_upper",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::hex_char",
+   "hex::encode_to_string",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::hex_digit",
+   "hex::encode_to_slice",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::hex_digit",
+   "hex::hex_char",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::push_debug_char",
+   "hex::debug",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::push_debug_char",
+   "hex::message",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::val",
+   "hex::decode",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::val",
+   "hex::decode_to_slice",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "hex::value",
+   "hex::val",
+   true
+  ],
+  [
+   "hex",
+   "calls",
+   "std::num::push_u64",
+   "hex::debug",
+   false
+  ],
+  [
+   "hex",
+   "calls",
+   "std::num::push_u64",
+   "hex::message",
+   false
+  ],
+  [
+   "hex",
+   "calls",
+   "std::num::push_u64_hex",
+   "hex::push_debug_char",
+   false
+  ],
+  [
+   "hmac",
+   "calls",
+   "hmac::equal_upto",
+   "hmac::verify_slice",
+   true
+  ],
+  [
+   "hmac",
+   "calls",
+   "hmac::equal_upto",
+   "hmac::verify_truncated_left",
+   true
+  ],
+  [
+   "hmac",
+   "calls",
+   "hmac::key_block",
+   "hmac::mac",
+   true
+  ],
+  [
+   "hmac",
+   "calls",
+   "hmac::key_hash",
+   "hmac::mac",
+   true
+  ],
+  [
+   "hmac",
+   "calls",
+   "hmac::pad_input",
+   "hmac::mac",
+   true
+  ],
+  [
+   "hmac",
+   "calls",
+   "hmac::xor",
+   "hmac::pad_input",
+   true
+  ],
+  [
+   "hmac",
+   "calls",
+   "std::sha256::digest",
+   "hmac::key_hash",
+   false
+  ],
+  [
+   "hmac",
+   "calls",
+   "std::sha256::digest",
+   "hmac::mac",
+   false
+  ],
+  [
+   "percent_encoding",
+   "calls",
+   "hex::hex_char",
+   "percent_encoding::push_encoded",
+   false
+  ],
+  [
+   "percent_encoding",
+   "calls",
+   "hex::value",
+   "percent_encoding::percent_decode",
+   false
+  ],
+  [
+   "percent_encoding",
+   "calls",
+   "percent_encoding::percent_decode",
+   "percent_encoding::round_trip",
+   true
+  ],
+  [
+   "percent_encoding",
+   "calls",
+   "percent_encoding::percent_encode",
+   "percent_encoding::round_trip",
+   true
+  ],
+  [
+   "percent_encoding",
+   "calls",
+   "percent_encoding::push_encoded",
+   "percent_encoding::percent_encode",
+   true
+  ],
+  [
+   "percent_encoding",
+   "calls",
+   "percent_encoding::should_percent_encode",
+   "percent_encoding::push_encoded",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::elen_le",
+   "percent_encoding::elen_le",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::elen_le",
+   "percent_encoding::round_trip",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::elen_le",
+   "percent_encoding::rt_all",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::elen_le",
+   "percent_encoding::rt_pos",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::elen_step",
+   "percent_encoding::percent_encode",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::placed_encoded",
+   "percent_encoding::percent_encode",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::rt_all",
+   "percent_encoding::round_trip",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::rt_all",
+   "percent_encoding::rt_all",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::rt_byte",
+   "percent_encoding::round_trip",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::rt_byte",
+   "percent_encoding::rt_all",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::rt_pos",
+   "percent_encoding::round_trip",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::rt_pos",
+   "percent_encoding::rt_all",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::rt_pos",
+   "percent_encoding::rt_pos",
+   true
+  ],
+  [
+   "percent_encoding",
+   "proof_calls",
+   "percent_encoding::rt_step",
+   "percent_encoding::rt_pos",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::append",
+   "semver::print_comparator",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::append",
+   "semver::print_version",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::append",
+   "semver::push_text",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::bytes_eq",
+   "semver::matches_exact",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::char_at",
+   "semver::dot",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::char_at",
+   "semver::numeric",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::char_at",
+   "semver::parse_comparator",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::char_at",
+   "semver::parse_req",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::char_at",
+   "semver::parse_version",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::cmp_precedence",
+   "semver::cmp",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::comparator_at",
+   "semver::parse_comparator",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::comparator_at",
+   "semver::parse_req",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_build",
+   "semver::cmp",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_build_ident",
+   "semver::compare_build",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_bytes",
+   "semver::compare_build_ident",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_bytes",
+   "semver::compare_ident",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_ident",
+   "semver::compare_pre",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_pre",
+   "semver::cmp_precedence",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_pre",
+   "semver::matches_caret",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_pre",
+   "semver::matches_greater",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_pre",
+   "semver::matches_less",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::compare_pre",
+   "semver::matches_tilde",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::copy",
+   "semver::comparator_at",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::copy",
+   "semver::parse_build",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::copy",
+   "semver::parse_prerelease",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::copy",
+   "semver::parse_version",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::dot",
+   "semver::parse_version",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::identifier",
+   "semver::comparator_at",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::identifier",
+   "semver::parse_build",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::identifier",
+   "semver::parse_prerelease",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::identifier",
+   "semver::parse_version",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::is_numeric",
+   "semver::compare_build_ident",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::is_numeric",
+   "semver::compare_ident",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::matches_caret",
+   "semver::matches_op",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::matches_exact",
+   "semver::matches_op",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::matches_greater",
+   "semver::matches_op",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::matches_less",
+   "semver::matches_op",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::matches_op",
+   "semver::comparator_matches",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::matches_op",
+   "semver::req_matches",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::matches_tilde",
+   "semver::matches_op",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::numeric",
+   "semver::comparator_at",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::numeric",
+   "semver::parse_version",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::pre_is_compatible",
+   "semver::comparator_matches",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::pre_is_compatible",
+   "semver::req_matches",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::print_comparator",
+   "semver::print_req",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::push_position",
+   "semver::message",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::push_quoted",
+   "semver::message",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::push_text",
+   "semver::message",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::push_text",
+   "semver::push_position",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::push_text",
+   "semver::push_quoted",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::push_utf8",
+   "semver::push_quoted",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::segment_end",
+   "semver::compare_build",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::segment_end",
+   "semver::compare_pre",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::skip_spaces",
+   "semver::comparator_at",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::skip_spaces",
+   "semver::parse_comparator",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::skip_spaces",
+   "semver::parse_req",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::skip_zeros",
+   "semver::compare_build_ident",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::wildcard_at",
+   "semver::comparator_at",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "semver::wildcard_at",
+   "semver::parse_req",
+   true
+  ],
+  [
+   "semver",
+   "calls",
+   "std::bytes::push_u64",
+   "semver::print_comparator",
+   false
+  ],
+  [
+   "semver",
+   "calls",
+   "std::bytes::push_u64",
+   "semver::print_version",
+   false
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::idcmp_anti",
+   "semver::pcmp_anti",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::lex_anti",
+   "semver::idcmp_anti",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::lex_anti",
+   "semver::lex_anti",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::lex_refl",
+   "semver::lex_refl",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::lex_refl",
+   "semver::pcmp_refl",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::pcmp_anti",
+   "semver::pcmp_anti",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::pcmp_anti",
+   "semver::pre_order_anti",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::pcmp_refl",
+   "semver::pcmp_refl",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::pcmp_refl",
+   "semver::pre_order_refl",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::pre_order_anti",
+   "semver::precedence_anti",
+   true
+  ],
+  [
+   "semver",
+   "proof_calls",
+   "semver::pre_order_refl",
+   "semver::precedence_refl",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::absorb_word",
+   "siphash::finish",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::absorb_word",
+   "siphash::finish128",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::absorb_word",
+   "siphash::write",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::absorb_word",
+   "siphash::write_byte",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::compress_c",
+   "siphash::absorb_word",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::compress_d",
+   "siphash::finish",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::compress_d",
+   "siphash::finish128",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::finish",
+   "siphash::hash",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::finish128",
+   "siphash::hash128",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::load_word",
+   "siphash::write",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::new128_with_keys",
+   "siphash::hash128",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::new128_with_keys",
+   "siphash::new128_with_key",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::new_with_keys",
+   "siphash::hash",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::new_with_keys",
+   "siphash::new_with_key",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::place_byte",
+   "siphash::write_byte",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::round",
+   "siphash::compress_c",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::round",
+   "siphash::compress_d",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::write",
+   "siphash::hash",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::write",
+   "siphash::hash128",
+   true
+  ],
+  [
+   "siphash",
+   "calls",
+   "siphash::write_byte",
+   "siphash::write",
+   true
+  ],
+  [
+   "siphash",
+   "proof_calls",
+   "siphash::eight",
+   "siphash::write",
+   true
+  ],
+  [
+   "siphash",
+   "proof_calls",
+   "siphash::fill",
+   "siphash::eight",
+   true
+  ],
+  [
+   "siphash",
+   "proof_calls",
+   "siphash::prefix_same",
+   "siphash::prefix_same",
+   true
+  ],
+  [
+   "siphash",
+   "proof_calls",
+   "siphash::prefix_same",
+   "siphash::streaming",
+   true
+  ],
+  [
+   "siphash",
+   "proof_calls",
+   "siphash::step",
+   "siphash::eight",
+   true
+  ],
+  [
+   "siphash",
+   "proof_calls",
+   "siphash::suffix_same",
+   "siphash::streaming",
+   true
+  ],
+  [
+   "siphash",
+   "proof_calls",
+   "siphash::suffix_same",
+   "siphash::suffix_same",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::byte0",
+   "std::base64::push_bytes",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::byte1",
+   "std::base64::push_bytes",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::byte2",
+   "std::base64::push_bytes",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::char_of",
+   "std::base64::push_group",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::char_of",
+   "std::base64::push_one",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::char_of",
+   "std::base64::push_two",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::decode",
+   "std::base64::round",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::encode",
+   "std::base64::round",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field0",
+   "std::base64::push_group",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field0",
+   "std::base64::push_one",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field0",
+   "std::base64::push_two",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field1",
+   "std::base64::push_group",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field1",
+   "std::base64::push_one",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field1",
+   "std::base64::push_two",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field2",
+   "std::base64::push_group",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field2",
+   "std::base64::push_two",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::field3",
+   "std::base64::push_group",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::is_valid",
+   "std::base64::decode",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::push_bytes",
+   "std::base64::decode",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::push_group",
+   "std::base64::encode",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::push_one",
+   "std::base64::encode",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::push_two",
+   "std::base64::encode",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::value",
+   "std::base64::is_valid",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::base64::value",
+   "std::base64::push_bytes",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::bytes::find",
+   "std::str::find",
+   false
+  ],
+  [
+   "std",
+   "calls",
+   "std::bytes::push_u64",
+   "std::bytes::push_i64",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::BTreeMap::get",
+   "std::intern::Interner::get",
+   false
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::BTreeMap::get",
+   "std::intern::Interner::intern",
+   false
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::BTreeMap::insert",
+   "std::intern::Interner::intern",
+   false
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::BTreeMap::new",
+   "std::intern::Interner::new",
+   false
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::locate",
+   "std::collections::BTreeMap::contains_key",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::locate",
+   "std::collections::BTreeMap::get",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::locate",
+   "std::collections::BTreeMap::insert",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::locate",
+   "std::collections::BTreeMap::remove",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::locate",
+   "std::collections::BTreeSet::contains",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::locate",
+   "std::collections::BTreeSet::insert",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::locate",
+   "std::collections::BTreeSet::remove",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::shift_in",
+   "std::collections::BTreeMap::insert",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::shift_in",
+   "std::collections::BTreeSet::insert",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::shift_in",
+   "std::collections::shift_in",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::shift_out",
+   "std::collections::BTreeMap::remove",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::shift_out",
+   "std::collections::BTreeSet::remove",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::collections::shift_out",
+   "std::collections::shift_out",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::crc32::bit_step",
+   "std::crc32::byte_step",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::crc32::byte_step",
+   "std::crc32::table",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::crc32::table",
+   "std::crc32::update",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::crc32::table_step",
+   "std::crc32::update_with",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::crc32::update",
+   "std::crc32::checksum",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::crc32::update_with",
+   "std::crc32::update",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::Doc::raw_is",
+   "std::json::Doc::member",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::add",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::close",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::digits",
+   "std::json::number_end",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::done",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::hex_value",
+   "std::json::unit_at",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::is_digit",
+   "std::json::digits",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::is_digit",
+   "std::json::number_end",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::is_digit",
+   "std::json::scalar_end",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::is_hex",
+   "std::json::string_end",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::literal_end",
+   "std::json::scalar_end",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::number_end",
+   "std::json::scalar_end",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::open_at",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::parse",
+   "std::json::is_json",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::push_hex_digit",
+   "std::json::push_string",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::push_utf8",
+   "std::json::Doc::string_value",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::scalar_end",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::scalar_kind",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::skip_ws",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::string_end",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::string_end",
+   "std::json::scalar_end",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::top_kind",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::unescaped",
+   "std::json::Doc::string_value",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::json::unit_at",
+   "std::json::Doc::string_value",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::hex_of",
+   "std::num::scan_hex",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::parse_i64_bytes",
+   "std::json::Doc::i64_value",
+   false
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::parse_i64_bytes",
+   "std::num::parse_i64",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::parse_u64_bytes",
+   "std::num::parse_u64",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::parse_u64_hex_bytes",
+   "std::num::parse_u64_hex",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::push_u64",
+   "std::num::push_i64",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::push_u64",
+   "std::num::push_u64",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::push_u64_hex",
+   "std::num::push_u64_hex",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::scan_dec",
+   "std::num::parse_i64_bytes",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::scan_dec",
+   "std::num::parse_u64_bytes",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::num::scan_hex",
+   "std::num::parse_u64_hex_bytes",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::add",
+   "std::sha256::compress",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::big_sigma0",
+   "std::sha256::temp2",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::big_sigma1",
+   "std::sha256::temp1",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::choose",
+   "std::sha256::temp1",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::compress",
+   "std::sha256::digest",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::constants",
+   "std::sha256::digest",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::initial",
+   "std::sha256::digest",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::join",
+   "std::sha256::load",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::load",
+   "std::sha256::compress",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::majority",
+   "std::sha256::temp2",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::next_word",
+   "std::sha256::compress",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::output",
+   "std::sha256::digest",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::pad",
+   "std::sha256::digest",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::small_sigma0",
+   "std::sha256::next_word",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::small_sigma1",
+   "std::sha256::next_word",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::step",
+   "std::sha256::compress",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::temp1",
+   "std::sha256::step",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::sha256::temp2",
+   "std::sha256::step",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::str::ascii_space",
+   "std::str::trim_ascii_end",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::str::ascii_space",
+   "std::str::trim_ascii_start",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::str::ends_with",
+   "std::str::strip_suffix",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::str::starts_with",
+   "std::str::strip_prefix",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::utf8::valid_up_to",
+   "std::utf8::is_valid",
+   true
+  ],
+  [
+   "std",
+   "calls",
+   "std::utf8::width",
+   "std::json::string_end",
+   false
+  ],
+  [
+   "std",
+   "calls",
+   "std::utf8::width",
+   "std::str::decode_utf8",
+   false
+  ],
+  [
+   "std",
+   "calls",
+   "std::utf8::width",
+   "std::utf8::valid_up_to",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::collections::insert_keeps_order",
+   "std::collections::BTreeMap::insert",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::collections::insert_keeps_order",
+   "std::collections::BTreeSet::insert",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::collections::remove_keeps_order",
+   "std::collections::BTreeMap::remove",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::collections::remove_keeps_order",
+   "std::collections::BTreeSet::remove",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::crc32::table_lemma",
+   "std::crc32::table_step",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::intern::insert_keeps",
+   "std::intern::Interner::intern",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::json::first",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::json::later",
+   "std::json::parse",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::dec_grows",
+   "std::num::dec_grows",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::dec_grows",
+   "std::num::scan_dec",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::dec_nonneg",
+   "std::num::dec_grows",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::dec_nonneg",
+   "std::num::dec_nonneg",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::dec_reads",
+   "std::num::dec_reads",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::dec_reads",
+   "std::num::u64_round_trip",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::hex_grows",
+   "std::num::hex_grows",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::hex_grows",
+   "std::num::scan_hex",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::hex_nonneg",
+   "std::num::hex_grows",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::hex_nonneg",
+   "std::num::hex_nonneg",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::hex_reads",
+   "std::num::hex_reads",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::num::hex_reads",
+   "std::num::u64_hex_round_trip",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::utf8::parse_goes_on",
+   "std::utf8::is_valid",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::utf8::parse_goes_on",
+   "std::utf8::parse_goes_on",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::utf8::parses_extend",
+   "std::utf8::parses_extend",
+   true
+  ],
+  [
+   "std",
+   "proof_calls",
+   "std::utf8::parses_extend",
+   "std::utf8::valid_up_to",
+   true
+  ]
+ ],
+ "checks": {
+  "hex": [
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 0
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 1
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 2
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 3
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 4
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 5
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 6
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 7
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 8
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hex::push_debug_char"
+    ],
+    "leaf": "hex::push_debug_char",
+    "site": 9
+   }
+  ],
+  "hmac": [
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hmac::key_hash"
+    ],
+    "leaf": "hmac::key_hash",
+    "site": 1
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "hmac::key_hash"
+    ],
+    "leaf": "hmac::key_hash",
+    "site": 3
+   }
+  ],
+  "percent_encoding": [
+   {
+    "above_encoded": [],
+    "encoded": [
+     "percent_encoding::complement"
+    ],
+    "leaf": "percent_encoding::complement",
+    "site": 0
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "percent_encoding::union"
+    ],
+    "leaf": "percent_encoding::union",
+    "site": 0
+   }
+  ],
+  "semver": [
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 2
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 3
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 4
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 7
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 8
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 9
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 10
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 11
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 14
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "semver::char_at"
+    ],
+    "leaf": "semver::char_at",
+    "site": 15
+   }
+  ],
+  "siphash": [],
+  "std": [
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::parse_u64"
+    ],
+    "leaf": "bytes::parse_u64",
+    "site": 4
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::parse_u64"
+    ],
+    "leaf": "bytes::parse_u64",
+    "site": 12
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::parse_u64"
+    ],
+    "leaf": "bytes::parse_u64",
+    "site": 13
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::push_u64"
+    ],
+    "leaf": "bytes::push_u64",
+    "site": 0
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::push_u64"
+    ],
+    "leaf": "bytes::push_u64",
+    "site": 1
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::push_u64"
+    ],
+    "leaf": "bytes::push_u64",
+    "site": 3
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::push_u64"
+    ],
+    "leaf": "bytes::push_u64",
+    "site": 4
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::push_u64"
+    ],
+    "leaf": "bytes::push_u64",
+    "site": 11
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::push_u64"
+    ],
+    "leaf": "bytes::push_u64",
+    "site": 12
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "bytes::push_u64"
+    ],
+    "leaf": "bytes::push_u64",
+    "site": 13
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "collections::locate"
+    ],
+    "leaf": "collections::locate",
+    "site": 5
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::close"
+    ],
+    "leaf": "json::close",
+    "site": 0
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::close"
+    ],
+    "leaf": "json::close",
+    "site": 7
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::hex_value"
+    ],
+    "leaf": "json::hex_value",
+    "site": 2
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::hex_value"
+    ],
+    "leaf": "json::hex_value",
+    "site": 3
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::hex_value"
+    ],
+    "leaf": "json::hex_value",
+    "site": 4
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::hex_value"
+    ],
+    "leaf": "json::hex_value",
+    "site": 7
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::hex_value"
+    ],
+    "leaf": "json::hex_value",
+    "site": 8
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::hex_value"
+    ],
+    "leaf": "json::hex_value",
+    "site": 10
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::hex_value"
+    ],
+    "leaf": "json::hex_value",
+    "site": 11
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "json::hex_value"
+    ],
+    "leaf": "json::hex_value",
+    "site": 14
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "sha256::output"
+    ],
+    "leaf": "sha256::output",
+    "site": 0
+   },
+   {
+    "above_encoded": [],
+    "encoded": [
+     "slice::binary_search"
+    ],
+    "leaf": "slice::binary_search",
+    "site": 5
+   }
+  ]
+ },
+ "cpu_s": 46.1,
+ "defs": [
+  {
+   "kind": "fn",
+   "path": "std::base64::byte0",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::byte1",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::byte2",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::char_of",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::decode",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::encode",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::field0",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::field1",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::field2",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::field3",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::is_valid",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::push_bytes",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::push_group",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::push_one",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::push_two",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::round",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::base64::value",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::bytes::eq",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::bytes::extend",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::bytes::find",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::bytes::parse_u64",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::bytes::push_i64",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::bytes::push_u64",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::bytes::starts_with",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::contains_key",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::get",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::insert",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::into_keys",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::into_values",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::len",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::new",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::remove",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeMap::value_at",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeSet::contains",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeSet::insert",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeSet::into_keys",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeSet::len",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeSet::new",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::BTreeSet::remove",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::collections::insert_keeps_order",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::locate",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::collections::remove_keeps_order",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::shift_in",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::collections::shift_out",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::crc32::bit_step",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::crc32::byte_step",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::crc32::checksum",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::crc32::table",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::crc32::table_lemma",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::crc32::table_step",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::crc32::update",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::crc32::update_with",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::intern::Interner::get",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::intern::Interner::intern",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::intern::Interner::into_names",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::intern::Interner::len",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::intern::Interner::name_is",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::intern::Interner::new",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::intern::Interner::push_name",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::intern::insert_keeps",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::count",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::element",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::end",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::i64_value",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::kind",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::member",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::next",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::raw_is",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::start",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::Doc::string_value",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::add",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::close",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::digits",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::done",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::json::first",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::hex_value",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::is_digit",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::is_hex",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::is_json",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::json::later",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::literal_end",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::number_end",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::open_at",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::parse",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::push_hex_digit",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::push_string",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::push_utf8",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::scalar_end",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::scalar_kind",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::skip_ws",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::string_end",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::top_kind",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::unescaped",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::json::unit_at",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::num::dec_grows",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::num::dec_nonneg",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::num::dec_reads",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::num::hex_grows",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::num::hex_nonneg",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::hex_of",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::num::hex_reads",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::parse_i64",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::parse_i64_bytes",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::parse_u64",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::parse_u64_bytes",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::parse_u64_hex",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::parse_u64_hex_bytes",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::push_i64",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::push_u64",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::push_u64_hex",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::scan_dec",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::num::scan_hex",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::num::u64_hex_round_trip",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::num::u64_round_trip",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::add",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::big_sigma0",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::big_sigma1",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::choose",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::compress",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::constants",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::digest",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::initial",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::join",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::load",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::majority",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::next_word",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::output",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::pad",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::small_sigma0",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::small_sigma1",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::step",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::temp1",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::sha256::temp2",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::slice::binary_search",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::slice::sort_indices",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::slice::sorted_is_perm",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::ascii_space",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::decode_utf8",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::ends_with",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::find",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::starts_with",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::strip_prefix",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::strip_suffix",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::trim_ascii_end",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::str::trim_ascii_start",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::utf8::is_valid",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::utf8::parse_goes_on",
+   "program": "std"
+  },
+  {
+   "kind": "proof fn",
+   "path": "std::utf8::parses_extend",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::utf8::valid_up_to",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "std::utf8::width",
+   "program": "std"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::debug",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::decode",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::decode_to_slice",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::encode",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::encode_to_slice",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::encode_to_string",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::encode_upper",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::hex_char",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::hex_digit",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::message",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::push_debug_char",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::round_trip",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::val",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hex::value",
+   "program": "hex"
+  },
+  {
+   "kind": "fn",
+   "path": "hmac::equal_upto",
+   "program": "hmac"
+  },
+  {
+   "kind": "fn",
+   "path": "hmac::key_block",
+   "program": "hmac"
+  },
+  {
+   "kind": "fn",
+   "path": "hmac::key_hash",
+   "program": "hmac"
+  },
+  {
+   "kind": "fn",
+   "path": "hmac::mac",
+   "program": "hmac"
+  },
+  {
+   "kind": "fn",
+   "path": "hmac::pad_input",
+   "program": "hmac"
+  },
+  {
+   "kind": "fn",
+   "path": "hmac::verify_slice",
+   "program": "hmac"
+  },
+  {
+   "kind": "fn",
+   "path": "hmac::verify_truncated_left",
+   "program": "hmac"
+  },
+  {
+   "kind": "fn",
+   "path": "hmac::xor",
+   "program": "hmac"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::add",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::complement",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::contains",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "proof fn",
+   "path": "percent_encoding::elen_le",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "proof fn",
+   "path": "percent_encoding::elen_step",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::percent_decode",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::percent_encode",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "proof fn",
+   "path": "percent_encoding::placed_encoded",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::push_encoded",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::remove",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::round_trip",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "proof fn",
+   "path": "percent_encoding::rt_all",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "proof fn",
+   "path": "percent_encoding::rt_byte",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "proof fn",
+   "path": "percent_encoding::rt_pos",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "proof fn",
+   "path": "percent_encoding::rt_step",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::should_percent_encode",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "percent_encoding::union",
+   "program": "percent_encoding"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::append",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::bytes_eq",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::char_at",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::cmp",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::cmp_precedence",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::comparator_at",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::comparator_matches",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::compare_build",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::compare_build_ident",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::compare_bytes",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::compare_ident",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::compare_pre",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::copy",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::dot",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::idcmp_anti",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::identifier",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::is_numeric",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::lex_anti",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::lex_refl",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::matches_caret",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::matches_exact",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::matches_greater",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::matches_less",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::matches_op",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::matches_tilde",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::message",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::numeric",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::parse_build",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::parse_comparator",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::parse_prerelease",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::parse_req",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::parse_version",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::pcmp_anti",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::pcmp_refl",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::pre_is_compatible",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::pre_order_anti",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::pre_order_refl",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::precedence_anti",
+   "program": "semver"
+  },
+  {
+   "kind": "proof fn",
+   "path": "semver::precedence_refl",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::print_comparator",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::print_req",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::print_version",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::push_position",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::push_quoted",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::push_text",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::push_utf8",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::req_matches",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::segment_end",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::skip_spaces",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::skip_zeros",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "semver::wildcard_at",
+   "program": "semver"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::absorb_word",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::compress_c",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::compress_d",
+   "program": "siphash"
+  },
+  {
+   "kind": "proof fn",
+   "path": "siphash::eight",
+   "program": "siphash"
+  },
+  {
+   "kind": "proof fn",
+   "path": "siphash::fill",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::finish",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::finish128",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::hash",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::hash128",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::key",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::load_word",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::new128_with_key",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::new128_with_keys",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::new_with_key",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::new_with_keys",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::place_byte",
+   "program": "siphash"
+  },
+  {
+   "kind": "proof fn",
+   "path": "siphash::prefix_same",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::round",
+   "program": "siphash"
+  },
+  {
+   "kind": "proof fn",
+   "path": "siphash::step",
+   "program": "siphash"
+  },
+  {
+   "kind": "proof fn",
+   "path": "siphash::streaming",
+   "program": "siphash"
+  },
+  {
+   "kind": "proof fn",
+   "path": "siphash::suffix_same",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::write",
+   "program": "siphash"
+  },
+  {
+   "kind": "fn",
+   "path": "siphash::write_byte",
+   "program": "siphash"
+  }
+ ],
+ "lang_bmb": "28297bfdc4856eb95c1a95379d2bb5ceff6f0857",
+ "nodes": [
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::base64::byte0",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 117160,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::base64::byte1",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 158163,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::base64::byte2",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 157993,
+   "status": "verified"
+  },
+  {
+   "body": 11,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 4,
+   "path": "std::base64::char_of",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 58357,
+   "status": "verified"
+  },
+  {
+   "body": 24,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 26,
+   "path": "std::base64::decode",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 500685,
+   "status": "verified"
+  },
+  {
+   "body": 13,
+   "contract": 2,
+   "depth": 2,
+   "obligations": 33,
+   "path": "std::base64::encode",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 1166840,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::base64::field0",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 1534,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::base64::field1",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4478,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::base64::field2",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4478,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::base64::field3",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 1455,
+   "status": "verified"
+  },
+  {
+   "body": 34,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 29,
+   "path": "std::base64::is_valid",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 280450,
+   "status": "verified"
+  },
+  {
+   "body": 11,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 18,
+   "path": "std::base64::push_bytes",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 173037,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 21,
+   "path": "std::base64::push_group",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 1010888,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 11,
+   "path": "std::base64::push_one",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 468345,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 16,
+   "path": "std::base64::push_two",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 851408,
+   "status": "verified"
+  },
+  {
+   "body": 2,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 2,
+   "path": "std::base64::round",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 10785,
+   "status": "verified"
+  },
+  {
+   "body": 15,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 4,
+   "path": "std::base64::value",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 8666,
+   "status": "verified"
+  },
+  {
+   "body": 14,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 11,
+   "path": "std::bytes::eq",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 40841,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 14,
+   "path": "std::bytes::extend",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 51052,
+   "status": "verified"
+  },
+  {
+   "body": 28,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 28,
+   "path": "std::bytes::find",
+   "program": "std",
+   "proof": 5,
+   "rlimit": 132005,
+   "status": "verified"
+  },
+  {
+   "body": 26,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 9,
+   "path": "std::bytes::parse_u64",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 58813,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 6,
+   "path": "std::bytes::push_i64",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 10470,
+   "status": "verified"
+  },
+  {
+   "body": 19,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 23,
+   "path": "std::bytes::push_u64",
+   "program": "std",
+   "proof": 4,
+   "rlimit": 91030,
+   "status": "verified"
+  },
+  {
+   "body": 14,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 11,
+   "path": "std::bytes::starts_with",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 46013,
+   "status": "verified"
+  },
+  {
+   "body": 2,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 3,
+   "path": "std::collections::BTreeMap::contains_key",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 21301,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 6,
+   "path": "std::collections::BTreeMap::get",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 60497,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 15,
+   "path": "std::collections::BTreeMap::insert",
+   "program": "std",
+   "proof": 5,
+   "rlimit": 399537,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::collections::BTreeMap::into_keys",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 10778,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::collections::BTreeMap::into_values",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 3548,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::collections::BTreeMap::len",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 2744,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::collections::BTreeMap::new",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4966,
+   "status": "verified"
+  },
+  {
+   "body": 11,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 10,
+   "path": "std::collections::BTreeMap::remove",
+   "program": "std",
+   "proof": 4,
+   "rlimit": 208391,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::collections::BTreeMap::value_at",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 7616,
+   "status": "verified"
+  },
+  {
+   "body": 2,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 3,
+   "path": "std::collections::BTreeSet::contains",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 18208,
+   "status": "verified"
+  },
+  {
+   "body": 8,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 9,
+   "path": "std::collections::BTreeSet::insert",
+   "program": "std",
+   "proof": 4,
+   "rlimit": 176113,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::collections::BTreeSet::into_keys",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 9274,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::collections::BTreeSet::len",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 1978,
+   "status": "verified"
+  },
+  {
+   "body": 2,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::collections::BTreeSet::new",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4562,
+   "status": "verified"
+  },
+  {
+   "body": 8,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 9,
+   "path": "std::collections::BTreeSet::remove",
+   "program": "std",
+   "proof": 4,
+   "rlimit": 139634,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 18,
+   "path": "std::collections::locate",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 156215,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 3,
+   "depth": 0,
+   "obligations": 9,
+   "path": "std::collections::shift_in",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 34649,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 3,
+   "depth": 0,
+   "obligations": 14,
+   "path": "std::collections::shift_out",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 49285,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::crc32::bit_step",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 1843,
+   "status": "verified"
+  },
+  {
+   "body": 9,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 1,
+   "path": "std::crc32::byte_step",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 3172,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 4,
+   "obligations": 1,
+   "path": "std::crc32::checksum",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 2632,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 9,
+   "path": "std::crc32::table",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 24553,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::crc32::table_step",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 6546,
+   "status": "verified"
+  },
+  {
+   "body": 2,
+   "contract": 1,
+   "depth": 3,
+   "obligations": 2,
+   "path": "std::crc32::update",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 591,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 9,
+   "path": "std::crc32::update_with",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 46489,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::intern::Interner::get",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 22982,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 6,
+   "path": "std::intern::Interner::intern",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 363367,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::intern::Interner::len",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 1925,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::intern::Interner::name_is",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 430,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::intern::Interner::new",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 8850,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::intern::Interner::push_name",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 4186,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::json::Doc::count",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 563,
+   "status": "verified"
+  },
+  {
+   "body": 15,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 15,
+   "path": "std::json::Doc::element",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 73195,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::json::Doc::end",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 6818,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 4,
+   "path": "std::json::Doc::i64_value",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 9858,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::json::Doc::kind",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 317,
+   "status": "verified"
+  },
+  {
+   "body": 13,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 19,
+   "path": "std::json::Doc::member",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 90180,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::json::Doc::next",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 6774,
+   "status": "verified"
+  },
+  {
+   "body": 15,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 18,
+   "path": "std::json::Doc::raw_is",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 94756,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::json::Doc::start",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 6818,
+   "status": "verified"
+  },
+  {
+   "body": 29,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 39,
+   "path": "std::json::Doc::string_value",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 383184,
+   "status": "verified"
+  },
+  {
+   "body": 2,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 3,
+   "path": "std::json::add",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 253049,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 5,
+   "path": "std::json::close",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 102838,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 8,
+   "path": "std::json::digits",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 9051,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "std::json::done",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 30919,
+   "status": "verified"
+  },
+  {
+   "body": 9,
+   "contract": 0,
+   "depth": 0,
+   "obligations": 5,
+   "path": "std::json::hex_value",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 2913,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 1,
+   "depth": 5,
+   "obligations": 1,
+   "path": "std::json::is_json",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 184,
+   "status": "verified"
+  },
+  {
+   "body": 10,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 33,
+   "path": "std::json::literal_end",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 71789,
+   "status": "verified"
+  },
+  {
+   "body": 31,
+   "contract": 2,
+   "depth": 2,
+   "obligations": 22,
+   "path": "std::json::number_end",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 113292,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 3,
+   "path": "std::json::open_at",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 203894,
+   "status": "verified"
+  },
+  {
+   "body": 81,
+   "contract": 2,
+   "depth": 4,
+   "obligations": 45,
+   "path": "std::json::parse",
+   "program": "std",
+   "proof": 11,
+   "rlimit": 314558,
+   "status": "verified"
+  },
+  {
+   "body": 39,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::json::push_hex_digit",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 19893,
+   "status": "verified"
+  },
+  {
+   "body": 34,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 15,
+   "path": "std::json::push_string",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 902629,
+   "status": "verified"
+  },
+  {
+   "body": 15,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 44,
+   "path": "std::json::push_utf8",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 47971,
+   "status": "verified"
+  },
+  {
+   "body": 8,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 5,
+   "path": "std::json::scalar_end",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 9168,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 11,
+   "path": "std::json::skip_ws",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 12013,
+   "status": "verified"
+  },
+  {
+   "body": 34,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 32,
+   "path": "std::json::string_end",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 119874,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 3,
+   "path": "std::json::top_kind",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 18711,
+   "status": "verified"
+  },
+  {
+   "body": 11,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 18,
+   "path": "std::json::unit_at",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 47661,
+   "status": "verified"
+  },
+  {
+   "body": 9,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 4,
+   "path": "std::num::hex_of",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 8314,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 1,
+   "path": "std::num::parse_i64",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 2838,
+   "status": "verified"
+  },
+  {
+   "body": 10,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 9,
+   "path": "std::num::parse_i64_bytes",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 29737,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 1,
+   "path": "std::num::parse_u64",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 2409,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 3,
+   "path": "std::num::parse_u64_bytes",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 8509,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 3,
+   "obligations": 1,
+   "path": "std::num::parse_u64_hex",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 2409,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 3,
+   "path": "std::num::parse_u64_hex_bytes",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 8509,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 7,
+   "path": "std::num::push_i64",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 90117,
+   "status": "verified"
+  },
+  {
+   "body": 8,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 9,
+   "path": "std::num::push_u64",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 225317,
+   "status": "verified"
+  },
+  {
+   "body": 13,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 10,
+   "path": "std::num::push_u64_hex",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 225080,
+   "status": "verified"
+  },
+  {
+   "body": 27,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 11,
+   "path": "std::num::scan_dec",
+   "program": "std",
+   "proof": 6,
+   "rlimit": 158833,
+   "status": "verified"
+  },
+  {
+   "body": 26,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 10,
+   "path": "std::num::scan_hex",
+   "program": "std",
+   "proof": 6,
+   "rlimit": 237181,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::add",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 38853,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::big_sigma0",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4573,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::big_sigma1",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4573,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::choose",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 2833,
+   "status": "verified"
+  },
+  {
+   "body": 17,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 38,
+   "path": "std::sha256::compress",
+   "program": "std",
+   "proof": 4,
+   "rlimit": 1141700,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::constants",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 50909,
+   "status": "verified"
+  },
+  {
+   "body": 9,
+   "contract": 2,
+   "depth": 4,
+   "obligations": 19,
+   "path": "std::sha256::digest",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 349723,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::initial",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 3385,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::join",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 3827,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 8,
+   "path": "std::sha256::load",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 37884,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::majority",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4202,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 1,
+   "path": "std::sha256::next_word",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 9759,
+   "status": "verified"
+  },
+  {
+   "body": 34,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 65,
+   "path": "std::sha256::output",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 93986,
+   "status": "verified"
+  },
+  {
+   "body": 22,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 38,
+   "path": "std::sha256::pad",
+   "program": "std",
+   "proof": 12,
+   "rlimit": 411572,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::small_sigma0",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4254,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::sha256::small_sigma1",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 4254,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 1,
+   "path": "std::sha256::step",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 46471,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 1,
+   "path": "std::sha256::temp1",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 13284,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 1,
+   "path": "std::sha256::temp2",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 10375,
+   "status": "verified"
+  },
+  {
+   "body": 14,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 12,
+   "path": "std::slice::binary_search",
+   "program": "std",
+   "proof": 2,
+   "rlimit": 111596,
+   "status": "verified"
+  },
+  {
+   "body": 16,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 38,
+   "path": "std::slice::sort_indices",
+   "program": "std",
+   "proof": 5,
+   "rlimit": 425456,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::str::ascii_space",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 1700,
+   "status": "verified"
+  },
+  {
+   "body": 21,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 39,
+   "path": "std::str::decode_utf8",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 459946,
+   "status": "verified"
+  },
+  {
+   "body": 13,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 13,
+   "path": "std::str::ends_with",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 39901,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "std::str::find",
+   "program": "std",
+   "proof": 0,
+   "rlimit": 3495,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 9,
+   "path": "std::str::starts_with",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 31225,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 2,
+   "path": "std::str::strip_prefix",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 15747,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 3,
+   "path": "std::str::strip_suffix",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 21710,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 7,
+   "path": "std::str::trim_ascii_end",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 30693,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 6,
+   "path": "std::str::trim_ascii_start",
+   "program": "std",
+   "proof": 3,
+   "rlimit": 32207,
+   "status": "verified"
+  },
+  {
+   "body": 2,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 4,
+   "path": "std::utf8::is_valid",
+   "program": "std",
+   "proof": 5,
+   "rlimit": 14881,
+   "status": "verified"
+  },
+  {
+   "body": 10,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 9,
+   "path": "std::utf8::valid_up_to",
+   "program": "std",
+   "proof": 6,
+   "rlimit": 55038,
+   "status": "verified"
+  },
+  {
+   "body": 50,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 25,
+   "path": "std::utf8::width",
+   "program": "std",
+   "proof": 1,
+   "rlimit": 60999,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 26,
+   "path": "hex::decode",
+   "program": "hex",
+   "proof": 3,
+   "rlimit": 225211,
+   "status": "verified"
+  },
+  {
+   "body": 13,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 25,
+   "path": "hex::decode_to_slice",
+   "program": "hex",
+   "proof": 3,
+   "rlimit": 235845,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 4,
+   "path": "hex::encode",
+   "program": "hex",
+   "proof": 0,
+   "rlimit": 2037,
+   "status": "verified"
+  },
+  {
+   "body": 10,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 17,
+   "path": "hex::encode_to_slice",
+   "program": "hex",
+   "proof": 2,
+   "rlimit": 81345,
+   "status": "verified"
+  },
+  {
+   "body": 8,
+   "contract": 2,
+   "depth": 2,
+   "obligations": 18,
+   "path": "hex::encode_to_string",
+   "program": "hex",
+   "proof": 2,
+   "rlimit": 1132495,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 4,
+   "path": "hex::encode_upper",
+   "program": "hex",
+   "proof": 0,
+   "rlimit": 2037,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 5,
+   "path": "hex::hex_char",
+   "program": "hex",
+   "proof": 1,
+   "rlimit": 58307,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 3,
+   "path": "hex::hex_digit",
+   "program": "hex",
+   "proof": 1,
+   "rlimit": 35469,
+   "status": "verified"
+  },
+  {
+   "body": 24,
+   "contract": 0,
+   "depth": 0,
+   "obligations": 1,
+   "path": "hex::push_debug_char",
+   "program": "hex",
+   "proof": 0,
+   "rlimit": 1551,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 2,
+   "depth": 4,
+   "obligations": 2,
+   "path": "hex::round_trip",
+   "program": "hex",
+   "proof": 7,
+   "rlimit": 16190,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 1,
+   "path": "hex::val",
+   "program": "hex",
+   "proof": 1,
+   "rlimit": 8290,
+   "status": "verified"
+  },
+  {
+   "body": 9,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 6,
+   "path": "hex::value",
+   "program": "hex",
+   "proof": 1,
+   "rlimit": 6809,
+   "status": "verified"
+  },
+  {
+   "body": 8,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 14,
+   "path": "hmac::equal_upto",
+   "program": "hmac",
+   "proof": 4,
+   "rlimit": 50226,
+   "status": "verified"
+  },
+  {
+   "body": 14,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 19,
+   "path": "hmac::key_block",
+   "program": "hmac",
+   "proof": 3,
+   "rlimit": 192489,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "hmac::key_hash",
+   "program": "hmac",
+   "proof": 0,
+   "rlimit": 732,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 7,
+   "path": "hmac::mac",
+   "program": "hmac",
+   "proof": 2,
+   "rlimit": 39600,
+   "status": "verified"
+  },
+  {
+   "body": 11,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 23,
+   "path": "hmac::pad_input",
+   "program": "hmac",
+   "proof": 3,
+   "rlimit": 185122,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 3,
+   "path": "hmac::verify_slice",
+   "program": "hmac",
+   "proof": 1,
+   "rlimit": 3192,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 3,
+   "path": "hmac::verify_truncated_left",
+   "program": "hmac",
+   "proof": 1,
+   "rlimit": 3769,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "hmac::xor",
+   "program": "hmac",
+   "proof": 1,
+   "rlimit": 563,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "percent_encoding::add",
+   "program": "percent_encoding",
+   "proof": 1,
+   "rlimit": 1265,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 9,
+   "path": "percent_encoding::complement",
+   "program": "percent_encoding",
+   "proof": 2,
+   "rlimit": 9925,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "percent_encoding::contains",
+   "program": "percent_encoding",
+   "proof": 1,
+   "rlimit": 416,
+   "status": "verified"
+  },
+  {
+   "body": 22,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 22,
+   "path": "percent_encoding::percent_decode",
+   "program": "percent_encoding",
+   "proof": 3,
+   "rlimit": 340075,
+   "status": "verified"
+  },
+  {
+   "body": 8,
+   "contract": 2,
+   "depth": 2,
+   "obligations": 30,
+   "path": "percent_encoding::percent_encode",
+   "program": "percent_encoding",
+   "proof": 8,
+   "rlimit": 310492,
+   "status": "verified"
+  },
+  {
+   "body": 10,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 11,
+   "path": "percent_encoding::push_encoded",
+   "program": "percent_encoding",
+   "proof": 1,
+   "rlimit": 144238,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "percent_encoding::remove",
+   "program": "percent_encoding",
+   "proof": 1,
+   "rlimit": 1299,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 26,
+   "path": "percent_encoding::round_trip",
+   "program": "percent_encoding",
+   "proof": 16,
+   "rlimit": 841037,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "percent_encoding::should_percent_encode",
+   "program": "percent_encoding",
+   "proof": 1,
+   "rlimit": 519,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 10,
+   "path": "percent_encoding::union",
+   "program": "percent_encoding",
+   "proof": 2,
+   "rlimit": 11549,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 8,
+   "path": "semver::append",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 8429,
+   "status": "verified"
+  },
+  {
+   "body": 10,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 13,
+   "path": "semver::bytes_eq",
+   "program": "semver",
+   "proof": 2,
+   "rlimit": 25579,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 16,
+   "path": "semver::char_at",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 26425,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 1,
+   "depth": 4,
+   "obligations": 1,
+   "path": "semver::cmp",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 10625,
+   "status": "verified"
+  },
+  {
+   "body": 21,
+   "contract": 1,
+   "depth": 3,
+   "obligations": 1,
+   "path": "semver::cmp_precedence",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 9757,
+   "status": "verified"
+  },
+  {
+   "body": 89,
+   "contract": 2,
+   "depth": 2,
+   "obligations": 53,
+   "path": "semver::comparator_at",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 460602,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 5,
+   "obligations": 1,
+   "path": "semver::comparator_matches",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 18078,
+   "status": "verified"
+  },
+  {
+   "body": 30,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 19,
+   "path": "semver::compare_build",
+   "program": "semver",
+   "proof": 3,
+   "rlimit": 135355,
+   "status": "verified"
+  },
+  {
+   "body": 28,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 25,
+   "path": "semver::compare_build_ident",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 65276,
+   "status": "verified"
+  },
+  {
+   "body": 20,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 22,
+   "path": "semver::compare_bytes",
+   "program": "semver",
+   "proof": 3,
+   "rlimit": 96277,
+   "status": "verified"
+  },
+  {
+   "body": 17,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 17,
+   "path": "semver::compare_ident",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 26734,
+   "status": "verified"
+  },
+  {
+   "body": 30,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 19,
+   "path": "semver::compare_pre",
+   "program": "semver",
+   "proof": 3,
+   "rlimit": 122144,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 8,
+   "path": "semver::copy",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 12274,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 4,
+   "path": "semver::dot",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 5087,
+   "status": "verified"
+  },
+  {
+   "body": 49,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 20,
+   "path": "semver::identifier",
+   "program": "semver",
+   "proof": 2,
+   "rlimit": 69301,
+   "status": "verified"
+  },
+  {
+   "body": 9,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 12,
+   "path": "semver::is_numeric",
+   "program": "semver",
+   "proof": 3,
+   "rlimit": 31852,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 1,
+   "depth": 3,
+   "obligations": 7,
+   "path": "semver::matches_caret",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 52619,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 4,
+   "path": "semver::matches_exact",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 33723,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 1,
+   "depth": 3,
+   "obligations": 2,
+   "path": "semver::matches_greater",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 15127,
+   "status": "verified"
+  },
+  {
+   "body": 7,
+   "contract": 1,
+   "depth": 3,
+   "obligations": 2,
+   "path": "semver::matches_less",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 15139,
+   "status": "verified"
+  },
+  {
+   "body": 10,
+   "contract": 1,
+   "depth": 4,
+   "obligations": 1,
+   "path": "semver::matches_op",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 28518,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 1,
+   "depth": 3,
+   "obligations": 4,
+   "path": "semver::matches_tilde",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 27046,
+   "status": "verified"
+  },
+  {
+   "body": 21,
+   "contract": 2,
+   "depth": 1,
+   "obligations": 26,
+   "path": "semver::numeric",
+   "program": "semver",
+   "proof": 3,
+   "rlimit": 164189,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 0,
+   "depth": 1,
+   "obligations": 3,
+   "path": "semver::parse_build",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 544,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 0,
+   "depth": 3,
+   "obligations": 3,
+   "path": "semver::parse_comparator",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 509,
+   "status": "verified"
+  },
+  {
+   "body": 5,
+   "contract": 0,
+   "depth": 1,
+   "obligations": 3,
+   "path": "semver::parse_prerelease",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 544,
+   "status": "verified"
+  },
+  {
+   "body": 21,
+   "contract": 0,
+   "depth": 3,
+   "obligations": 22,
+   "path": "semver::parse_req",
+   "program": "semver",
+   "proof": 2,
+   "rlimit": 43320,
+   "status": "verified"
+  },
+  {
+   "body": 34,
+   "contract": 0,
+   "depth": 2,
+   "obligations": 20,
+   "path": "semver::parse_version",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 91493,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "semver::pre_is_compatible",
+   "program": "semver",
+   "proof": 1,
+   "rlimit": 5818,
+   "status": "verified"
+  },
+  {
+   "body": 13,
+   "contract": 0,
+   "depth": 2,
+   "obligations": 5,
+   "path": "semver::print_req",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 7836,
+   "status": "verified"
+  },
+  {
+   "body": 25,
+   "contract": 0,
+   "depth": 2,
+   "obligations": 7,
+   "path": "semver::push_quoted",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 6260,
+   "status": "verified"
+  },
+  {
+   "body": 15,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 43,
+   "path": "semver::push_utf8",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 31665,
+   "status": "verified"
+  },
+  {
+   "body": 17,
+   "contract": 1,
+   "depth": 5,
+   "obligations": 24,
+   "path": "semver::req_matches",
+   "program": "semver",
+   "proof": 3,
+   "rlimit": 332331,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 12,
+   "path": "semver::segment_end",
+   "program": "semver",
+   "proof": 3,
+   "rlimit": 18511,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 9,
+   "path": "semver::skip_spaces",
+   "program": "semver",
+   "proof": 2,
+   "rlimit": 7107,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 12,
+   "path": "semver::skip_zeros",
+   "program": "semver",
+   "proof": 3,
+   "rlimit": 24712,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 4,
+   "path": "semver::wildcard_at",
+   "program": "semver",
+   "proof": 0,
+   "rlimit": 1032,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 2,
+   "obligations": 1,
+   "path": "siphash::absorb_word",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 5660,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 1,
+   "path": "siphash::compress_c",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 298792,
+   "status": "verified"
+  },
+  {
+   "body": 4,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 1,
+   "path": "siphash::compress_d",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 570683,
+   "status": "verified"
+  },
+  {
+   "body": 6,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 2,
+   "path": "siphash::finish",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 107696,
+   "status": "verified"
+  },
+  {
+   "body": 9,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 2,
+   "path": "siphash::finish128",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 266057,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 5,
+   "obligations": 3,
+   "path": "siphash::hash",
+   "program": "siphash",
+   "proof": 0,
+   "rlimit": 45798,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 5,
+   "obligations": 3,
+   "path": "siphash::hash128",
+   "program": "siphash",
+   "proof": 0,
+   "rlimit": 137206,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 18,
+   "path": "siphash::key",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 15828,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 16,
+   "path": "siphash::load_word",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 41176,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 18,
+   "path": "siphash::new128_with_key",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 35600,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "siphash::new128_with_keys",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 4444,
+   "status": "verified"
+  },
+  {
+   "body": 3,
+   "contract": 1,
+   "depth": 1,
+   "obligations": 18,
+   "path": "siphash::new_with_key",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 35884,
+   "status": "verified"
+  },
+  {
+   "body": 1,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 2,
+   "path": "siphash::new_with_keys",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 4476,
+   "status": "verified"
+  },
+  {
+   "body": 18,
+   "contract": 2,
+   "depth": 0,
+   "obligations": 2,
+   "path": "siphash::place_byte",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 25544,
+   "status": "verified"
+  },
+  {
+   "body": 14,
+   "contract": 1,
+   "depth": 0,
+   "obligations": 1,
+   "path": "siphash::round",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 186899,
+   "status": "verified"
+  },
+  {
+   "body": 20,
+   "contract": 2,
+   "depth": 4,
+   "obligations": 40,
+   "path": "siphash::write",
+   "program": "siphash",
+   "proof": 10,
+   "rlimit": 4352716,
+   "status": "verified"
+  },
+  {
+   "body": 12,
+   "contract": 2,
+   "depth": 3,
+   "obligations": 5,
+   "path": "siphash::write_byte",
+   "program": "siphash",
+   "proof": 1,
+   "rlimit": 292580,
+   "status": "verified"
+  }
+ ],
+ "port_laws": {
+  "cache::one_reading": 0,
+  "cache::one_text": 0,
+  "incremental::esc_agrees": 4,
+  "incremental::esc_bytes_back": 2,
+  "incremental::esc_grows": 3,
+  "incremental::esc_step": 1,
+  "incremental::escape_never_bad": 0,
+  "incremental::escape_round_trip": 0
+ }
+}

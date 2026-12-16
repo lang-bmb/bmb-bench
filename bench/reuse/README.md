@@ -162,6 +162,36 @@ One run, in series, with `--sample`: `lang-bmb` `28297bfd`, `bmb-packages` `84a4
 
 `vocab.py` asks how much of the vocabulary of predicates (`spec fn`) is written twice across programs. Two predicates of different programs are *of the same form* when the compiler gives them the same `id` (taken from the rows of `across.py`), and *proved the same* when their parameter and result types are the same text and the gate proves a lemma with an empty body, `ensures f(args) == g(args)`, whose `#[uses]` lists both and everything they reach. A confirmed counterexample makes a pair `different`; everything else is `undecided`. The parameters are passed in the order written. A second table takes the packages in the order they entered the repository and gives, for each, how many of its predicates were already there under either rule. `vocab.py pairs` counts without asking the gate; `test_vocab.py` is the self-check.
 
+### Result (`results/vocab-2026-12-15.json`)
+
+One run: `lang-bmb` `28297bfd`, `bmb-packages` `84a4f8c`, Z3 4.15.4; 289 s of probe CPU.
+
+| Pairs of the same signature text across programs | same | different | undecided |
+| --- | ---: | ---: | ---: |
+| without a recursive predicate (502) | 15 | 236 | 251 |
+| with a recursive predicate (28) | 0 | 0 | 28 |
+| all (530) | 15 | 236 | 279 |
+
+Decided pairs are 251 of 530 (47.4%), below the registered line of 70%: **not measured**. What the run gives without a verdict: in the six programs other than the port, 19 of 433 predicates (4.4%) have one of the same meaning in another program (same form 15, proved the same 4 more). The 15 pairs proved the same are small predicates a package wrote again beside the standard library's (`same`, `kept`, `digit`, `digits`, `fits`, `is_hex`, `same_upto`). No lemma was refused by the checker. The saturation table (five points) is in the rows: 0.74 to 2.50 new predicates per executable definition, 0 to 3 predicates of what came before named.
+
 ## Above the leaves
 
 `tree.py` measures what the upper nodes of a contract tree cost. A node is an executable definition with proof obligations; its depth is 0 when it calls no other executable definition of its program, else one more than the deepest it calls (a cycle is one node). Per node it takes the solver resource of the proof and three counts of lines (body, contract, proof text); the rules that split the lines are in the script. One check goes with it: a leaf's body is mutated and, when the leaf is still proved, the program is proved again over a warm cache; a proved upper node that is encoded again would mean its proof read the leaf's body. The same run counts, per `proof fn` and per executable definition, the definitions that call it. The programs are the standard-library unit files and the five packages; the port is not measured. `test_tree.py` is the self-check.
+
+### Result (`results/tree-2026-12-15.json`)
+
+One run: `lang-bmb` `28297bfd`, `bmb-packages` `84a4f8c`, Z3 4.15.4; 46 s of proof CPU. A first run stopped after 89 seconds on a leaf `bmb mutate` does not take, before any result was written; the script was mended and run once.
+
+| Depth | Nodes | Resource per body line (median) | (Contract + proof text) per body line (median) |
+| --- | ---: | ---: | ---: |
+| 0 | 109 | 4,119 | 0.67 |
+| 1 | 51 | 8,249 | 0.45 |
+| 2 | 22 | 4,844 | 0.32 |
+| 3 | 18 | 2,208 | 0.31 |
+| 4 | 7 | 3,883 | 0.44 |
+| 5 | 5 | 18,078 | 0.33 |
+| 1 and above | 103 | 5,657 | 0.33 |
+
+- The registered line (a median of at most 2 above the leaves, at least 30 such nodes) holds: **the tree stands at the depth of this material**, which is shallow (12 nodes at depth 4 or 5). The four upper nodes above 2 include the two round-trip theorems (`percent_encoding::round_trip`: 3 body lines, 16 of proof text).
+- The check: 47 mutants of leaves that left the leaf proved; no proved node above the leaves was encoded again.
+- Laws: 39 `proof fn`, median 1 caller (maximum 3), none called from another program; 224 executable definitions, median 1 (maximum 7), six called from another program. **Laws are not called more than executable definitions on this material.**

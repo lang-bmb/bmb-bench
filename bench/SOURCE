@@ -328,6 +328,8 @@ added: bench/reuse/results/bmb.json
 added: bench/reuse/results/fits-2026-12-15.jsonl
 added: bench/reuse/results/fits-2026-12-15.summary.json
 added: bench/reuse/results/rust.json
+added: bench/reuse/results/tree-2026-12-15.json
+added: bench/reuse/results/vocab-2026-12-15.json
 added: bench/reuse/test_across.py
 added: bench/reuse/test_count.py
 added: bench/reuse/test_fits.py

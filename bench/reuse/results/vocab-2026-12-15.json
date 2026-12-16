@@ -1,0 +1,7530 @@
+{
+ "bmb_packages": "84a4f8cbe54e1d468d5611f99db65930b816e346",
+ "cpu_s": 289.0,
+ "fns": {
+  "hex": 14,
+  "hmac": 8,
+  "percent_encoding": 10,
+  "port": 3344,
+  "semver": 42,
+  "siphash": 17
+ },
+ "lang_bmb": "28297bfdc4856eb95c1a95379d2bb5ceff6f0857",
+ "names_before": {
+  "hex": [
+   [
+    "hex::debug",
+    "std::num::grew",
+    "std"
+   ],
+   [
+    "hex::debug",
+    "std::num::wrote",
+    "std"
+   ],
+   [
+    "hex::message",
+    "std::num::grew",
+    "std"
+   ],
+   [
+    "hex::message",
+    "std::num::wrote",
+    "std"
+   ],
+   [
+    "hex::push_debug_char",
+    "std::num::grew",
+    "std"
+   ],
+   [
+    "hex::push_debug_char",
+    "std::num::wrote_hex",
+    "std"
+   ]
+  ],
+  "hmac": [
+   [
+    "hmac::is_hmac",
+    "std::sha256::hashed",
+    "std"
+   ],
+   [
+    "hmac::key_block",
+    "std::sha256::hashed",
+    "std"
+   ],
+   [
+    "hmac::key_block_of",
+    "std::sha256::hashed",
+    "std"
+   ],
+   [
+    "hmac::key_hash",
+    "std::sha256::hashed",
+    "std"
+   ],
+   [
+    "hmac::key_hash",
+    "std::sha256::msg_ok",
+    "std"
+   ],
+   [
+    "hmac::mac",
+    "std::sha256::hashed",
+    "std"
+   ],
+   [
+    "hmac::mac",
+    "std::sha256::msg_ok",
+    "std"
+   ]
+  ],
+  "percent_encoding": [
+   [
+    "percent_encoding::out_at",
+    "hex::val_of",
+    "hex"
+   ],
+   [
+    "percent_encoding::percent_decode",
+    "hex::is_hex",
+    "hex"
+   ],
+   [
+    "percent_encoding::percent_decode",
+    "hex::val_of",
+    "hex"
+   ],
+   [
+    "percent_encoding::piece_of",
+    "hex::digit",
+    "hex"
+   ],
+   [
+    "percent_encoding::push_encoded",
+    "hex::digit",
+    "hex"
+   ],
+   [
+    "percent_encoding::push_encoded",
+    "hex::val_of",
+    "hex"
+   ],
+   [
+    "percent_encoding::rt_byte",
+    "hex::digit",
+    "hex"
+   ],
+   [
+    "percent_encoding::rt_byte",
+    "hex::is_hex",
+    "hex"
+   ],
+   [
+    "percent_encoding::rt_byte",
+    "hex::val_of",
+    "hex"
+   ],
+   [
+    "percent_encoding::rt_step",
+    "hex::digit",
+    "hex"
+   ],
+   [
+    "percent_encoding::rt_step",
+    "hex::is_hex",
+    "hex"
+   ],
+   [
+    "percent_encoding::rt_step",
+    "hex::val_of",
+    "hex"
+   ],
+   [
+    "percent_encoding::triple",
+    "hex::is_hex",
+    "hex"
+   ]
+  ],
+  "semver": [
+   [
+    "semver::print_comparator",
+    "std::bytes::grew_by",
+    "std"
+   ],
+   [
+    "semver::print_version",
+    "std::bytes::grew_by",
+    "std"
+   ]
+  ]
+ },
+ "pairs": [
+  {
+   "a": "hex::dec_prefix",
+   "b": "hmac::copied",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "hmac::same_upto",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "percent_encoding::decoded_upto",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "incremental::esc_dcell",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "incremental::esc_dcells",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "incremental::esc_prefix_eq",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "std::base64::dec_prefix",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "std::base64::dec_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "std::base64::enc_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "std::base64::grown",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "std::bytes::grew_by",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "std::bytes::none_before",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "std::bytes::same_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_prefix",
+   "b": "std::sha256::pad_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "hmac::copied",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "hmac::same_upto",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "percent_encoding::decoded_upto",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "incremental::esc_dcell",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "incremental::esc_dcells",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "incremental::esc_prefix_eq",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "std::base64::dec_prefix",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "std::base64::dec_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "std::base64::enc_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "std::base64::grown",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "std::bytes::grew_by",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "std::bytes::none_before",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "std::bytes::same_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::dec_upto",
+   "b": "std::sha256::pad_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "hmac::lengths_ok",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "hmac::zero_padded",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "percent_encoding::decoded",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "percent_encoding::kept",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "percent_encoding::same",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "incremental::unescapes",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "semver::same",
+   "in_a": "hex",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::base64::decodes",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::base64::encoded",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::base64::kept",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::base64::round_trip",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::bytes::fits",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::bytes::kept",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::bytes::nowhere",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::bytes::prefix",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::bytes::same",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::json::grew4",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::num::grew",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::sha256::hashed",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::decodes",
+   "b": "std::sha256::padded",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "hmac::copied",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "hmac::same_upto",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "percent_encoding::decoded_upto",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "incremental::esc_dcell",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "incremental::esc_dcells",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "incremental::esc_prefix_eq",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "std::base64::dec_prefix",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "std::base64::dec_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "std::base64::enc_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "std::base64::grown",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "std::bytes::grew_by",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "std::bytes::none_before",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "std::bytes::same_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::enc_slice_upto",
+   "b": "std::sha256::pad_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::encoded",
+   "b": "incremental::escapes",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::fits",
+   "b": "percent_encoding::ascii",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "percent_encoding::fits",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "incremental::esc_malformed",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::base64::fits",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::base64::room",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::base64::well_formed",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::json::room4",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::json::short",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::num::is_i64",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::num::is_u64",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::num::is_u64_hex",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::num::minus",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::num::room",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::num::room1",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::sha256::msg_ok",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::fits",
+   "b": "std::utf8::valid",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "percent_encoding::triple",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "incremental::esc_bad_at",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::base64::bad_at",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::base64::digits",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::base64::group_in",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::base64::groups_done",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::base64::last1",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::base64::last2",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::base64::ok_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::base64::syms4",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::bytes::digits",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::bytes::room",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::json::at",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::json::upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::num::dec_fits",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::num::hex_fits",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::sha256::block",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::sha256::word_in",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::utf8::at",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::utf8::goes_on",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::utf8::stops",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::hex_upto",
+   "b": "std::utf8::valid_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "incremental::esc_valid",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "semver::digit",
+   "in_a": "hex",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "semver::ident_byte",
+   "in_a": "hex",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "std::base64::six",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "std::base64::sym",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "std::bytes::digit",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "std::json::digit16",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "std::num::digit",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "std::num::hex_digit",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "std::str::space",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::is_hex",
+   "b": "std::utf8::cont",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::pair",
+   "b": "percent_encoding::out_at",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::pair",
+   "b": "std::base64::at0",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::pair",
+   "b": "std::base64::dec_byte",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::pair",
+   "b": "std::base64::enc_at",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "hmac::lengths_ok",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "hmac::zero_padded",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "percent_encoding::decoded",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::same",
+   "b": "percent_encoding::kept",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "percent_encoding::same",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "hex::same",
+   "b": "incremental::unescapes",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::same",
+   "b": "semver::same",
+   "in_a": "hex",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::base64::decodes",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::base64::encoded",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::base64::kept",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::base64::round_trip",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::bytes::fits",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::bytes::kept",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::bytes::nowhere",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::bytes::prefix",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::bytes::same",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::json::grew4",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::num::grew",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::sha256::hashed",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::same",
+   "b": "std::sha256::padded",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "hmac::copied",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "hmac::same_upto",
+   "in_a": "hex",
+   "in_b": "hmac",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "percent_encoding::decoded_upto",
+   "in_a": "hex",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "incremental::esc_dcell",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "incremental::esc_dcells",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "incremental::esc_prefix_eq",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "std::base64::dec_prefix",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "std::base64::dec_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "std::base64::enc_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "std::base64::grown",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "std::bytes::grew_by",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "std::bytes::none_before",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "std::bytes::same_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::slice_prefix",
+   "b": "std::sha256::pad_upto",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hex::val_of",
+   "b": "incremental::esc_code",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::val_of",
+   "b": "incremental::esc_plainly",
+   "in_a": "hex",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::val_of",
+   "b": "std::base64::alpha",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::val_of",
+   "b": "std::base64::e0",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::val_of",
+   "b": "std::base64::e3",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::val_of",
+   "b": "std::base64::val",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hex::val_of",
+   "b": "std::base64::vz",
+   "in_a": "hex",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "percent_encoding::decoded_upto",
+   "in_a": "hmac",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "incremental::esc_dcell",
+   "in_a": "hmac",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "incremental::esc_dcells",
+   "in_a": "hmac",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "incremental::esc_prefix_eq",
+   "in_a": "hmac",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "std::base64::dec_prefix",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "std::base64::dec_upto",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "std::base64::enc_upto",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "std::base64::grown",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "std::bytes::grew_by",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "std::bytes::none_before",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "std::bytes::same_upto",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::copied",
+   "b": "std::sha256::pad_upto",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::key_block_of",
+   "b": "siphash::concat",
+   "in_a": "hmac",
+   "in_b": "siphash",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::key_block_of",
+   "b": "std::bytes::appended",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "percent_encoding::decoded",
+   "in_a": "hmac",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "percent_encoding::kept",
+   "in_a": "hmac",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "percent_encoding::same",
+   "in_a": "hmac",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "incremental::unescapes",
+   "in_a": "hmac",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "semver::same",
+   "in_a": "hmac",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::base64::decodes",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::base64::encoded",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::base64::kept",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::base64::round_trip",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::bytes::fits",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::bytes::kept",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::bytes::nowhere",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::bytes::prefix",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::bytes::same",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::json::grew4",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::num::grew",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::sha256::hashed",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::lengths_ok",
+   "b": "std::sha256::padded",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "percent_encoding::decoded_upto",
+   "in_a": "hmac",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "incremental::esc_dcell",
+   "in_a": "hmac",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "incremental::esc_dcells",
+   "in_a": "hmac",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "incremental::esc_prefix_eq",
+   "in_a": "hmac",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "std::base64::dec_prefix",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "std::base64::dec_upto",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "std::base64::enc_upto",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "std::base64::grown",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "std::bytes::grew_by",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "std::bytes::none_before",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "std::bytes::same_upto",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "hmac::same_upto",
+   "b": "std::sha256::pad_upto",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::xr",
+   "b": "std::base64::d0",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::xr",
+   "b": "std::base64::d1",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::xr",
+   "b": "std::base64::d2",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::xr",
+   "b": "std::base64::e1",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::xr",
+   "b": "std::base64::e2",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "percent_encoding::decoded",
+   "in_a": "hmac",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "percent_encoding::kept",
+   "in_a": "hmac",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "percent_encoding::same",
+   "in_a": "hmac",
+   "in_b": "percent_encoding",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "incremental::unescapes",
+   "in_a": "hmac",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "semver::same",
+   "in_a": "hmac",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::base64::decodes",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::base64::encoded",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::base64::kept",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::base64::round_trip",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::bytes::fits",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::bytes::kept",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::bytes::nowhere",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::bytes::prefix",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::bytes::same",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::json::grew4",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::num::grew",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::sha256::hashed",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "hmac::zero_padded",
+   "b": "std::sha256::padded",
+   "in_a": "hmac",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "incremental::esc_malformed",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::base64::fits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::base64::room",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::base64::well_formed",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::json::room4",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::json::short",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::num::is_i64",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::num::is_u64",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::num::is_u64_hex",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::num::minus",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::num::room",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::num::room1",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::sha256::msg_ok",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::ascii",
+   "b": "std::utf8::valid",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "incremental::unescapes",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "semver::same",
+   "in_a": "percent_encoding",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::base64::decodes",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::base64::encoded",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::base64::kept",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::base64::round_trip",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::bytes::fits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::bytes::kept",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::bytes::nowhere",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::bytes::prefix",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::bytes::same",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::json::grew4",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::num::grew",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::sha256::hashed",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded",
+   "b": "std::sha256::padded",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "incremental::esc_dcell",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "incremental::esc_dcells",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "incremental::esc_prefix_eq",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "std::base64::dec_prefix",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "std::base64::dec_upto",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "std::base64::enc_upto",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "std::base64::grown",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "std::bytes::grew_by",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "std::bytes::none_before",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "std::bytes::same_upto",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::decoded_upto",
+   "b": "std::sha256::pad_upto",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "incremental::esc_malformed",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::base64::fits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::base64::room",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::base64::well_formed",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::json::room4",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::json::short",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::num::is_i64",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::num::is_u64",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::num::is_u64_hex",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::num::minus",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::num::room",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::num::room1",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::sha256::msg_ok",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::fits",
+   "b": "std::utf8::valid",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "incremental::unescapes",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "semver::same",
+   "in_a": "percent_encoding",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::base64::decodes",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::base64::encoded",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::base64::kept",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::base64::round_trip",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::bytes::fits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::bytes::kept",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::bytes::nowhere",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::bytes::prefix",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::bytes::same",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::json::grew4",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::num::grew",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::sha256::hashed",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::kept",
+   "b": "std::sha256::padded",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::out_at",
+   "b": "std::base64::at0",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::out_at",
+   "b": "std::base64::dec_byte",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::out_at",
+   "b": "std::base64::enc_at",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::pos",
+   "b": "incremental::esc_tok",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::pos",
+   "b": "semver::seg_end",
+   "in_a": "percent_encoding",
+   "in_b": "semver",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::pos",
+   "b": "std::utf8::seq_len",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "incremental::unescapes",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "semver::same",
+   "in_a": "percent_encoding",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::base64::decodes",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::base64::encoded",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::base64::kept",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::base64::round_trip",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::bytes::fits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::bytes::kept",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::bytes::nowhere",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::bytes::prefix",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::bytes::same",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::json::grew4",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::num::grew",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::sha256::hashed",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::same",
+   "b": "std::sha256::padded",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::step",
+   "b": "incremental::esc_tok",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::step",
+   "b": "semver::seg_end",
+   "in_a": "percent_encoding",
+   "in_b": "semver",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::step",
+   "b": "std::utf8::seq_len",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "incremental::esc_bad_at",
+   "in_a": "percent_encoding",
+   "in_b": "port",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::base64::bad_at",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::base64::digits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::base64::group_in",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::base64::groups_done",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::base64::last1",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::base64::last2",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::base64::ok_upto",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::base64::syms4",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::bytes::digits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::bytes::room",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::json::at",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::json::upto",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::num::dec_fits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::num::hex_fits",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::sha256::block",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::sha256::word_in",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::utf8::at",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::utf8::goes_on",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::utf8::stops",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "percent_encoding::triple",
+   "b": "std::utf8::valid_upto",
+   "in_a": "percent_encoding",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "cache::one_line",
+   "b": "std::json::one_room",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "semver::all_digits",
+   "in_a": "port",
+   "in_b": "semver",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "semver::digits",
+   "in_a": "port",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::base64::tail_at",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::json::moved_on",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::json::unit_pos",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::num::digits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::num::digits_to",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::num::hex_nonneg_at",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::num::hexes",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::num::hexes_to",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::num::nonneg",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::utf8::extended",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::utf8::parses",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::utf8::step_ok",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_ahead",
+   "b": "std::utf8::width_result",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_at",
+   "b": "std::base64::count_ok",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::base64::bad_at",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::base64::digits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::base64::group_in",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::base64::groups_done",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::base64::last1",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::base64::last2",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::base64::ok_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::base64::syms4",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::bytes::digits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::bytes::room",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::json::at",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::json::upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::num::dec_fits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::num::hex_fits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::sha256::block",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::sha256::word_in",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::utf8::at",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::utf8::goes_on",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::utf8::stops",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_bad_at",
+   "b": "std::utf8::valid_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_code",
+   "b": "std::base64::alpha",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_code",
+   "b": "std::base64::e0",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_code",
+   "b": "std::base64::e3",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_code",
+   "b": "std::base64::val",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_code",
+   "b": "std::base64::vz",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_dcell",
+   "b": "std::base64::dec_prefix",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcell",
+   "b": "std::base64::dec_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcell",
+   "b": "std::base64::enc_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcell",
+   "b": "std::base64::grown",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcell",
+   "b": "std::bytes::grew_by",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcell",
+   "b": "std::bytes::none_before",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcell",
+   "b": "std::bytes::same_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcell",
+   "b": "std::sha256::pad_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcells",
+   "b": "std::base64::dec_prefix",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcells",
+   "b": "std::base64::dec_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcells",
+   "b": "std::base64::enc_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcells",
+   "b": "std::base64::grown",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcells",
+   "b": "std::bytes::grew_by",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcells",
+   "b": "std::bytes::none_before",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcells",
+   "b": "std::bytes::same_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_dcells",
+   "b": "std::sha256::pad_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_drun",
+   "b": "std::num::hex_no_less",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_drun",
+   "b": "std::num::no_less",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_drun",
+   "b": "std::num::within_digits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_drun",
+   "b": "std::num::within_hexes",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_drun",
+   "b": "std::utf8::two_ends",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::base64::fits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::base64::room",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::base64::well_formed",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::json::room4",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::json::short",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::num::is_i64",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::num::is_u64",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::num::is_u64_hex",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::num::minus",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::num::room",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::num::room1",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::sha256::msg_ok",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_malformed",
+   "b": "std::utf8::valid",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "semver::all_digits",
+   "in_a": "port",
+   "in_b": "semver",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "semver::digits",
+   "in_a": "port",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::base64::tail_at",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::json::moved_on",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::json::unit_pos",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::num::digits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::num::digits_to",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::num::hex_nonneg_at",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::num::hexes",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::num::hexes_to",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::num::nonneg",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::utf8::extended",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::utf8::parses",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::utf8::step_ok",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_no_slash",
+   "b": "std::utf8::width_result",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_plainly",
+   "b": "std::base64::alpha",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_plainly",
+   "b": "std::base64::e0",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_plainly",
+   "b": "std::base64::e3",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_plainly",
+   "b": "std::base64::val",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_plainly",
+   "b": "std::base64::vz",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_prefix_eq",
+   "b": "std::base64::dec_prefix",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_prefix_eq",
+   "b": "std::base64::dec_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_prefix_eq",
+   "b": "std::base64::enc_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_prefix_eq",
+   "b": "std::base64::grown",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_prefix_eq",
+   "b": "std::bytes::grew_by",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_prefix_eq",
+   "b": "std::bytes::none_before",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_prefix_eq",
+   "b": "std::bytes::same_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_prefix_eq",
+   "b": "std::sha256::pad_upto",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_tok",
+   "b": "semver::seg_end",
+   "in_a": "port",
+   "in_b": "semver",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_tok",
+   "b": "std::utf8::seq_len",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "semver::digit",
+   "in_a": "port",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "semver::ident_byte",
+   "in_a": "port",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "std::base64::six",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "std::base64::sym",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "std::bytes::digit",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "std::json::digit16",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "std::num::digit",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "std::num::hex_digit",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "std::str::space",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::esc_valid",
+   "b": "std::utf8::cont",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "semver::same",
+   "in_a": "port",
+   "in_b": "semver",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::base64::decodes",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::base64::encoded",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::base64::kept",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::base64::round_trip",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::bytes::fits",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::bytes::kept",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::bytes::nowhere",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::bytes::prefix",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::bytes::same",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::json::grew4",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::num::grew",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::sha256::hashed",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "incremental::unescapes",
+   "b": "std::sha256::padded",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "source::small",
+   "b": "std::json::one_room",
+   "in_a": "port",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::base64::tail_at",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::json::moved_on",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::json::unit_pos",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::num::digits",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::num::digits_to",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::num::hex_nonneg_at",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::num::hexes",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::num::hexes_to",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::num::nonneg",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::utf8::extended",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::utf8::parses",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::utf8::step_ok",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::all_digits",
+   "b": "std::utf8::width_result",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::digit",
+   "b": "std::base64::six",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digit",
+   "b": "std::base64::sym",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digit",
+   "b": "std::bytes::digit",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "semver::digit",
+   "b": "std::json::digit16",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digit",
+   "b": "std::num::digit",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "semver::digit",
+   "b": "std::num::hex_digit",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digit",
+   "b": "std::str::space",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digit",
+   "b": "std::utf8::cont",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::base64::tail_at",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::json::moved_on",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::json::unit_pos",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::num::digits",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::num::digits_to",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::num::hex_nonneg_at",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::num::hexes",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::num::hexes_to",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::num::nonneg",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::utf8::extended",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::utf8::parses",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::utf8::step_ok",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::digits",
+   "b": "std::utf8::width_result",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::ident_byte",
+   "b": "std::base64::six",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::ident_byte",
+   "b": "std::base64::sym",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::ident_byte",
+   "b": "std::bytes::digit",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::ident_byte",
+   "b": "std::json::digit16",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::ident_byte",
+   "b": "std::num::digit",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::ident_byte",
+   "b": "std::num::hex_digit",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::ident_byte",
+   "b": "std::str::space",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::ident_byte",
+   "b": "std::utf8::cont",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::base64::decodes",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::base64::encoded",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::base64::kept",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::base64::round_trip",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::bytes::fits",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::bytes::kept",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::bytes::nowhere",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::bytes::prefix",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::bytes::same",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "verified",
+   "verdict": "same"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::json::grew4",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::num::grew",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::sha256::hashed",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "semver::same",
+   "b": "std::sha256::padded",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "semver::seg_end",
+   "b": "std::utf8::seq_len",
+   "in_a": "semver",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "siphash::concat",
+   "b": "std::bytes::appended",
+   "in_a": "siphash",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "siphash::place",
+   "b": "std::num::dig",
+   "in_a": "siphash",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "siphash::place",
+   "b": "std::num::hdig",
+   "in_a": "siphash",
+   "in_b": "std",
+   "recursive": true,
+   "status": "failed",
+   "verdict": "undecided"
+  },
+  {
+   "a": "siphash::place",
+   "b": "std::sha256::len_byte",
+   "in_a": "siphash",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  },
+  {
+   "a": "siphash::word",
+   "b": "std::sha256::pad_byte",
+   "in_a": "siphash",
+   "in_b": "std",
+   "recursive": false,
+   "status": "failed",
+   "verdict": "different"
+  }
+ ],
+ "pairs_within_a_program": 744,
+ "predicates": {
+  "hex": [
+   {
+    "k1": [],
+    "path": "hex::back",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::dec_prefix",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::dec_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::decoded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::decodes",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::digit",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::enc_slice_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::enc_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::encoded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::failed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::first_bad",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "std"
+    ],
+    "path": "hex::fits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::hex_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::is_digit",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::is_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::pair",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "percent_encoding",
+     "semver"
+    ],
+    "path": "hex::same",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::slice_decoded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::slice_encoded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::slice_failed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::slice_prefix",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::val_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hex::val_result",
+    "recursive": false
+   }
+  ],
+  "hmac": [
+   {
+    "k1": [],
+    "path": "hmac::copied",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hmac::is_hmac",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hmac::key_block_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hmac::lengths_ok",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hmac::padded_with",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "std"
+    ],
+    "path": "hmac::same_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hmac::xored",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hmac::xr",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "hmac::zero_padded",
+    "recursive": false
+   }
+  ],
+  "percent_encoding": [
+   {
+    "k1": [],
+    "path": "percent_encoding::added",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::agree",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::ascii",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::decoded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::decoded_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::elen",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::encoded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::encoded_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::encodes",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::fits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::flipped",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::has",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "std"
+    ],
+    "path": "percent_encoding::kept",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::kept_usize",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::offsets",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::out_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::piece_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::placed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::pos",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::removed",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "hex",
+     "semver"
+    ],
+    "path": "percent_encoding::same",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::step",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::triple",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::united",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "percent_encoding::width",
+    "recursive": false
+   }
+  ],
+  "port": [
+   {
+    "k1": [],
+    "path": "cache::framed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "cache::held",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "cache::one_line",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "cache::part",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "codegen::held",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "encode_sub::int_added",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "encode_sub::int_below",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "encode_sub::int_made",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "encode_sub::int_multiplied",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "encode_sub::int_negated",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "encode_sub::int_subtracted",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_agree",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_ahead",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_bad_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_cell",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_cells",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_code",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_copied",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_dcell",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_dcells",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_drun",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_malformed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_no_slash",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_plain",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_plainly",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_pos",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_prefix_eq",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_run",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_same_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_stepped",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_tok",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_undone",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_valid",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::esc_width",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::escapes",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::from_lines",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::kept",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::keyed_hit",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::line_key",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::reused",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::same_rows",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::settled",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::stored",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::under",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::unescapes",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "incremental::waiting",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "parser::inside",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "prove::found",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "prove::is_unsat",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "prove::unsat_only",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "query::slot_in",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::fits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::kept",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::live",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::none",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::refused",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::settled",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::started_with",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::unsat_word",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "solver::working",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "source::file_ok",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "source::room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "source::small",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "table::keyed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "table::names",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "table::node_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "table::within",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "wide::divided",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "wide::divisor",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "wide::multiplied",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "wide::product",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "wide::small",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "wide::stepped",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "wide::subtracted",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "wide::summed",
+    "recursive": false
+   }
+  ],
+  "semver": [
+   {
+    "k1": [],
+    "path": "semver::all_digits",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "semver::bcmp",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "semver::bidcmp",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::build_order",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::dec",
+    "recursive": true
+   },
+   {
+    "k1": [
+     "std"
+    ],
+    "path": "semver::digit",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "std"
+    ],
+    "path": "semver::digits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::idcmp",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::ident_byte",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::lex",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "semver::m_caret",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::m_exact",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::m_greater",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::m_less",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::m_op",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::m_tilde",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::matches_comparator",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::matches_req",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::num_order",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::ops_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::opt_is",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::pcmp",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "semver::pre_ok",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::pre_order",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::precedence",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::read_num",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "hex",
+     "percent_encoding"
+    ],
+    "path": "semver::same",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::seg_end",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "semver::skip0",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "semver::some_pre",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "semver::version_order",
+    "recursive": false
+   }
+  ],
+  "siphash": [
+   {
+    "k1": [],
+    "path": "siphash::absorb",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::ate",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::c_rounds",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::concat",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::d_rounds",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::fold",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::initial",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::key0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::key1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::last",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::ok",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::place",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::push",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::pushes",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "siphash::pw",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::result128",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::sipround",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "siphash::word",
+    "recursive": false
+   }
+  ],
+  "std": [
+   {
+    "k1": [],
+    "path": "std::base64::alpha",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::appended",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::at0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::back",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::bad_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::char_result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::count_ok",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::d0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::d1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::d2",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::dec_b",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::dec_byte",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::dec_len",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::dec_prefix",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::dec_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::decoded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::decodes",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::digits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::e0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::e1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::e2",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::e3",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::enc_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::enc_c",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::enc_len",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::enc_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::encoded",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "hex"
+    ],
+    "path": "std::base64::fits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::group_in",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::groups_done",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::grown",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::is_d0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::is_d1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::is_d2",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::is_e0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::is_e1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::is_e2",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::is_e3",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::is_vz",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "percent_encoding"
+    ],
+    "path": "std::base64::kept",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::last1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::last2",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::ok_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::pads",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::round_trip",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::six",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::sym",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::syms4",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::tail_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::val",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::valid_result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::vz",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::base64::well_formed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::appended",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::copied",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::dec",
+    "recursive": true
+   },
+   {
+    "k1": [
+     "semver"
+    ],
+    "path": "std::bytes::digit",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::digits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::eq_result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::fits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::found",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::grew_by",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "percent_encoding"
+    ],
+    "path": "std::bytes::kept",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::none_before",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::nowhere",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::parsed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::prefix",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::prefix_result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::same",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "hmac"
+    ],
+    "path": "std::bytes::same_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::bytes::scan",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::added",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::contained",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::dropped",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::empty_map",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::empty_set",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::got",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::has_key",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::has_result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::holds",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::in_order",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::insert_pos",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::insert_pre",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::insert_room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::inserted_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::kept_map",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::kept_set",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::key_pos",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::map_grew",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::map_keys",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::map_room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::map_shrank",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::map_size",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::map_sound",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::map_values",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::maps",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::place",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::put",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::remove_pos",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::remove_pre",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::removed_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::replaced",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::room_set",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::same_keys",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::set_grew",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::set_keys",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::set_shrank",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::set_size",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::set_sound",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::shifted",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::strictly",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::took",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::collections::was_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::bit",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::bit_result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::by_table",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::byte",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::byte_result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::checksum_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::continued",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::filled",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::ran",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::run",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "std::crc32::tabulated",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::appended",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::consistent",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::empty",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::found",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::grew",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::id_pos",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::insert_pre",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::name_room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::named",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::pushed_name",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::size",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::intern::sound",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::add_pre",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::after",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::digit16",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::doc_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::doc_sound",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::done_pre",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::ended",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::first_pre",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::grew4",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::moved_on",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::moved_pre",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::node_count",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::node_pos",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::nodes_in",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::of_text",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::one_more",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::one_node_more",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::one_room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::opens",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::parsed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::quote_grew",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::quote_inv",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::quote_room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::room4",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::same_len",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::scalar",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::short",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::some_node",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::some_open",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::span_end",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::span_start",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::tape",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::unit_pos",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::unit_range",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::json::upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::dec",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "std::num::dec_fits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::dig",
+    "recursive": true
+   },
+   {
+    "k1": [
+     "semver"
+    ],
+    "path": "std::num::digit",
+    "recursive": false
+   },
+   {
+    "k1": [
+     "semver"
+    ],
+    "path": "std::num::digits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::digits_to",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::grew",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hdig",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex_char",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex_digit",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex_digit_value",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex_fits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex_no_less",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex_nonneg_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex_reads_as",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hex_text_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hexes",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::hexes_to",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::is_dec",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::is_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::is_i64",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::is_u64",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::is_u64_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::minus",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::no_less",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::nonneg",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::read_i64",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::read_i64_text",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::read_u64",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::read_u64_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::read_u64_hex_text",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::read_u64_text",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::reads_as",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::reads_u64",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::reads_u64_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::room",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::room1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::same",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::scanned",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::scanned_dec",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::scanned_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::scanning_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::sign_end",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::start",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::text_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::whole_dec",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::whole_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::width",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::width16",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::within_digits",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::within_hexes",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::wrote",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::wrote_hex",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::num::wrote_i64",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::add8",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::be32",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::be_byte",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::block",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::bs0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::bs1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::bytes_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::ch",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::chain",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::chained",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::compressed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::expand",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::h0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::hashed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_add8",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_be32",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_bs0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_bs1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_ch",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_compressed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_expand",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_h0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_maj",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_round",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_ss0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_ss1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_t1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::is_t2",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::kk",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::ktab",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::len_byte",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::maj",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::msg_ok",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::out_byte",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::pad_byte",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::pad_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::padded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::padlen",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::round",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::rounds",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::rounds_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::sched",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::scheduled",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::ss0",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::ss1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::t1",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::t2",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::word",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::word_at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::sha256::word_in",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::above",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::ascending",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::before",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::below",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::bounded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::distinct",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::order_of",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::ordered_but",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::others_below",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::outside",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::searched",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::slice::sorted_order",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::agree",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::agree_end",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::begins",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::below",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::decoded",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::end_trimmed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::ended",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::ends",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::found",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::is_code",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::is_space",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::space",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::spaces",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::start_trimmed",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::starts",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::stripped",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::str::stripped_end",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::at",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::cont",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::extended",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::goes_on",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::parses",
+    "recursive": true
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::second3",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::second4",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::seq_len",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::step_ok",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::stops",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::two_ends",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::valid",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::valid_result",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::valid_upto",
+    "recursive": false
+   },
+   {
+    "k1": [],
+    "path": "std::utf8::width_result",
+    "recursive": false
+   }
+  ]
+ }
+}
