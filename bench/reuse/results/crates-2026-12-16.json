@@ -1,0 +1,3787 @@
+{
+ "crates": {
+  "base64": {
+   "files": 17,
+   "functions": 142,
+   "has_macro_call": 29,
+   "has_src": true,
+   "has_unsafe": 18,
+   "item_macros": 0,
+   "over": 41,
+   "parse_errors": 0,
+   "skipped_files": 5,
+   "test_functions_left_out": 49,
+   "trivial": 68,
+   "without_body": 9
+  },
+  "bitflags": {
+   "files": 11,
+   "functions": 60,
+   "has_macro_call": 1,
+   "has_src": true,
+   "has_unsafe": 0,
+   "item_macros": 32,
+   "over": 13,
+   "parse_errors": 0,
+   "skipped_files": 34,
+   "test_functions_left_out": 3,
+   "trivial": 22,
+   "without_body": 4
+  },
+  "block-buffer": {
+   "files": 3,
+   "functions": 48,
+   "has_macro_call": 8,
+   "has_src": true,
+   "has_unsafe": 19,
+   "item_macros": 0,
+   "over": 17,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 8,
+   "without_body": 4
+  },
+  "cfg-if": {
+   "files": 1,
+   "functions": 0,
+   "has_macro_call": 0,
+   "has_src": true,
+   "has_unsafe": 0,
+   "item_macros": 1,
+   "over": 0,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 2,
+   "trivial": 0,
+   "without_body": 0
+  },
+  "crypto-common": {
+   "files": 3,
+   "functions": 29,
+   "has_macro_call": 0,
+   "has_src": true,
+   "has_unsafe": 0,
+   "item_macros": 17,
+   "over": 5,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 14,
+   "without_body": 13
+  },
+  "digest": {
+   "files": 16,
+   "functions": 88,
+   "has_macro_call": 6,
+   "has_src": true,
+   "has_unsafe": 0,
+   "item_macros": 8,
+   "over": 26,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 26,
+   "without_body": 45
+  },
+  "getrandom": {
+   "files": 35,
+   "functions": 95,
+   "has_macro_call": 13,
+   "has_src": true,
+   "has_unsafe": 56,
+   "item_macros": 12,
+   "over": 49,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 14,
+   "without_body": 13
+  },
+  "hashbrown": {
+   "files": 28,
+   "functions": 831,
+   "has_macro_call": 43,
+   "has_src": true,
+   "has_unsafe": 255,
+   "item_macros": 6,
+   "over": 111,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 172,
+   "trivial": 389,
+   "without_body": 5
+  },
+  "indexmap": {
+   "files": 25,
+   "functions": 753,
+   "has_macro_call": 23,
+   "has_src": true,
+   "has_unsafe": 12,
+   "item_macros": 12,
+   "over": 113,
+   "parse_errors": 0,
+   "skipped_files": 2,
+   "test_functions_left_out": 37,
+   "trivial": 295,
+   "without_body": 10
+  },
+  "itertools": {
+   "files": 53,
+   "functions": 640,
+   "has_macro_call": 37,
+   "has_src": true,
+   "has_unsafe": 7,
+   "item_macros": 75,
+   "over": 173,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 7,
+   "trivial": 253,
+   "without_body": 23
+  },
+  "itoa": {
+   "files": 2,
+   "functions": 10,
+   "has_macro_call": 1,
+   "has_src": true,
+   "has_unsafe": 4,
+   "item_macros": 18,
+   "over": 6,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 2,
+   "without_body": 2
+  },
+  "libc": {
+   "files": 442,
+   "functions": 314,
+   "has_macro_call": 15,
+   "has_src": true,
+   "has_unsafe": 240,
+   "item_macros": 683,
+   "over": 23,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 21,
+   "trivial": 200,
+   "without_body": 7662
+  },
+  "memchr": {
+   "files": 37,
+   "functions": 522,
+   "has_macro_call": 55,
+   "has_src": true,
+   "has_unsafe": 309,
+   "item_macros": 7,
+   "over": 119,
+   "parse_errors": 0,
+   "skipped_files": 8,
+   "test_functions_left_out": 105,
+   "trivial": 225,
+   "without_body": 18
+  },
+  "proc-macro2": {
+   "files": 15,
+   "functions": 441,
+   "has_macro_call": 43,
+   "has_src": true,
+   "has_unsafe": 4,
+   "item_macros": 10,
+   "over": 98,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 182,
+   "without_body": 6
+  },
+  "quote": {
+   "files": 7,
+   "functions": 99,
+   "has_macro_call": 1,
+   "has_src": true,
+   "has_unsafe": 0,
+   "item_macros": 68,
+   "over": 6,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 41,
+   "without_body": 8
+  },
+  "rand": {
+   "files": 29,
+   "functions": 192,
+   "has_macro_call": 23,
+   "has_src": true,
+   "has_unsafe": 11,
+   "item_macros": 100,
+   "over": 61,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 147,
+   "trivial": 76,
+   "without_body": 25
+  },
+  "rand_core": {
+   "files": 6,
+   "functions": 42,
+   "has_macro_call": 5,
+   "has_src": true,
+   "has_unsafe": 0,
+   "item_macros": 0,
+   "over": 14,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 12,
+   "without_body": 12
+  },
+  "sha2": {
+   "files": 25,
+   "functions": 112,
+   "has_macro_call": 26,
+   "has_src": true,
+   "has_unsafe": 24,
+   "item_macros": 55,
+   "over": 65,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 18,
+   "without_body": 0
+  },
+  "syn": {
+   "files": 55,
+   "functions": 3018,
+   "has_macro_call": 546,
+   "has_src": true,
+   "has_unsafe": 41,
+   "item_macros": 290,
+   "over": 1187,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 2,
+   "trivial": 1008,
+   "without_body": 18
+  },
+  "windows-sys": {
+   "files": 249,
+   "functions": 8928,
+   "has_macro_call": 0,
+   "has_src": true,
+   "has_unsafe": 8925,
+   "item_macros": 20253,
+   "over": 3,
+   "parse_errors": 0,
+   "skipped_files": 0,
+   "test_functions_left_out": 0,
+   "trivial": 8926,
+   "without_body": 0
+  }
+ },
+ "functions": 16364,
+ "levels": {
+  "k0": {
+   "all": {
+    "by_crate": {
+     "base64": {
+      "functions": 142,
+      "share_across": 0.0,
+      "share_either": 0.077465,
+      "share_within": 0.077465,
+      "twin_across": 0,
+      "twin_either": 11,
+      "twin_within": 11
+     },
+     "bitflags": {
+      "functions": 60,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "block-buffer": {
+      "functions": 48,
+      "share_across": 0.0,
+      "share_either": 0.125,
+      "share_within": 0.125,
+      "twin_across": 0,
+      "twin_either": 6,
+      "twin_within": 6
+     },
+     "crypto-common": {
+      "functions": 29,
+      "share_across": 0.0,
+      "share_either": 0.068966,
+      "share_within": 0.068966,
+      "twin_across": 0,
+      "twin_either": 2,
+      "twin_within": 2
+     },
+     "digest": {
+      "functions": 88,
+      "share_across": 0.011364,
+      "share_either": 0.079545,
+      "share_within": 0.068182,
+      "twin_across": 1,
+      "twin_either": 7,
+      "twin_within": 6
+     },
+     "getrandom": {
+      "functions": 95,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "hashbrown": {
+      "functions": 831,
+      "share_across": 0.108303,
+      "share_either": 0.268351,
+      "share_within": 0.243081,
+      "twin_across": 90,
+      "twin_either": 223,
+      "twin_within": 202
+     },
+     "indexmap": {
+      "functions": 753,
+      "share_across": 0.087649,
+      "share_either": 0.247012,
+      "share_within": 0.213811,
+      "twin_across": 66,
+      "twin_either": 186,
+      "twin_within": 161
+     },
+     "itertools": {
+      "functions": 640,
+      "share_across": 0.017188,
+      "share_either": 0.070312,
+      "share_within": 0.064062,
+      "twin_across": 11,
+      "twin_either": 45,
+      "twin_within": 41
+     },
+     "itoa": {
+      "functions": 10,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "libc": {
+      "functions": 314,
+      "share_across": 0.003185,
+      "share_either": 0.515924,
+      "share_within": 0.512739,
+      "twin_across": 1,
+      "twin_either": 162,
+      "twin_within": 161
+     },
+     "memchr": {
+      "functions": 522,
+      "share_across": 0.001916,
+      "share_either": 0.436782,
+      "share_within": 0.434866,
+      "twin_across": 1,
+      "twin_either": 228,
+      "twin_within": 227
+     },
+     "proc-macro2": {
+      "functions": 441,
+      "share_across": 0.034014,
+      "share_either": 0.115646,
+      "share_within": 0.106576,
+      "twin_across": 15,
+      "twin_either": 51,
+      "twin_within": 47
+     },
+     "quote": {
+      "functions": 99,
+      "share_across": 0.020202,
+      "share_either": 0.272727,
+      "share_within": 0.272727,
+      "twin_across": 2,
+      "twin_either": 27,
+      "twin_within": 27
+     },
+     "rand": {
+      "functions": 192,
+      "share_across": 0.026042,
+      "share_either": 0.088542,
+      "share_within": 0.072917,
+      "twin_across": 5,
+      "twin_either": 17,
+      "twin_within": 14
+     },
+     "rand_core": {
+      "functions": 42,
+      "share_across": 0.0,
+      "share_either": 0.190476,
+      "share_within": 0.190476,
+      "twin_across": 0,
+      "twin_either": 8,
+      "twin_within": 8
+     },
+     "sha2": {
+      "functions": 112,
+      "share_across": 0.0,
+      "share_either": 0.196429,
+      "share_within": 0.196429,
+      "twin_across": 0,
+      "twin_either": 22,
+      "twin_within": 22
+     },
+     "syn": {
+      "functions": 3018,
+      "share_across": 0.006627,
+      "share_either": 0.081842,
+      "share_within": 0.079854,
+      "twin_across": 20,
+      "twin_either": 247,
+      "twin_within": 241
+     },
+     "windows-sys": {
+      "functions": 8928,
+      "share_across": 0.0,
+      "share_either": 0.999664,
+      "share_within": 0.999664,
+      "twin_across": 0,
+      "twin_either": 8925,
+      "twin_within": 8925
+     }
+    },
+    "by_kind": {
+     "free fn": {
+      "functions": 1562,
+      "share_across": 0.00128,
+      "share_either": 0.084507,
+      "share_within": 0.083227,
+      "twin_across": 2,
+      "twin_either": 132,
+      "twin_within": 130
+     },
+     "impl method": {
+      "functions": 13964,
+      "share_across": 0.014967,
+      "share_either": 0.718276,
+      "share_within": 0.713764,
+      "twin_across": 209,
+      "twin_either": 10030,
+      "twin_within": 9967
+     },
+     "trait default method": {
+      "functions": 838,
+      "share_across": 0.001193,
+      "share_either": 0.005967,
+      "share_within": 0.004773,
+      "twin_across": 1,
+      "twin_either": 5,
+      "twin_within": 4
+     }
+    },
+    "foldable": {
+     "across": 51,
+     "pooled": 9769,
+     "share_across": 0.003117,
+     "share_pooled": 0.596981,
+     "share_within": 0.593865,
+     "within": 9718
+    },
+    "forms": 6595,
+    "functions": 16364,
+    "group_sizes": {
+     "1": 6197,
+     "11": 1,
+     "15": 4,
+     "17": 2,
+     "18": 2,
+     "19": 1,
+     "2": 251,
+     "20": 1,
+     "3": 69,
+     "4": 23,
+     "5": 21,
+     "6": 7,
+     "7": 10,
+     "8": 1,
+     "8925": 1,
+     "9": 4
+    },
+    "group_sizes_within": {
+     "1": 6263,
+     "12": 1,
+     "14": 1,
+     "15": 6,
+     "18": 2,
+     "2": 244,
+     "3": 63,
+     "4": 24,
+     "5": 19,
+     "6": 5,
+     "7": 12,
+     "8": 3,
+     "8925": 1,
+     "9": 2
+    },
+    "largest": [
+     {
+      "crates": 1,
+      "first": {
+       "crate": "windows-sys",
+       "exprs": 3,
+       "file": "src/Windows/Wdk/Devices/HumanInterfaceDevice/mod.rs",
+       "line": 21,
+       "path": "Windows::Wdk::Devices::HumanInterfaceDevice::<HID_XFER_PACKET as Default>::default",
+       "stmts": 1
+      },
+      "form": "1ad47ff30eaa267339630fecf52e9f3f43a0d89366b76e15b0c3e7d95c926aef",
+      "kinds": {
+       "impl method": 8925
+      },
+      "names": {
+       "default": 8925
+      },
+      "per_crate": {
+       "windows-sys": 8925
+      },
+      "size": 8925,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 6,
+       "file": "src/map.rs",
+       "line": 2170,
+       "path": "map::<Iter<'_,K,V> as fmt::Debug>::fmt",
+       "stmts": 1
+      },
+      "form": "52f837f3917403cae0689b45093ed5e80ebd93e4bf5afee6bf0d42638ff93c58",
+      "kinds": {
+       "impl method": 20
+      },
+      "names": {
+       "fmt": 20
+      },
+      "per_crate": {
+       "hashbrown": 12,
+       "indexmap": 8
+      },
+      "size": 20,
+      "trivial": false
+     },
+     {
+      "crates": 3,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/map.rs",
+       "line": 2329,
+       "path": "map::<IntoKeys<K,V,A> as ExactSizeIterator>::len",
+       "stmts": 1
+      },
+      "form": "090014b5f7b4d2113a6a54e38d11a52799739635b886c6063a45807a6a4c489e",
+      "kinds": {
+       "impl method": 19
+      },
+      "names": {
+       "len": 19
+      },
+      "per_crate": {
+       "hashbrown": 15,
+       "proc-macro2": 1,
+       "syn": 3
+      },
+      "size": 19,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 3,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 366,
+       "path": "arch::aarch64::neon::memchr::<OneIter<'a,'h> as Iterator>::size_hint",
+       "stmts": 1
+      },
+      "form": "28dff18ea5f61e8c5e3122ef6e18da5351ab84777651813afe8508f1a975941e",
+      "kinds": {
+       "impl method": 18
+      },
+      "names": {
+       "size_hint": 18
+      },
+      "per_crate": {
+       "memchr": 18
+      },
+      "size": 18,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 2,
+       "file": "src/buffer.rs",
+       "line": 413,
+       "path": "buffer::<Cursor<'a> as Clone>::clone",
+       "stmts": 1
+      },
+      "form": "ab07f03707e2e4930cc21f67a7a8e18a621810a9f38eace1dfda82de42e79015",
+      "kinds": {
+       "impl method": 18
+      },
+      "names": {
+       "clone": 18
+      },
+      "per_crate": {
+       "syn": 18
+      },
+      "size": 18,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/map.rs",
+       "line": 2314,
+       "path": "map::<IntoKeys<K,V,A> as Iterator>::size_hint",
+       "stmts": 1
+      },
+      "form": "9540d0adf3c03c0f35167759794c539e644231af2b4f33ff79441bebd4c2b6fe",
+      "kinds": {
+       "impl method": 17
+      },
+      "names": {
+       "size_hint": 17
+      },
+      "per_crate": {
+       "hashbrown": 15,
+       "proc-macro2": 2
+      },
+      "size": 17,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/set.rs",
+       "line": 1789,
+       "path": "set::<Iter<'_,K> as ExactSizeIterator>::len",
+       "stmts": 1
+      },
+      "form": "472f239fe127b6e4c96ca3f89445ff0439977b2fcfdc99d35e3bec62dc03b1cc",
+      "kinds": {
+       "impl method": 17
+      },
+      "names": {
+       "len": 17
+      },
+      "per_crate": {
+       "hashbrown": 3,
+       "indexmap": 14
+      },
+      "size": 17,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 10,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 94,
+       "path": "arch::aarch64::neon::memchr::One::find",
+       "stmts": 1
+      },
+      "form": "b21af909363c1b3dd4ef67cba4cd2efa66dd295c042d8618db59a81127990694",
+      "kinds": {
+       "impl method": 15
+      },
+      "names": {
+       "find": 15
+      },
+      "per_crate": {
+       "memchr": 15
+      },
+      "size": 15,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 10,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 110,
+       "path": "arch::aarch64::neon::memchr::One::rfind",
+       "stmts": 1
+      },
+      "form": "f1ade946efc116c77778ac8c530f7c566e919f83b516c8b16774b547b4a2b938",
+      "kinds": {
+       "impl method": 15
+      },
+      "names": {
+       "rfind": 15
+      },
+      "per_crate": {
+       "memchr": 15
+      },
+      "size": 15,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 10,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 349,
+       "path": "arch::aarch64::neon::memchr::<OneIter<'a,'h> as Iterator>::next",
+       "stmts": 1
+      },
+      "form": "b64d9ff5ff737944fb0c63fffad02580b1e1fe7264d109f5a498f38b58ed43d3",
+      "kinds": {
+       "impl method": 15
+      },
+      "names": {
+       "next": 15
+      },
+      "per_crate": {
+       "memchr": 15
+      },
+      "size": 15,
+      "trivial": false
+     }
+    ],
+    "not_trivial": {
+     "foldable": {
+      "across": 14,
+      "pooled": 335,
+      "within": 321
+     },
+     "functions": 4585,
+     "share_across": 0.011996,
+     "share_across_of_all": 0.003361,
+     "share_either": 0.107743,
+     "share_within": 0.103381,
+     "share_within_of_all": 0.028966,
+     "twin_across": 55,
+     "twin_either": 494,
+     "twin_within": 474
+    },
+    "share_across": 0.012955,
+    "share_either": 0.621303,
+    "share_within": 0.61727,
+    "split": {
+     "has_macro_call": {
+      "false": {
+       "functions": 15489,
+       "share_across": 0.013687,
+       "share_either": 0.654206,
+       "share_within": 0.649945,
+       "twin_across": 212,
+       "twin_either": 10133,
+       "twin_within": 10067
+      },
+      "true": {
+       "functions": 875,
+       "share_across": 0.0,
+       "share_either": 0.038857,
+       "share_within": 0.038857,
+       "twin_across": 0,
+       "twin_either": 34,
+       "twin_within": 34
+      }
+     },
+     "has_unsafe": {
+      "false": {
+       "functions": 6439,
+       "share_across": 0.032924,
+       "share_either": 0.142413,
+       "share_within": 0.132163,
+       "twin_across": 212,
+       "twin_either": 917,
+       "twin_within": 851
+      },
+      "true": {
+       "functions": 9925,
+       "share_across": 0.0,
+       "share_either": 0.93199,
+       "share_within": 0.93199,
+       "twin_across": 0,
+       "twin_either": 9250,
+       "twin_within": 9250
+      }
+     }
+    },
+    "twin_across": 212,
+    "twin_either": 10167,
+    "twin_within": 10101
+   },
+   "over": {
+    "by_crate": {
+     "base64": {
+      "functions": 41,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "bitflags": {
+      "functions": 13,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "block-buffer": {
+      "functions": 17,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "crypto-common": {
+      "functions": 5,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "digest": {
+      "functions": 26,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "getrandom": {
+      "functions": 49,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "hashbrown": {
+      "functions": 111,
+      "share_across": 0.0,
+      "share_either": 0.036036,
+      "share_within": 0.036036,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "indexmap": {
+      "functions": 113,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "itertools": {
+      "functions": 173,
+      "share_across": 0.0,
+      "share_either": 0.023121,
+      "share_within": 0.023121,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "itoa": {
+      "functions": 6,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "libc": {
+      "functions": 23,
+      "share_across": 0.0,
+      "share_either": 0.130435,
+      "share_within": 0.130435,
+      "twin_across": 0,
+      "twin_either": 3,
+      "twin_within": 3
+     },
+     "memchr": {
+      "functions": 119,
+      "share_across": 0.0,
+      "share_either": 0.033613,
+      "share_within": 0.033613,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "proc-macro2": {
+      "functions": 98,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "quote": {
+      "functions": 6,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "rand": {
+      "functions": 61,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "rand_core": {
+      "functions": 14,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "sha2": {
+      "functions": 65,
+      "share_across": 0.0,
+      "share_either": 0.153846,
+      "share_within": 0.153846,
+      "twin_across": 0,
+      "twin_either": 10,
+      "twin_within": 10
+     },
+     "syn": {
+      "functions": 1187,
+      "share_across": 0.0,
+      "share_either": 0.037911,
+      "share_within": 0.037911,
+      "twin_across": 0,
+      "twin_either": 45,
+      "twin_within": 45
+     },
+     "windows-sys": {
+      "functions": 3,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     }
+    },
+    "by_kind": {
+     "free fn": {
+      "functions": 785,
+      "share_across": 0.0,
+      "share_either": 0.016561,
+      "share_within": 0.016561,
+      "twin_across": 0,
+      "twin_either": 13,
+      "twin_within": 13
+     },
+     "impl method": {
+      "functions": 1291,
+      "share_across": 0.0,
+      "share_either": 0.044152,
+      "share_within": 0.044152,
+      "twin_across": 0,
+      "twin_either": 57,
+      "twin_within": 57
+     },
+     "trait default method": {
+      "functions": 54,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     }
+    },
+    "foldable": {
+     "across": 0,
+     "pooled": 40,
+     "share_across": 0.0,
+     "share_pooled": 0.018779,
+     "share_within": 0.018779,
+     "within": 40
+    },
+    "forms": 2090,
+    "functions": 2130,
+    "group_sizes": {
+     "1": 2060,
+     "2": 23,
+     "3": 4,
+     "4": 3
+    },
+    "group_sizes_within": {
+     "1": 2060,
+     "2": 23,
+     "3": 4,
+     "4": 3
+    },
+    "largest": [
+     {
+      "crates": 1,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/control/group/generic.rs",
+       "line": 58,
+       "path": "control::group::generic::Group::static_empty",
+       "stmts": 3
+      },
+      "form": "55f5a617b9fd70dc4af93d128da15061f085e0c2dead2667b4e2370fce5bb479",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "static_empty": 4
+      },
+      "per_crate": {
+       "hashbrown": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 23,
+       "file": "src/gen/debug.rs",
+       "line": 1389,
+       "path": "gen::debug::crate::ForeignItemMacro::debug",
+       "stmts": 5
+      },
+      "form": "3d08884aa5ca9e46448f15cfe0e303e9a6fe8ea81429f598cf21dbb4e316278e",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "debug": 4
+      },
+      "per_crate": {
+       "syn": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 12,
+       "file": "src/gen/hash.rs",
+       "line": 1210,
+       "path": "gen::hash::<crate::ForeignItemMacro as Hash>::hash",
+       "stmts": 3
+      },
+      "form": "81369e0e00a4faa99fd1cc034c0fb0039a7824875c8367ac0b85c0e30d96735e",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "hash": 4
+      },
+      "per_crate": {
+       "syn": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "libc",
+       "exprs": 27,
+       "file": "src/new/glibc/sysdeps/powerpc/nptl/bits/struct_mutex.rs",
+       "line": 5,
+       "path": "new::glibc::sysdeps::powerpc::nptl::bits::struct_mutex::__PTHREAD_MUTEX_INITIALIZER",
+       "stmts": 6
+      },
+      "form": "12d32e9aa837d477730ba033f30187decf2da5c632dfff40d6fa866ec751106d",
+      "kinds": {
+       "free fn": 3
+      },
+      "names": {
+       "__PTHREAD_MUTEX_INITIALIZER": 3
+      },
+      "per_crate": {
+       "libc": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 17,
+       "file": "src/gen/debug.rs",
+       "line": 816,
+       "path": "gen::debug::crate::ExprInfer::debug",
+       "stmts": 4
+      },
+      "form": "71e223d764fb0fbd17ebaf091d0841fb817d8c19037a4f4d140ae875ac917b38",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "debug": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 23,
+       "file": "src/gen/debug.rs",
+       "line": 1122,
+       "path": "gen::debug::crate::ExprTuple::debug",
+       "stmts": 5
+      },
+      "form": "1b260fb56902305190d0da6257f44a5a5e16f428281f0f038ed44c4ceb7fe8d9",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "debug": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 13,
+       "file": "src/item.rs",
+       "line": 3732,
+       "path": "item::printing::<TraitItemMacro as ToTokens>::to_tokens",
+       "stmts": 3
+      },
+      "form": "4c0b3c0b237b2ba14380ee4aa755de8d17f3759eb16368f43ab6dd0586a9bfdc",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "to_tokens": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "itertools",
+       "exprs": 31,
+       "file": "src/combinations.rs",
+       "line": 244,
+       "path": "combinations::<CombinationsGeneric<I,Idx> as Iterator>::size_hint",
+       "stmts": 4
+      },
+      "form": "3a9379846bcd35425495237343c59c621880ef37940babd7bee69e6ac3074fca",
+      "kinds": {
+       "impl method": 2
+      },
+      "names": {
+       "size_hint": 2
+      },
+      "per_crate": {
+       "itertools": 2
+      },
+      "size": 2,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "itertools",
+       "exprs": 20,
+       "file": "src/peeking_take_while.rs",
+       "line": 58,
+       "path": "peeking_take_while::<PutBack<I> as PeekingNext>::peeking_next",
+       "stmts": 1
+      },
+      "form": "0fcb458efddea074ce60a8c3906a80005506920d8b8662ea2782d72b3e4750c4",
+      "kinds": {
+       "impl method": 2
+      },
+      "names": {
+       "peeking_next": 2
+      },
+      "per_crate": {
+       "itertools": 2
+      },
+      "size": 2,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 72,
+       "file": "src/arch/all/memchr.rs",
+       "line": 437,
+       "path": "arch::all::memchr::Two::find_raw",
+       "stmts": 11
+      },
+      "form": "1d3fd17d6abeb29627cd0ec80c23e44d5fd18cdc5bc76daff8076d35030fbac7",
+      "kinds": {
+       "impl method": 2
+      },
+      "names": {
+       "find_raw": 2
+      },
+      "per_crate": {
+       "memchr": 2
+      },
+      "size": 2,
+      "trivial": false
+     }
+    ],
+    "not_trivial": {
+     "foldable": {
+      "across": 0,
+      "pooled": 37,
+      "within": 37
+     },
+     "functions": 2009,
+     "share_across": 0.0,
+     "share_across_of_all": 0.0,
+     "share_either": 0.031857,
+     "share_within": 0.031857,
+     "share_within_of_all": 0.030047,
+     "twin_across": 0,
+     "twin_either": 64,
+     "twin_within": 64
+    },
+    "share_across": 0.0,
+    "share_either": 0.032864,
+    "share_within": 0.032864,
+    "split": {
+     "has_macro_call": {
+      "false": {
+       "functions": 1491,
+       "share_across": 0.0,
+       "share_either": 0.040912,
+       "share_within": 0.040912,
+       "twin_across": 0,
+       "twin_either": 61,
+       "twin_within": 61
+      },
+      "true": {
+       "functions": 639,
+       "share_across": 0.0,
+       "share_either": 0.014085,
+       "share_within": 0.014085,
+       "twin_across": 0,
+       "twin_either": 9,
+       "twin_within": 9
+      }
+     },
+     "has_unsafe": {
+      "false": {
+       "functions": 1876,
+       "share_across": 0.0,
+       "share_either": 0.035181,
+       "share_within": 0.035181,
+       "twin_across": 0,
+       "twin_either": 66,
+       "twin_within": 66
+      },
+      "true": {
+       "functions": 254,
+       "share_across": 0.0,
+       "share_either": 0.015748,
+       "share_within": 0.015748,
+       "twin_across": 0,
+       "twin_either": 4,
+       "twin_within": 4
+      }
+     }
+    },
+    "twin_across": 0,
+    "twin_either": 70,
+    "twin_within": 70
+   }
+  },
+  "k1": {
+   "all": {
+    "by_crate": {
+     "base64": {
+      "functions": 142,
+      "share_across": 0.0,
+      "share_either": 0.077465,
+      "share_within": 0.077465,
+      "twin_across": 0,
+      "twin_either": 11,
+      "twin_within": 11
+     },
+     "bitflags": {
+      "functions": 60,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "block-buffer": {
+      "functions": 48,
+      "share_across": 0.0,
+      "share_either": 0.125,
+      "share_within": 0.125,
+      "twin_across": 0,
+      "twin_either": 6,
+      "twin_within": 6
+     },
+     "crypto-common": {
+      "functions": 29,
+      "share_across": 0.0,
+      "share_either": 0.068966,
+      "share_within": 0.068966,
+      "twin_across": 0,
+      "twin_either": 2,
+      "twin_within": 2
+     },
+     "digest": {
+      "functions": 88,
+      "share_across": 0.011364,
+      "share_either": 0.102273,
+      "share_within": 0.090909,
+      "twin_across": 1,
+      "twin_either": 9,
+      "twin_within": 8
+     },
+     "getrandom": {
+      "functions": 95,
+      "share_across": 0.010526,
+      "share_either": 0.010526,
+      "share_within": 0.0,
+      "twin_across": 1,
+      "twin_either": 1,
+      "twin_within": 0
+     },
+     "hashbrown": {
+      "functions": 831,
+      "share_across": 0.11432,
+      "share_either": 0.281588,
+      "share_within": 0.250301,
+      "twin_across": 95,
+      "twin_either": 234,
+      "twin_within": 208
+     },
+     "indexmap": {
+      "functions": 753,
+      "share_across": 0.098274,
+      "share_either": 0.25498,
+      "share_within": 0.220452,
+      "twin_across": 74,
+      "twin_either": 192,
+      "twin_within": 166
+     },
+     "itertools": {
+      "functions": 640,
+      "share_across": 0.01875,
+      "share_either": 0.078125,
+      "share_within": 0.070312,
+      "twin_across": 12,
+      "twin_either": 50,
+      "twin_within": 45
+     },
+     "itoa": {
+      "functions": 10,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "libc": {
+      "functions": 314,
+      "share_across": 0.003185,
+      "share_either": 0.519108,
+      "share_within": 0.515924,
+      "twin_across": 1,
+      "twin_either": 163,
+      "twin_within": 162
+     },
+     "memchr": {
+      "functions": 522,
+      "share_across": 0.007663,
+      "share_either": 0.438697,
+      "share_within": 0.434866,
+      "twin_across": 4,
+      "twin_either": 229,
+      "twin_within": 227
+     },
+     "proc-macro2": {
+      "functions": 441,
+      "share_across": 0.034014,
+      "share_either": 0.129252,
+      "share_within": 0.120181,
+      "twin_across": 15,
+      "twin_either": 57,
+      "twin_within": 53
+     },
+     "quote": {
+      "functions": 99,
+      "share_across": 0.020202,
+      "share_either": 0.272727,
+      "share_within": 0.272727,
+      "twin_across": 2,
+      "twin_either": 27,
+      "twin_within": 27
+     },
+     "rand": {
+      "functions": 192,
+      "share_across": 0.03125,
+      "share_either": 0.104167,
+      "share_within": 0.083333,
+      "twin_across": 6,
+      "twin_either": 20,
+      "twin_within": 16
+     },
+     "rand_core": {
+      "functions": 42,
+      "share_across": 0.0,
+      "share_either": 0.190476,
+      "share_within": 0.190476,
+      "twin_across": 0,
+      "twin_either": 8,
+      "twin_within": 8
+     },
+     "sha2": {
+      "functions": 112,
+      "share_across": 0.0,
+      "share_either": 0.196429,
+      "share_within": 0.196429,
+      "twin_across": 0,
+      "twin_either": 22,
+      "twin_within": 22
+     },
+     "syn": {
+      "functions": 3018,
+      "share_across": 0.006627,
+      "share_either": 0.082836,
+      "share_within": 0.080848,
+      "twin_across": 20,
+      "twin_either": 250,
+      "twin_within": 244
+     },
+     "windows-sys": {
+      "functions": 8928,
+      "share_across": 0.0,
+      "share_either": 0.999664,
+      "share_within": 0.999664,
+      "twin_across": 0,
+      "twin_either": 8925,
+      "twin_within": 8925
+     }
+    },
+    "by_kind": {
+     "free fn": {
+      "functions": 1562,
+      "share_across": 0.001921,
+      "share_either": 0.085787,
+      "share_within": 0.083867,
+      "twin_across": 3,
+      "twin_either": 134,
+      "twin_within": 131
+     },
+     "impl method": {
+      "functions": 13964,
+      "share_across": 0.016256,
+      "share_either": 0.720925,
+      "share_within": 0.715769,
+      "twin_across": 227,
+      "twin_either": 10067,
+      "twin_within": 9995
+     },
+     "trait default method": {
+      "functions": 838,
+      "share_across": 0.001193,
+      "share_either": 0.005967,
+      "share_within": 0.004773,
+      "twin_across": 1,
+      "twin_either": 5,
+      "twin_within": 4
+     }
+    },
+    "foldable": {
+     "across": 58,
+     "pooled": 9794,
+     "share_across": 0.003544,
+     "share_pooled": 0.598509,
+     "share_within": 0.594965,
+     "within": 9736
+    },
+    "forms": 6570,
+    "functions": 16364,
+    "group_sizes": {
+     "1": 6158,
+     "11": 1,
+     "15": 4,
+     "17": 2,
+     "18": 2,
+     "19": 1,
+     "2": 260,
+     "20": 1,
+     "3": 70,
+     "4": 26,
+     "5": 21,
+     "6": 8,
+     "7": 10,
+     "8": 1,
+     "8925": 1,
+     "9": 4
+    },
+    "group_sizes_within": {
+     "1": 6234,
+     "12": 1,
+     "14": 1,
+     "15": 6,
+     "18": 2,
+     "2": 252,
+     "3": 64,
+     "4": 25,
+     "5": 19,
+     "6": 6,
+     "7": 12,
+     "8": 3,
+     "8925": 1,
+     "9": 2
+    },
+    "largest": [
+     {
+      "crates": 1,
+      "first": {
+       "crate": "windows-sys",
+       "exprs": 3,
+       "file": "src/Windows/Wdk/Devices/HumanInterfaceDevice/mod.rs",
+       "line": 21,
+       "path": "Windows::Wdk::Devices::HumanInterfaceDevice::<HID_XFER_PACKET as Default>::default",
+       "stmts": 1
+      },
+      "form": "cf1cb702ced21a81eacee67682b9bb9cc1a784d79fe696fed1c6cfebc134d927",
+      "kinds": {
+       "impl method": 8925
+      },
+      "names": {
+       "default": 8925
+      },
+      "per_crate": {
+       "windows-sys": 8925
+      },
+      "size": 8925,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 6,
+       "file": "src/map.rs",
+       "line": 2170,
+       "path": "map::<Iter<'_,K,V> as fmt::Debug>::fmt",
+       "stmts": 1
+      },
+      "form": "3e3871f8e26212efc6cd5ac0084c07929b58dd78c16098949f0f34b0eae5e8be",
+      "kinds": {
+       "impl method": 20
+      },
+      "names": {
+       "fmt": 20
+      },
+      "per_crate": {
+       "hashbrown": 12,
+       "indexmap": 8
+      },
+      "size": 20,
+      "trivial": false
+     },
+     {
+      "crates": 3,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/map.rs",
+       "line": 2329,
+       "path": "map::<IntoKeys<K,V,A> as ExactSizeIterator>::len",
+       "stmts": 1
+      },
+      "form": "bb5ec1414d62dd02c0319bbcfb116da3db72cb12bdf1d64cddfbfa484c2c4b0b",
+      "kinds": {
+       "impl method": 19
+      },
+      "names": {
+       "len": 19
+      },
+      "per_crate": {
+       "hashbrown": 15,
+       "proc-macro2": 1,
+       "syn": 3
+      },
+      "size": 19,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 3,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 366,
+       "path": "arch::aarch64::neon::memchr::<OneIter<'a,'h> as Iterator>::size_hint",
+       "stmts": 1
+      },
+      "form": "c0f7becf49bbc90c3e26d53bb51e3e31dd5443deaf916f6770b5b2e2228c32df",
+      "kinds": {
+       "impl method": 18
+      },
+      "names": {
+       "size_hint": 18
+      },
+      "per_crate": {
+       "memchr": 18
+      },
+      "size": 18,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 2,
+       "file": "src/buffer.rs",
+       "line": 413,
+       "path": "buffer::<Cursor<'a> as Clone>::clone",
+       "stmts": 1
+      },
+      "form": "fe502491a0b004c93c7b3d876beaaacb349510c6712814e59be0c83124c11623",
+      "kinds": {
+       "impl method": 18
+      },
+      "names": {
+       "clone": 18
+      },
+      "per_crate": {
+       "syn": 18
+      },
+      "size": 18,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/map.rs",
+       "line": 2314,
+       "path": "map::<IntoKeys<K,V,A> as Iterator>::size_hint",
+       "stmts": 1
+      },
+      "form": "7af6c71dba497e425713f0cbd6669f202c5fc8c1296f46a55a6580533c02298c",
+      "kinds": {
+       "impl method": 17
+      },
+      "names": {
+       "size_hint": 17
+      },
+      "per_crate": {
+       "hashbrown": 15,
+       "proc-macro2": 2
+      },
+      "size": 17,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/set.rs",
+       "line": 1789,
+       "path": "set::<Iter<'_,K> as ExactSizeIterator>::len",
+       "stmts": 1
+      },
+      "form": "175b33f598a254b82f921b9bf4828799ff3cb43f7b05ab1e8591f433643b0cd1",
+      "kinds": {
+       "impl method": 17
+      },
+      "names": {
+       "len": 17
+      },
+      "per_crate": {
+       "hashbrown": 3,
+       "indexmap": 14
+      },
+      "size": 17,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 10,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 94,
+       "path": "arch::aarch64::neon::memchr::One::find",
+       "stmts": 1
+      },
+      "form": "07102aecbdd6d0b4f24f199732c2fb7251d20d67e8deddc4a57d06135f758de8",
+      "kinds": {
+       "impl method": 15
+      },
+      "names": {
+       "find": 15
+      },
+      "per_crate": {
+       "memchr": 15
+      },
+      "size": 15,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 10,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 110,
+       "path": "arch::aarch64::neon::memchr::One::rfind",
+       "stmts": 1
+      },
+      "form": "450270e0418a0df397a1a8ad5013b82a9e2c5921ef52f7b8c232618ef6ed08bb",
+      "kinds": {
+       "impl method": 15
+      },
+      "names": {
+       "rfind": 15
+      },
+      "per_crate": {
+       "memchr": 15
+      },
+      "size": 15,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 10,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 349,
+       "path": "arch::aarch64::neon::memchr::<OneIter<'a,'h> as Iterator>::next",
+       "stmts": 1
+      },
+      "form": "f31351f59e5e79aea7f617938688b1433895ad5894fe0dc595b1678174d18d0b",
+      "kinds": {
+       "impl method": 15
+      },
+      "names": {
+       "next": 15
+      },
+      "per_crate": {
+       "memchr": 15
+      },
+      "size": 15,
+      "trivial": false
+     }
+    ],
+    "not_trivial": {
+     "foldable": {
+      "across": 16,
+      "pooled": 340,
+      "within": 324
+     },
+     "functions": 4585,
+     "share_across": 0.012868,
+     "share_across_of_all": 0.003605,
+     "share_either": 0.109706,
+     "share_within": 0.104471,
+     "share_within_of_all": 0.029272,
+     "twin_across": 59,
+     "twin_either": 503,
+     "twin_within": 479
+    },
+    "share_across": 0.014116,
+    "share_either": 0.623686,
+    "share_within": 0.619042,
+    "split": {
+     "has_macro_call": {
+      "false": {
+       "functions": 15489,
+       "share_across": 0.014914,
+       "share_either": 0.656724,
+       "share_within": 0.651817,
+       "twin_across": 231,
+       "twin_either": 10172,
+       "twin_within": 10096
+      },
+      "true": {
+       "functions": 875,
+       "share_across": 0.0,
+       "share_either": 0.038857,
+       "share_within": 0.038857,
+       "twin_across": 0,
+       "twin_either": 34,
+       "twin_within": 34
+      }
+     },
+     "has_unsafe": {
+      "false": {
+       "functions": 6439,
+       "share_across": 0.035875,
+       "share_either": 0.14816,
+       "share_within": 0.136357,
+       "twin_across": 231,
+       "twin_either": 954,
+       "twin_within": 878
+      },
+      "true": {
+       "functions": 9925,
+       "share_across": 0.0,
+       "share_either": 0.932191,
+       "share_within": 0.932191,
+       "twin_across": 0,
+       "twin_either": 9252,
+       "twin_within": 9252
+      }
+     }
+    },
+    "twin_across": 231,
+    "twin_either": 10206,
+    "twin_within": 10130
+   },
+   "over": {
+    "by_crate": {
+     "base64": {
+      "functions": 41,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "bitflags": {
+      "functions": 13,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "block-buffer": {
+      "functions": 17,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "crypto-common": {
+      "functions": 5,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "digest": {
+      "functions": 26,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "getrandom": {
+      "functions": 49,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "hashbrown": {
+      "functions": 111,
+      "share_across": 0.0,
+      "share_either": 0.036036,
+      "share_within": 0.036036,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "indexmap": {
+      "functions": 113,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "itertools": {
+      "functions": 173,
+      "share_across": 0.0,
+      "share_either": 0.023121,
+      "share_within": 0.023121,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "itoa": {
+      "functions": 6,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "libc": {
+      "functions": 23,
+      "share_across": 0.0,
+      "share_either": 0.130435,
+      "share_within": 0.130435,
+      "twin_across": 0,
+      "twin_either": 3,
+      "twin_within": 3
+     },
+     "memchr": {
+      "functions": 119,
+      "share_across": 0.0,
+      "share_either": 0.033613,
+      "share_within": 0.033613,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "proc-macro2": {
+      "functions": 98,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "quote": {
+      "functions": 6,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "rand": {
+      "functions": 61,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "rand_core": {
+      "functions": 14,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "sha2": {
+      "functions": 65,
+      "share_across": 0.0,
+      "share_either": 0.153846,
+      "share_within": 0.153846,
+      "twin_across": 0,
+      "twin_either": 10,
+      "twin_within": 10
+     },
+     "syn": {
+      "functions": 1187,
+      "share_across": 0.0,
+      "share_either": 0.037911,
+      "share_within": 0.037911,
+      "twin_across": 0,
+      "twin_either": 45,
+      "twin_within": 45
+     },
+     "windows-sys": {
+      "functions": 3,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     }
+    },
+    "by_kind": {
+     "free fn": {
+      "functions": 785,
+      "share_across": 0.0,
+      "share_either": 0.016561,
+      "share_within": 0.016561,
+      "twin_across": 0,
+      "twin_either": 13,
+      "twin_within": 13
+     },
+     "impl method": {
+      "functions": 1291,
+      "share_across": 0.0,
+      "share_either": 0.044152,
+      "share_within": 0.044152,
+      "twin_across": 0,
+      "twin_either": 57,
+      "twin_within": 57
+     },
+     "trait default method": {
+      "functions": 54,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     }
+    },
+    "foldable": {
+     "across": 0,
+     "pooled": 40,
+     "share_across": 0.0,
+     "share_pooled": 0.018779,
+     "share_within": 0.018779,
+     "within": 40
+    },
+    "forms": 2090,
+    "functions": 2130,
+    "group_sizes": {
+     "1": 2060,
+     "2": 23,
+     "3": 4,
+     "4": 3
+    },
+    "group_sizes_within": {
+     "1": 2060,
+     "2": 23,
+     "3": 4,
+     "4": 3
+    },
+    "largest": [
+     {
+      "crates": 1,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/control/group/generic.rs",
+       "line": 58,
+       "path": "control::group::generic::Group::static_empty",
+       "stmts": 3
+      },
+      "form": "bd998b5e036fd8c571b89478477d05b4c952c24703414f9d0872eb2a35bb5d75",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "static_empty": 4
+      },
+      "per_crate": {
+       "hashbrown": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 23,
+       "file": "src/gen/debug.rs",
+       "line": 1389,
+       "path": "gen::debug::crate::ForeignItemMacro::debug",
+       "stmts": 5
+      },
+      "form": "de0b59d7f1501199570747de0c6f9818783dd3c1a2699a3fc942c749ab3dbd84",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "debug": 4
+      },
+      "per_crate": {
+       "syn": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 12,
+       "file": "src/gen/hash.rs",
+       "line": 1210,
+       "path": "gen::hash::<crate::ForeignItemMacro as Hash>::hash",
+       "stmts": 3
+      },
+      "form": "396545103477995ce867db1412b0a9cf98ff793b4f52454c914f65e24dcd7bb2",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "hash": 4
+      },
+      "per_crate": {
+       "syn": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "libc",
+       "exprs": 27,
+       "file": "src/new/glibc/sysdeps/powerpc/nptl/bits/struct_mutex.rs",
+       "line": 5,
+       "path": "new::glibc::sysdeps::powerpc::nptl::bits::struct_mutex::__PTHREAD_MUTEX_INITIALIZER",
+       "stmts": 6
+      },
+      "form": "dfed8cf2bd96ab7b4486878ebed8599cef962cc349597123096673cc7c434ac1",
+      "kinds": {
+       "free fn": 3
+      },
+      "names": {
+       "__PTHREAD_MUTEX_INITIALIZER": 3
+      },
+      "per_crate": {
+       "libc": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 17,
+       "file": "src/gen/debug.rs",
+       "line": 816,
+       "path": "gen::debug::crate::ExprInfer::debug",
+       "stmts": 4
+      },
+      "form": "cfb6426c64937ae3fe2734e3eb2f7f279fbfe07fdea96c5f579b87ca9a6e0f1b",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "debug": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 23,
+       "file": "src/gen/debug.rs",
+       "line": 1122,
+       "path": "gen::debug::crate::ExprTuple::debug",
+       "stmts": 5
+      },
+      "form": "451ea92e48dd69f8f87e96c4dd558eb8834c149e2be0b054b965a1bd7b21c66e",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "debug": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 13,
+       "file": "src/item.rs",
+       "line": 3732,
+       "path": "item::printing::<TraitItemMacro as ToTokens>::to_tokens",
+       "stmts": 3
+      },
+      "form": "287f9770c739bca94a25f38157c6264059e959e444adf4ee4b90ebc676343840",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "to_tokens": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "itertools",
+       "exprs": 31,
+       "file": "src/combinations.rs",
+       "line": 244,
+       "path": "combinations::<CombinationsGeneric<I,Idx> as Iterator>::size_hint",
+       "stmts": 4
+      },
+      "form": "be69c8ee2c919095afe6b0ae6b7136e65725d9a8e5aeb254b2521d58743ea9a5",
+      "kinds": {
+       "impl method": 2
+      },
+      "names": {
+       "size_hint": 2
+      },
+      "per_crate": {
+       "itertools": 2
+      },
+      "size": 2,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "itertools",
+       "exprs": 20,
+       "file": "src/peeking_take_while.rs",
+       "line": 58,
+       "path": "peeking_take_while::<PutBack<I> as PeekingNext>::peeking_next",
+       "stmts": 1
+      },
+      "form": "df32addd320c092cf56a5b8255a31b9fa581f03d5537a22e5e45ae49ff40a3b4",
+      "kinds": {
+       "impl method": 2
+      },
+      "names": {
+       "peeking_next": 2
+      },
+      "per_crate": {
+       "itertools": 2
+      },
+      "size": 2,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 72,
+       "file": "src/arch/all/memchr.rs",
+       "line": 437,
+       "path": "arch::all::memchr::Two::find_raw",
+       "stmts": 11
+      },
+      "form": "cdf2d62f0d38fdb5623f129c096c4438acd7b5647262fb05744a2a1830a43bce",
+      "kinds": {
+       "impl method": 2
+      },
+      "names": {
+       "find_raw": 2
+      },
+      "per_crate": {
+       "memchr": 2
+      },
+      "size": 2,
+      "trivial": false
+     }
+    ],
+    "not_trivial": {
+     "foldable": {
+      "across": 0,
+      "pooled": 37,
+      "within": 37
+     },
+     "functions": 2009,
+     "share_across": 0.0,
+     "share_across_of_all": 0.0,
+     "share_either": 0.031857,
+     "share_within": 0.031857,
+     "share_within_of_all": 0.030047,
+     "twin_across": 0,
+     "twin_either": 64,
+     "twin_within": 64
+    },
+    "share_across": 0.0,
+    "share_either": 0.032864,
+    "share_within": 0.032864,
+    "split": {
+     "has_macro_call": {
+      "false": {
+       "functions": 1491,
+       "share_across": 0.0,
+       "share_either": 0.040912,
+       "share_within": 0.040912,
+       "twin_across": 0,
+       "twin_either": 61,
+       "twin_within": 61
+      },
+      "true": {
+       "functions": 639,
+       "share_across": 0.0,
+       "share_either": 0.014085,
+       "share_within": 0.014085,
+       "twin_across": 0,
+       "twin_either": 9,
+       "twin_within": 9
+      }
+     },
+     "has_unsafe": {
+      "false": {
+       "functions": 1876,
+       "share_across": 0.0,
+       "share_either": 0.035181,
+       "share_within": 0.035181,
+       "twin_across": 0,
+       "twin_either": 66,
+       "twin_within": 66
+      },
+      "true": {
+       "functions": 254,
+       "share_across": 0.0,
+       "share_either": 0.015748,
+       "share_within": 0.015748,
+       "twin_across": 0,
+       "twin_either": 4,
+       "twin_within": 4
+      }
+     }
+    },
+    "twin_across": 0,
+    "twin_either": 70,
+    "twin_within": 70
+   }
+  },
+  "k1p": {
+   "all": {
+    "by_crate": {
+     "base64": {
+      "functions": 142,
+      "share_across": 0.0,
+      "share_either": 0.077465,
+      "share_within": 0.077465,
+      "twin_across": 0,
+      "twin_either": 11,
+      "twin_within": 11
+     },
+     "bitflags": {
+      "functions": 60,
+      "share_across": 0.016667,
+      "share_either": 0.016667,
+      "share_within": 0.0,
+      "twin_across": 1,
+      "twin_either": 1,
+      "twin_within": 0
+     },
+     "block-buffer": {
+      "functions": 48,
+      "share_across": 0.020833,
+      "share_either": 0.145833,
+      "share_within": 0.125,
+      "twin_across": 1,
+      "twin_either": 7,
+      "twin_within": 6
+     },
+     "crypto-common": {
+      "functions": 29,
+      "share_across": 0.103448,
+      "share_either": 0.172414,
+      "share_within": 0.172414,
+      "twin_across": 3,
+      "twin_either": 5,
+      "twin_within": 5
+     },
+     "digest": {
+      "functions": 88,
+      "share_across": 0.056818,
+      "share_either": 0.147727,
+      "share_within": 0.136364,
+      "twin_across": 5,
+      "twin_either": 13,
+      "twin_within": 12
+     },
+     "getrandom": {
+      "functions": 95,
+      "share_across": 0.010526,
+      "share_either": 0.010526,
+      "share_within": 0.0,
+      "twin_across": 1,
+      "twin_either": 1,
+      "twin_within": 0
+     },
+     "hashbrown": {
+      "functions": 831,
+      "share_across": 0.12154,
+      "share_either": 0.292419,
+      "share_within": 0.261131,
+      "twin_across": 101,
+      "twin_either": 243,
+      "twin_within": 217
+     },
+     "indexmap": {
+      "functions": 753,
+      "share_across": 0.098274,
+      "share_either": 0.265604,
+      "share_within": 0.231076,
+      "twin_across": 74,
+      "twin_either": 200,
+      "twin_within": 174
+     },
+     "itertools": {
+      "functions": 640,
+      "share_across": 0.01875,
+      "share_either": 0.079687,
+      "share_within": 0.071875,
+      "twin_across": 12,
+      "twin_either": 51,
+      "twin_within": 46
+     },
+     "itoa": {
+      "functions": 10,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "libc": {
+      "functions": 314,
+      "share_across": 0.003185,
+      "share_either": 0.519108,
+      "share_within": 0.515924,
+      "twin_across": 1,
+      "twin_either": 163,
+      "twin_within": 162
+     },
+     "memchr": {
+      "functions": 522,
+      "share_across": 0.007663,
+      "share_either": 0.438697,
+      "share_within": 0.434866,
+      "twin_across": 4,
+      "twin_either": 229,
+      "twin_within": 227
+     },
+     "proc-macro2": {
+      "functions": 441,
+      "share_across": 0.036281,
+      "share_either": 0.136054,
+      "share_within": 0.124717,
+      "twin_across": 16,
+      "twin_either": 60,
+      "twin_within": 55
+     },
+     "quote": {
+      "functions": 99,
+      "share_across": 0.020202,
+      "share_either": 0.292929,
+      "share_within": 0.292929,
+      "twin_across": 2,
+      "twin_either": 29,
+      "twin_within": 29
+     },
+     "rand": {
+      "functions": 192,
+      "share_across": 0.03125,
+      "share_either": 0.104167,
+      "share_within": 0.083333,
+      "twin_across": 6,
+      "twin_either": 20,
+      "twin_within": 16
+     },
+     "rand_core": {
+      "functions": 42,
+      "share_across": 0.0,
+      "share_either": 0.190476,
+      "share_within": 0.190476,
+      "twin_across": 0,
+      "twin_either": 8,
+      "twin_within": 8
+     },
+     "sha2": {
+      "functions": 112,
+      "share_across": 0.017857,
+      "share_either": 0.321429,
+      "share_within": 0.321429,
+      "twin_across": 2,
+      "twin_either": 36,
+      "twin_within": 36
+     },
+     "syn": {
+      "functions": 3018,
+      "share_across": 0.00729,
+      "share_either": 0.130881,
+      "share_within": 0.128893,
+      "twin_across": 22,
+      "twin_either": 395,
+      "twin_within": 389
+     },
+     "windows-sys": {
+      "functions": 8928,
+      "share_across": 0.0,
+      "share_either": 0.999664,
+      "share_within": 0.999664,
+      "twin_across": 0,
+      "twin_either": 8925,
+      "twin_within": 8925
+     }
+    },
+    "by_kind": {
+     "free fn": {
+      "functions": 1562,
+      "share_across": 0.001921,
+      "share_either": 0.09219,
+      "share_within": 0.090269,
+      "twin_across": 3,
+      "twin_either": 144,
+      "twin_within": 141
+     },
+     "impl method": {
+      "functions": 13964,
+      "share_across": 0.017688,
+      "share_either": 0.733887,
+      "share_within": 0.728516,
+      "twin_across": 247,
+      "twin_either": 10248,
+      "twin_within": 10173
+     },
+     "trait default method": {
+      "functions": 838,
+      "share_across": 0.001193,
+      "share_either": 0.005967,
+      "share_within": 0.004773,
+      "twin_across": 1,
+      "twin_either": 5,
+      "twin_within": 4
+     }
+    },
+    "foldable": {
+     "across": 63,
+     "pooled": 9967,
+     "share_across": 0.00385,
+     "share_pooled": 0.609081,
+     "share_within": 0.605231,
+     "within": 9904
+    },
+    "forms": 6397,
+    "functions": 16364,
+    "group_sizes": {
+     "1": 5967,
+     "10": 1,
+     "11": 1,
+     "114": 1,
+     "12": 1,
+     "15": 4,
+     "17": 2,
+     "18": 2,
+     "19": 1,
+     "2": 266,
+     "20": 1,
+     "3": 73,
+     "4": 28,
+     "5": 22,
+     "6": 9,
+     "7": 11,
+     "8": 2,
+     "8925": 1,
+     "9": 4
+    },
+    "group_sizes_within": {
+     "1": 6046,
+     "10": 1,
+     "114": 1,
+     "12": 1,
+     "14": 1,
+     "15": 6,
+     "18": 2,
+     "2": 259,
+     "3": 69,
+     "4": 26,
+     "5": 21,
+     "6": 7,
+     "7": 13,
+     "8": 4,
+     "8925": 1,
+     "9": 2
+    },
+    "largest": [
+     {
+      "crates": 1,
+      "first": {
+       "crate": "windows-sys",
+       "exprs": 3,
+       "file": "src/Windows/Wdk/Devices/HumanInterfaceDevice/mod.rs",
+       "line": 21,
+       "path": "Windows::Wdk::Devices::HumanInterfaceDevice::<HID_XFER_PACKET as Default>::default",
+       "stmts": 1
+      },
+      "form": "cf1cb702ced21a81eacee67682b9bb9cc1a784d79fe696fed1c6cfebc134d927",
+      "kinds": {
+       "impl method": 8925
+      },
+      "names": {
+       "default": 8925
+      },
+      "per_crate": {
+       "windows-sys": 8925
+      },
+      "size": 8925,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 4,
+       "file": "src/gen/debug.rs",
+       "line": 19,
+       "path": "gen::debug::<crate::AngleBracketedGenericArguments as Debug>::fmt",
+       "stmts": 1
+      },
+      "form": "f06e980bcdf128b54b6dc1690390a523978257293c2bfc890d266a492c723c33",
+      "kinds": {
+       "impl method": 114
+      },
+      "names": {
+       "fmt": 114
+      },
+      "per_crate": {
+       "syn": 114
+      },
+      "size": 114,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 6,
+       "file": "src/map.rs",
+       "line": 2170,
+       "path": "map::<Iter<'_,K,V> as fmt::Debug>::fmt",
+       "stmts": 1
+      },
+      "form": "3e3871f8e26212efc6cd5ac0084c07929b58dd78c16098949f0f34b0eae5e8be",
+      "kinds": {
+       "impl method": 20
+      },
+      "names": {
+       "fmt": 20
+      },
+      "per_crate": {
+       "hashbrown": 12,
+       "indexmap": 8
+      },
+      "size": 20,
+      "trivial": false
+     },
+     {
+      "crates": 3,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/map.rs",
+       "line": 2329,
+       "path": "map::<IntoKeys<K,V,A> as ExactSizeIterator>::len",
+       "stmts": 1
+      },
+      "form": "bb5ec1414d62dd02c0319bbcfb116da3db72cb12bdf1d64cddfbfa484c2c4b0b",
+      "kinds": {
+       "impl method": 19
+      },
+      "names": {
+       "len": 19
+      },
+      "per_crate": {
+       "hashbrown": 15,
+       "proc-macro2": 1,
+       "syn": 3
+      },
+      "size": 19,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 3,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 366,
+       "path": "arch::aarch64::neon::memchr::<OneIter<'a,'h> as Iterator>::size_hint",
+       "stmts": 1
+      },
+      "form": "c0f7becf49bbc90c3e26d53bb51e3e31dd5443deaf916f6770b5b2e2228c32df",
+      "kinds": {
+       "impl method": 18
+      },
+      "names": {
+       "size_hint": 18
+      },
+      "per_crate": {
+       "memchr": 18
+      },
+      "size": 18,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 2,
+       "file": "src/buffer.rs",
+       "line": 413,
+       "path": "buffer::<Cursor<'a> as Clone>::clone",
+       "stmts": 1
+      },
+      "form": "fe502491a0b004c93c7b3d876beaaacb349510c6712814e59be0c83124c11623",
+      "kinds": {
+       "impl method": 18
+      },
+      "names": {
+       "clone": 18
+      },
+      "per_crate": {
+       "syn": 18
+      },
+      "size": 18,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/map.rs",
+       "line": 2314,
+       "path": "map::<IntoKeys<K,V,A> as Iterator>::size_hint",
+       "stmts": 1
+      },
+      "form": "7af6c71dba497e425713f0cbd6669f202c5fc8c1296f46a55a6580533c02298c",
+      "kinds": {
+       "impl method": 17
+      },
+      "names": {
+       "size_hint": 17
+      },
+      "per_crate": {
+       "hashbrown": 15,
+       "proc-macro2": 2
+      },
+      "size": 17,
+      "trivial": true
+     },
+     {
+      "crates": 2,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/set.rs",
+       "line": 1789,
+       "path": "set::<Iter<'_,K> as ExactSizeIterator>::len",
+       "stmts": 1
+      },
+      "form": "175b33f598a254b82f921b9bf4828799ff3cb43f7b05ab1e8591f433643b0cd1",
+      "kinds": {
+       "impl method": 17
+      },
+      "names": {
+       "len": 17
+      },
+      "per_crate": {
+       "hashbrown": 3,
+       "indexmap": 14
+      },
+      "size": 17,
+      "trivial": true
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 10,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 94,
+       "path": "arch::aarch64::neon::memchr::One::find",
+       "stmts": 1
+      },
+      "form": "07102aecbdd6d0b4f24f199732c2fb7251d20d67e8deddc4a57d06135f758de8",
+      "kinds": {
+       "impl method": 15
+      },
+      "names": {
+       "find": 15
+      },
+      "per_crate": {
+       "memchr": 15
+      },
+      "size": 15,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "memchr",
+       "exprs": 10,
+       "file": "src/arch/aarch64/neon/memchr.rs",
+       "line": 110,
+       "path": "arch::aarch64::neon::memchr::One::rfind",
+       "stmts": 1
+      },
+      "form": "450270e0418a0df397a1a8ad5013b82a9e2c5921ef52f7b8c232618ef6ed08bb",
+      "kinds": {
+       "impl method": 15
+      },
+      "names": {
+       "rfind": 15
+      },
+      "per_crate": {
+       "memchr": 15
+      },
+      "size": 15,
+      "trivial": false
+     }
+    ],
+    "not_trivial": {
+     "foldable": {
+      "across": 16,
+      "pooled": 364,
+      "within": 348
+     },
+     "functions": 4585,
+     "share_across": 0.013086,
+     "share_across_of_all": 0.003667,
+     "share_either": 0.116467,
+     "share_within": 0.111232,
+     "share_within_of_all": 0.031166,
+     "twin_across": 60,
+     "twin_either": 534,
+     "twin_within": 510
+    },
+    "share_across": 0.015339,
+    "share_either": 0.635358,
+    "share_within": 0.63053,
+    "split": {
+     "has_macro_call": {
+      "false": {
+       "functions": 15489,
+       "share_across": 0.016205,
+       "share_either": 0.668474,
+       "share_within": 0.663374,
+       "twin_across": 251,
+       "twin_either": 10354,
+       "twin_within": 10275
+      },
+      "true": {
+       "functions": 875,
+       "share_across": 0.0,
+       "share_either": 0.049143,
+       "share_within": 0.049143,
+       "twin_across": 0,
+       "twin_either": 43,
+       "twin_within": 43
+      }
+     },
+     "has_unsafe": {
+      "false": {
+       "functions": 6439,
+       "share_across": 0.038981,
+       "share_either": 0.177201,
+       "share_within": 0.164932,
+       "twin_across": 251,
+       "twin_either": 1141,
+       "twin_within": 1062
+      },
+      "true": {
+       "functions": 9925,
+       "share_across": 0.0,
+       "share_either": 0.932594,
+       "share_within": 0.932594,
+       "twin_across": 0,
+       "twin_either": 9256,
+       "twin_within": 9256
+      }
+     }
+    },
+    "twin_across": 251,
+    "twin_either": 10397,
+    "twin_within": 10318
+   },
+   "over": {
+    "by_crate": {
+     "base64": {
+      "functions": 41,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "bitflags": {
+      "functions": 13,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "block-buffer": {
+      "functions": 17,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "crypto-common": {
+      "functions": 5,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "digest": {
+      "functions": 26,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "getrandom": {
+      "functions": 49,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "hashbrown": {
+      "functions": 111,
+      "share_across": 0.0,
+      "share_either": 0.036036,
+      "share_within": 0.036036,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "indexmap": {
+      "functions": 113,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "itertools": {
+      "functions": 173,
+      "share_across": 0.0,
+      "share_either": 0.023121,
+      "share_within": 0.023121,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "itoa": {
+      "functions": 6,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "libc": {
+      "functions": 23,
+      "share_across": 0.0,
+      "share_either": 0.130435,
+      "share_within": 0.130435,
+      "twin_across": 0,
+      "twin_either": 3,
+      "twin_within": 3
+     },
+     "memchr": {
+      "functions": 119,
+      "share_across": 0.0,
+      "share_either": 0.033613,
+      "share_within": 0.033613,
+      "twin_across": 0,
+      "twin_either": 4,
+      "twin_within": 4
+     },
+     "proc-macro2": {
+      "functions": 98,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "quote": {
+      "functions": 6,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "rand": {
+      "functions": 61,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "rand_core": {
+      "functions": 14,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     },
+     "sha2": {
+      "functions": 65,
+      "share_across": 0.0,
+      "share_either": 0.184615,
+      "share_within": 0.184615,
+      "twin_across": 0,
+      "twin_either": 12,
+      "twin_within": 12
+     },
+     "syn": {
+      "functions": 1187,
+      "share_across": 0.0,
+      "share_either": 0.04802,
+      "share_within": 0.04802,
+      "twin_across": 0,
+      "twin_either": 57,
+      "twin_within": 57
+     },
+     "windows-sys": {
+      "functions": 3,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     }
+    },
+    "by_kind": {
+     "free fn": {
+      "functions": 785,
+      "share_across": 0.0,
+      "share_either": 0.016561,
+      "share_within": 0.016561,
+      "twin_across": 0,
+      "twin_either": 13,
+      "twin_within": 13
+     },
+     "impl method": {
+      "functions": 1291,
+      "share_across": 0.0,
+      "share_either": 0.054996,
+      "share_within": 0.054996,
+      "twin_across": 0,
+      "twin_either": 71,
+      "twin_within": 71
+     },
+     "trait default method": {
+      "functions": 54,
+      "share_across": 0.0,
+      "share_either": 0.0,
+      "share_within": 0.0,
+      "twin_across": 0,
+      "twin_either": 0,
+      "twin_within": 0
+     }
+    },
+    "foldable": {
+     "across": 0,
+     "pooled": 48,
+     "share_across": 0.0,
+     "share_pooled": 0.022535,
+     "share_within": 0.022535,
+     "within": 48
+    },
+    "forms": 2082,
+    "functions": 2130,
+    "group_sizes": {
+     "1": 2046,
+     "2": 27,
+     "3": 6,
+     "4": 3
+    },
+    "group_sizes_within": {
+     "1": 2046,
+     "2": 27,
+     "3": 6,
+     "4": 3
+    },
+    "largest": [
+     {
+      "crates": 1,
+      "first": {
+       "crate": "hashbrown",
+       "exprs": 3,
+       "file": "src/control/group/generic.rs",
+       "line": 58,
+       "path": "control::group::generic::Group::static_empty",
+       "stmts": 3
+      },
+      "form": "0199a966de8ca671c08c430f00bbcccdb997526f2cb41c5c58d99361e9bcadef",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "static_empty": 4
+      },
+      "per_crate": {
+       "hashbrown": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 23,
+       "file": "src/gen/debug.rs",
+       "line": 1389,
+       "path": "gen::debug::crate::ForeignItemMacro::debug",
+       "stmts": 5
+      },
+      "form": "93e84fd3384155594288f72f814e5283ea2f8dca7af5cedff9491c7c9a1a81fa",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "debug": 4
+      },
+      "per_crate": {
+       "syn": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 12,
+       "file": "src/gen/hash.rs",
+       "line": 1210,
+       "path": "gen::hash::<crate::ForeignItemMacro as Hash>::hash",
+       "stmts": 3
+      },
+      "form": "396545103477995ce867db1412b0a9cf98ff793b4f52454c914f65e24dcd7bb2",
+      "kinds": {
+       "impl method": 4
+      },
+      "names": {
+       "hash": 4
+      },
+      "per_crate": {
+       "syn": 4
+      },
+      "size": 4,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "libc",
+       "exprs": 27,
+       "file": "src/new/glibc/sysdeps/powerpc/nptl/bits/struct_mutex.rs",
+       "line": 5,
+       "path": "new::glibc::sysdeps::powerpc::nptl::bits::struct_mutex::__PTHREAD_MUTEX_INITIALIZER",
+       "stmts": 6
+      },
+      "form": "985829d44e387b4b2dd89d4187f34a579de0567fdf7f91274423a6385f2e4aed",
+      "kinds": {
+       "free fn": 3
+      },
+      "names": {
+       "__PTHREAD_MUTEX_INITIALIZER": 3
+      },
+      "per_crate": {
+       "libc": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 11,
+       "file": "src/gen/debug.rs",
+       "line": 307,
+       "path": "gen::debug::<crate::ConstModifiers as Debug>::fmt",
+       "stmts": 3
+      },
+      "form": "bfd1668919b625f73d6f67e7f7edff6f0cbbadcb68a4f0ecdcfdef6bffe523a2",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "fmt": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 17,
+       "file": "src/gen/debug.rs",
+       "line": 816,
+       "path": "gen::debug::crate::ExprInfer::debug",
+       "stmts": 4
+      },
+      "form": "05b1b0db8126d316435ebb091211dd3ab9f955db9b054a8e852a7312dea32645",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "debug": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 23,
+       "file": "src/gen/debug.rs",
+       "line": 1122,
+       "path": "gen::debug::crate::ExprTuple::debug",
+       "stmts": 5
+      },
+      "form": "686f35b10266f5cbfe35d782953a9c3337c0cd677d3fdd4ca17a98fb650ceff2",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "debug": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 19,
+       "file": "src/item.rs",
+       "line": 135,
+       "path": "item::ConstModifiers::require_empty",
+       "stmts": 3
+      },
+      "form": "4800760fdf332dbe01a824a6f92ad2658a5addbf5381623da020208c6eca7889",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "require_empty": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "syn",
+       "exprs": 13,
+       "file": "src/item.rs",
+       "line": 3732,
+       "path": "item::printing::<TraitItemMacro as ToTokens>::to_tokens",
+       "stmts": 3
+      },
+      "form": "287f9770c739bca94a25f38157c6264059e959e444adf4ee4b90ebc676343840",
+      "kinds": {
+       "impl method": 3
+      },
+      "names": {
+       "to_tokens": 3
+      },
+      "per_crate": {
+       "syn": 3
+      },
+      "size": 3,
+      "trivial": false
+     },
+     {
+      "crates": 1,
+      "first": {
+       "crate": "itertools",
+       "exprs": 31,
+       "file": "src/combinations.rs",
+       "line": 244,
+       "path": "combinations::<CombinationsGeneric<I,Idx> as Iterator>::size_hint",
+       "stmts": 4
+      },
+      "form": "be69c8ee2c919095afe6b0ae6b7136e65725d9a8e5aeb254b2521d58743ea9a5",
+      "kinds": {
+       "impl method": 2
+      },
+      "names": {
+       "size_hint": 2
+      },
+      "per_crate": {
+       "itertools": 2
+      },
+      "size": 2,
+      "trivial": false
+     }
+    ],
+    "not_trivial": {
+     "foldable": {
+      "across": 0,
+      "pooled": 45,
+      "within": 45
+     },
+     "functions": 2009,
+     "share_across": 0.0,
+     "share_across_of_all": 0.0,
+     "share_either": 0.038825,
+     "share_within": 0.038825,
+     "share_within_of_all": 0.03662,
+     "twin_across": 0,
+     "twin_either": 78,
+     "twin_within": 78
+    },
+    "share_across": 0.0,
+    "share_either": 0.039437,
+    "share_within": 0.039437,
+    "split": {
+     "has_macro_call": {
+      "false": {
+       "functions": 1491,
+       "share_across": 0.0,
+       "share_either": 0.047619,
+       "share_within": 0.047619,
+       "twin_across": 0,
+       "twin_either": 71,
+       "twin_within": 71
+      },
+      "true": {
+       "functions": 639,
+       "share_across": 0.0,
+       "share_either": 0.020344,
+       "share_within": 0.020344,
+       "twin_across": 0,
+       "twin_either": 13,
+       "twin_within": 13
+      }
+     },
+     "has_unsafe": {
+      "false": {
+       "functions": 1876,
+       "share_across": 0.0,
+       "share_either": 0.042644,
+       "share_within": 0.042644,
+       "twin_across": 0,
+       "twin_either": 80,
+       "twin_within": 80
+      },
+      "true": {
+       "functions": 254,
+       "share_across": 0.0,
+       "share_either": 0.015748,
+       "share_within": 0.015748,
+       "twin_across": 0,
+       "twin_either": 4,
+       "twin_within": 4
+      }
+     }
+    },
+    "twin_across": 0,
+    "twin_either": 84,
+    "twin_within": 84
+   }
+  }
+ },
+ "lines_per_thousand": {
+  "across": {
+   "does_not_overlap_under": 5,
+   "overlaps_from": 20
+  },
+  "within": {
+   "does_not_overlap_under": 20,
+   "overlaps_from": 50
+  }
+ },
+ "parse_errors": [],
+ "skipped_files": [
+  {
+   "crate": "bitflags",
+   "file": "src/tests/all.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/all_named.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/bitflags_match.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/bits.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/clear.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/complement.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/contains.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/difference.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/empty.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/eq.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/extend.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/flag_name.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/flags.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/fmt.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/from_bits.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/from_bits_retain.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/from_bits_truncate.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/from_name.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/insert.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/intersection.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/intersects.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/is_all.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/is_empty.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/iter.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/iter_equal_names.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/known_bits.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/parser.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/remove.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/symmetric_difference.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/truncate.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/union.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/unknown.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests/unknown_bits.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "bitflags",
+   "file": "src/tests.rs",
+   "reason": "a #[cfg(test)] module"
+  },
+  {
+   "crate": "base64",
+   "file": "src/engine/naive.rs",
+   "reason": "a #[cfg(test)] module"
+  },
+  {
+   "crate": "base64",
+   "file": "src/engine/tests.rs",
+   "reason": "a #[cfg(test)] module"
+  },
+  {
+   "crate": "base64",
+   "file": "src/read/decoder_tests.rs",
+   "reason": "a #[cfg(test)] module"
+  },
+  {
+   "crate": "base64",
+   "file": "src/tests.rs",
+   "reason": "a #[cfg(test)] module"
+  },
+  {
+   "crate": "base64",
+   "file": "src/write/encoder_tests.rs",
+   "reason": "a #[cfg(test)] module"
+  },
+  {
+   "crate": "indexmap",
+   "file": "src/map/tests.rs",
+   "reason": "a #[cfg(test)] module"
+  },
+  {
+   "crate": "indexmap",
+   "file": "src/set/tests.rs",
+   "reason": "a #[cfg(test)] module"
+  },
+  {
+   "crate": "memchr",
+   "file": "src/tests/memchr/mod.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "memchr",
+   "file": "src/tests/memchr/naive.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "memchr",
+   "file": "src/tests/memchr/prop.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "memchr",
+   "file": "src/tests/mod.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "memchr",
+   "file": "src/tests/packedpair.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "memchr",
+   "file": "src/tests/substring/mod.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "memchr",
+   "file": "src/tests/substring/naive.rs",
+   "reason": "a tests, benches or examples directory"
+  },
+  {
+   "crate": "memchr",
+   "file": "src/tests/substring/prop.rs",
+   "reason": "a tests, benches or examples directory"
+  }
+ ],
+ "threshold": {
+  "min_expression_nodes": 20,
+  "min_statements": 3
+ },
+ "verdict": {
+  "across": {
+   "share": 0.0,
+   "twins": 0,
+   "word": "does not overlap"
+  },
+  "functions": 2130,
+  "on": "k1, over the threshold",
+  "within": {
+   "share": 0.032864,
+   "twins": 70,
+   "word": "not separated"
+  }
+ }
+}

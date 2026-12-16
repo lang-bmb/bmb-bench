@@ -328,6 +328,8 @@ added: bench/reuse/crates_fetch.py
 added: bench/reuse/fits.py
 added: bench/reuse/results/across-2026-12-15.json
 added: bench/reuse/results/bmb.json
+added: bench/reuse/results/crates-2026-12-16-rows.jsonl.gz
+added: bench/reuse/results/crates-2026-12-16.json
 added: bench/reuse/results/fits-2026-12-15.jsonl
 added: bench/reuse/results/fits-2026-12-15.summary.json
 added: bench/reuse/results/rust.json
