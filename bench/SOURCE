@@ -606,6 +606,10 @@ added: bench/units/results/2026-12-16-brun2-percent_encoding.jsonl
 added: bench/units/results/2026-12-16-brun2-port.jsonl
 added: bench/units/results/2026-12-16-brun2-semver.jsonl
 added: bench/units/results/2026-12-16-brun2-siphash.jsonl
+added: bench/units/results/2026-12-17-closed-again-semver.jsonl
+added: bench/units/results/2026-12-17-closed-again-siphash.jsonl
+added: bench/units/results/2026-12-17-closed-control-semver.jsonl
+added: bench/units/results/2026-12-17-closed-control-siphash.jsonl
 added: bench/units/results/2026-12-17-closed-semver.jsonl
 added: bench/units/results/2026-12-17-closed-siphash.jsonl
 added: bench/units/run.py
