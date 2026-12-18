@@ -280,6 +280,11 @@ else
     grep -v '"status":"verified"' "$tree.port" | head -20
     exit 1
   fi
+  # The frozen sets of the port are read by the compiler of their own
+  # commit, whose proofs the cache above does not hold: made here, before
+  # the jobs share the cores (bench/twin/pair.py `proof_cache`).
+  step "fixture proofs"
+  python3 bench/twin/pair.py warm bench/twin/port bench/twin/gate-d
   step "bench jobs (concurrent)"
   # Bench sessions are independent: m1b and bvb run two at a time per agent.
   # The original-Verus side of bvb needs the Verus toolchain: here only its

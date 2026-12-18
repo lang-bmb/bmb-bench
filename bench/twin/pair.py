@@ -398,14 +398,21 @@ def proof_cache(commit, spec):
     proved: built once. The cache is keyed by content, so the gate's cache
     of the port (`target/port-proof`) is a start where it exists; what it
     does not hold is proved here (from nothing the port takes about an
-    hour in one process)."""
+    hour in one process). Where the fixture is read by the compiler of its
+    own commit (`use_compiler_of`) that start holds little: the queries of
+    another compiler differ. There the definitions are dealt out to
+    several processes first (`scripts/port_proof.py` of the compiler's
+    repository), and the single run after it is the verdict as before."""
     d = twin_dir(commit, "bmb-cache")
     if not os.path.exists(os.path.join(d, ".done")):
         tree = commit_tree(commit, [spec["dir"]])
         src = os.path.join(tree, spec["dir"])
         files = sorted(os.path.join(src, f) for f in os.listdir(src) if f.endswith(".bmb"))
         seed = lang_bmb.path("target", "port-proof")
-        if os.path.isdir(seed) and not os.path.exists(d):
+        dealt = lang_bmb.path("scripts", "port_proof.py")
+        if _AT and os.path.exists(dealt):
+            subprocess.run([sys.executable, dealt, "--bmb", _AT, d, *files], capture_output=True, text=True)
+        elif os.path.isdir(seed) and not os.path.exists(d):
             shutil.copytree(seed, d)
         r = subprocess.run([proof_bin(), "verify", "--cache", d, *files], capture_output=True, text=True)
         bad = [ln for ln in r.stdout.splitlines() if '"status":"verified"' not in ln]
@@ -1431,10 +1438,27 @@ def prepare(tasks):
         spec = repo_fixture(t["fixture"])
         if not spec:
             continue
+        use_compiler_of(t)
         proof_cache(t["commit"], spec["bmb"])
         if t["kind"] == "change":
             cases = [c for st in t.get("steps", [t]) for c in st.get("cases", [])]
             repo_cases({**t, "cases": cases}, spec)
+
+
+def cmd_warm(a):
+    """The proof cache of every commit the task sets name, one after
+    another: from nothing a commit takes the cores of the machine for a
+    quarter of an hour, which side by side with the other jobs of a check
+    passes the limit of a job."""
+    seen = set()
+    for d in a.sets:
+        for t in load_tasks(d):
+            spec = repo_fixture(t["fixture"]) if t.get("commit") else None
+            if spec and (t["fixture"], t["commit"]) not in seen:
+                seen.add((t["fixture"], t["commit"]))
+                use_compiler_of(t)
+                proof_cache(t["commit"], spec["bmb"])
+                print(f"warm: {t['fixture']} at {t['commit'][:12]}")
 
 
 def cmd_check(a):
@@ -1534,6 +1558,8 @@ def main():
     ck.add_argument("--jobs", type=int, default=1, help="sessions side by side (each builds: at most 2 on 4 cores)")
     ck.add_argument("--log", help="append every session's row (the oracle's and each weak control's) to this file; "
                                   "a session whose row is already there is not run again")
+    wm = sub.add_parser("warm")
+    wm.add_argument("sets", nargs="+", help="task directories")
     rn = sub.add_parser("run")
     rn.add_argument("--agent", default="oracle")
     rn.add_argument("--arms", nargs="+", default=["bmb", "rust"], choices=["bmb", "rust", "unlearned"])
@@ -1541,6 +1567,8 @@ def main():
     rn.add_argument("--only", nargs="*")
     rn.add_argument("--out")
     a = ap.parse_args()
+    if a.cmd == "warm":
+        return cmd_warm(a)
     if "unlearned" in a.arms or os.path.realpath(a.tasks) == os.path.realpath(os.path.join(HERE, "unlearned", "tasks")):
         import unlearned
         if DOCS != unlearned.DOCS or "PAIR_DOCS" not in os.environ:
