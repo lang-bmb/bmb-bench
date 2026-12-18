@@ -75,7 +75,7 @@ In the first gate run the weak control "`drop` on an empty stack gives no error"
 
 ## Comprehension tasks of the port twin (H-COMPREHEND)
 
-The field of measurement is the components C0 to C4 of stage0 (16 files of `compiler/src`, Rust) and their port (`selfhost/`, BMB). The fixture `fixtures/port/fixture.json` points at those places of the `lang-bmb` repository, and they are taken at the task's `commit` (the workspace by `bmb import`; the Rust arm gets a `src/` with only those files). The tasks are the 24 `port/c*.json`, made by `port_tasks.py make COMMIT`. No answer is written by hand.
+The field of measurement is the components C0 to C4 of stage0 (16 files of `compiler/src`, Rust) and their port (`selfhost/`, BMB). The fixture `fixtures/port/fixture.json` points at those places of the `lang-bmb` repository, and they are taken at the task's `commit` (the workspace by `bmb import`; the Rust arm gets a `src/` with only those files). The tasks are the 24 `port/c*.json`, made by `port_tasks.py make COMMIT`. No answer is written by hand. The BMB side of a repository fixture is read by the compiler built at the task's commit (`pair.py`'s `use_compiler_of`: the release build that also gives the corpus its expected bytes, kept per commit under `$PAIR_CACHE`), not by the compiler of the day: the language gets stricter, and a later compiler rejects programs an earlier one accepted. The port at the commit of `gate-d` has a line that E0410 rejects since lang-bmb's ADR-0195 (an operand that changes what an earlier operand refers to), so that set stopped building with a later compiler. The generators' checks (`port_tasks.py check`) read the port's map with the same compiler.
 
 | Family | Question | Count | Source of the answer |
 | --- | --- | --- | --- |

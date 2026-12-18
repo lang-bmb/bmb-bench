@@ -86,18 +86,38 @@ HIDDEN = ["tx_begin", "tx_unit", "tx_put", "tx_remove", "tx_remove_unit", "tx_co
           "tx_expect"]
 
 
+# The compiler of the repository fixture at work (`use_compiler_of`); None
+# is the compiler of the sessions.
+_AT = None
+
+
 def bmb_bin():
-    return harness.bmb_bin()
+    return _AT or harness.bmb_bin()
+
+
+def use_compiler_of(task):
+    """A repository fixture is read by the compiler built at its own commit
+    (`reference_bin`: the same build that gives the corpus its expected
+    bytes). The sources of a commit and the compiler that reads them are
+    one pair: the language gets stricter, and a later compiler rejects
+    programs an earlier one accepted (the port at the commit of `gate-d`
+    has a line that E0410 rejects since ADR-0195), so a frozen set read by
+    the compiler of the day stops building. Any other fixture is read by
+    the compiler of the sessions."""
+    spec = repo_fixture(task["fixture"]) if task.get("commit") else None
+    globals()["_AT"] = reference_bin(task["commit"], spec["rust"]) if spec else None
 
 
 def proof_bin():
     """The compiler that proves the BMB side of a repository fixture:
-    `BMB_PROOF_BMB` where it is set (the check sets it to the optimized
-    build of the same sources), else the compiler of the sessions. The
+    the compiler of the fixture's commit where one is in use
+    (`use_compiler_of`, an optimized build), else `BMB_PROOF_BMB` where it
+    is set (the check sets it to the optimized build of the same sources),
+    else the compiler of the sessions. The
     proofs are the same; the debug build takes about ten times as long to
     write the queries, which put a first build of a fixture's cache past the
     limit of a job where no cache was kept."""
-    return os.environ.get("BMB_PROOF_BMB") or bmb_bin()
+    return _AT or os.environ.get("BMB_PROOF_BMB") or bmb_bin()
 
 
 # ---------- fixtures ----------
@@ -271,6 +291,7 @@ def materialize(task, arm, dest):
     documentation condition `DOCS`: a workspace (`bmb import`) or a crate.
     A task with `commit` takes the fixture from that
     commit (`git archive`), so a task replays a fixed state."""
+    use_compiler_of(task)
     spec = repo_fixture(task["fixture"])
     if spec:
         return materialize_repo(task, arm, dest, spec[arm])
@@ -1076,6 +1097,7 @@ def set_up(task, arm, dest, work):
         # The Rust arm's start, beside the surface made of it (`unlearned.py`).
         import unlearned
         return unlearned.to_surface(set_up(task, "rust", unlearned.base_of(dest), work), dest)
+    use_compiler_of(task)
     calls = task.get("setup", {}).get(arm)
     if not calls:
         return materialize(task, arm, dest)

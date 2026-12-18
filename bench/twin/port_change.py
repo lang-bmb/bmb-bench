@@ -248,7 +248,7 @@ class Twin:
         beside the crate; the words of its Rust files are `outside` (the
         sources of the crate's examples call the crate's functions, and a
         session cannot write them)."""
-        self.tree = port_tasks.tree_of(commit)
+        self.tree = port_tasks.tree_of(commit, beside)
         self.outside = set()
         for rel in beside:
             if rel.endswith(".rs"):

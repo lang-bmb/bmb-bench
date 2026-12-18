@@ -175,9 +175,24 @@ def fields(tree, files, r, b):
             and plain_field(f, list(index.with_word(r, f).values()) + list(index.with_word(b, f).values()))]
 
 
-def tree_of(commit):
-    """The twin's files at `commit`, under a new directory."""
+# {tree: the compiler built at the tree's commit}.
+_BMB = {}
+
+
+def bmb_of(tree):
+    """The compiler that reads `tree`: the one built at its commit (a later
+    compiler may reject what the compiler of that commit accepted;
+    `pair.use_compiler_of`)."""
+    return _BMB.get(tree) or harness.bmb_bin()
+
+
+def tree_of(commit, beside):
+    """The twin's files at `commit`, under a new directory. `beside`: what
+    the set's fixture puts beside the Rust crate (the crate's build reads
+    it; `port_sets.beside`)."""
+    import pair
     tmp = tempfile.mkdtemp(prefix="port-tasks-")
+    _BMB[tmp] = pair.reference_bin(commit, {"dir": "compiler", "bin": "bmb", "beside": beside})
     tar = subprocess.run(["git", "archive", commit, "selfhost", "compiler/src"], cwd=lang_bmb.root(), capture_output=True,
                          check=True).stdout
     subprocess.run(["tar", "-x", "-C", tmp], input=tar, check=True)
@@ -188,7 +203,7 @@ def map_calls(tree):
     """{callee: {caller}} of the port, from the map's L2 call edges."""
     files = sorted(os.path.join(tree, "selfhost", f) for f in os.listdir(os.path.join(tree, "selfhost"))
                    if f.endswith(".bmb"))
-    r = subprocess.run([harness.bmb_bin(), "map", "L2", *files], capture_output=True, text=True)
+    r = subprocess.run([bmb_of(tree), "map", "L2", *files], capture_output=True, text=True)
     if r.returncode != 0:
         sys.exit(f"bmb map failed: {r.stdout[-1000:]}{r.stderr[-1000:]}")
     out = defaultdict(set)
@@ -203,7 +218,7 @@ def map_fns(tree):
     """The paths of the port's functions, as the map lists them (L0)."""
     d = os.path.join(tree, "selfhost")
     files = sorted(os.path.join(d, f) for f in os.listdir(d) if f.endswith(".bmb"))
-    r = subprocess.run([harness.bmb_bin(), "map", "L0", *files], capture_output=True, text=True)
+    r = subprocess.run([bmb_of(tree), "map", "L0", *files], capture_output=True, text=True)
     out = set()
     for ln in r.stdout.splitlines():
         row = json.loads(ln)
@@ -362,7 +377,7 @@ def review(tree, commit, tasks, s):
 def make(commit, s):
     commit = subprocess.run(["git", "rev-parse", commit], cwd=lang_bmb.root(), capture_output=True, text=True,
                             check=True).stdout.strip()
-    tree = tree_of(commit)
+    tree = tree_of(commit, port_sets.beside(s))
     out = {}
     listed = []
     for family, t in chosen(candidates(tree, s), s):
@@ -391,7 +406,7 @@ def cmd_supply(a):
     """Per family: the candidates that meet the rule (after the avoided
     targets went), how many the cap per file leaves, and the count asked."""
     s = port_sets.get(a.set)
-    cands = candidates(tree_of(a.commit), s)
+    cands = candidates(tree_of(a.commit, port_sets.beside(s)), s)
     for family in FAMILIES:
         seen = defaultdict(int)
         for mod, _ in cands[family]:
@@ -428,7 +443,7 @@ def cmd_check(a):
     commit = commits.pop()
     want = make(commit, s)
     # The index names the port's functions as the map does.
-    tree = tree_of(commit)
+    tree = tree_of(commit, port_sets.beside(s))
     mine, theirs = set(index.bmb_index(tree)), map_fns(tree)
     problems = [f"index and map disagree on {p}" for p in sorted(mine ^ theirs)][:20]
     problems += [f"{f}: differs from what `make` writes" for f in sorted(set(have) | set(want))
