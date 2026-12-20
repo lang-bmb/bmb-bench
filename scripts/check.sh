@@ -80,6 +80,7 @@ CARGO_TARGET_DIR="$t" cargo test --locked --offline --quiet -j2 > "$t/log" 2>&1 
   --job "bench brb-encap-b adequacy=python3 bench/brb-encap-b/harness.py adequacy --jobs 2 > /dev/null"
   --job "bench brb-effect adequacy=python3 bench/brb-effect/harness.py adequacy --jobs 2 > /dev/null"
   --job "bench brb-hard tests=python3 bench/brb-hard/test_brb_hard.py"
+  --job "bench real-history replay (the rows, the cut and the carrier on a made compiler)=python3 bench/real/test_real.py"
   --job "baseline perf check rules=python3 bench/baseline/test_run.py"
 )
 

@@ -15,9 +15,11 @@ arm b1.
 import io
 import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 from types import SimpleNamespace
 
@@ -320,6 +322,120 @@ class Table(unittest.TestCase):
         self.assertIn("cannot be judged", real.verdict(95.0, 100.0))
         self.assertIn("BMB dearer", real.verdict(111.0, 100.0))
         self.assertIn("BMB cheaper", real.verdict(89.0, 100.0))
+
+
+FAKE_BMB = """#!/usr/bin/env python3
+# A stand-in compiler for the carry tests: it prints one verified definition
+# per entry the cache holds when it starts, then adds its own entry and sleeps
+# (so that a kill can land inside a row after the cache was written).
+import json, os, sys, time
+a = sys.argv[1:]
+cache = a[a.index("--cache") + 1]
+os.makedirs(cache, exist_ok=True)
+for name in sorted(os.listdir(cache)):
+    print(json.dumps({"def": name, "status": "verified"}))
+open(os.path.join(cache, "e%d" % len(os.listdir(cache))), "w").close()
+stats = a[a.index("--stats") + 1]
+open(stats, "w").write(json.dumps({"hits": 0}) + "\\n")
+time.sleep(float(os.environ.get("FAKE_SLEEP", "0")))
+"""
+
+
+class Carry(unittest.TestCase):
+    """bench/real/carry.py and the stop and cut handling of `real.py run`:
+    a run killed inside a row (as a restart of the machine kills it) is
+    continued, the cut row is recorded and measured again from the cache as
+    it was before it, and every start and continuation is written down."""
+
+    def setup(self, d):
+        repo, c = fixture(d)
+        bmb = os.path.join(d, "bmb")
+        put(d, "bmb", FAKE_BMB)
+        os.chmod(bmb, 0o755)
+        hist = os.path.join(d, "h.jsonl")
+        with open(hist, "w", encoding="utf-8") as f:
+            f.write(real.survey_text(repo, c["port"], c["merge"]))
+        work, out, cd = os.path.join(d, "w"), os.path.join(d, "r.jsonl"), os.path.join(d, "carry")
+        spec = os.path.join(d, "spec.json")
+        with open(spec, "w", encoding="utf-8") as f:
+            json.dump({"steps": [[sys.executable, os.path.join(HERE, "real.py"), "run", hist, "--work", work,
+                                  "--out", out, "--arms", "b1", "--allow-load"]],
+                       "env": {"LANG_BMB": repo, "BMB": bmb, "FAKE_SLEEP": "1.5"}}, f)
+        return work, out, cd, spec
+
+    def wait(self, cond, what, limit=60):
+        t = 0.0
+        while not cond():
+            time.sleep(0.1)
+            t += 0.1
+            if t > limit:
+                raise AssertionError("timed out waiting for " + what)
+
+    def test_a_killed_run_is_continued_and_the_cut_row_measured_again(self):
+        import carry
+        with tempfile.TemporaryDirectory() as d:
+            work, out, cd, spec = self.setup(d)
+            carry.start(cd, spec)
+            marker = os.path.join(work, "inprogress.json")
+            self.wait(lambda: os.path.exists(marker) and json.load(open(marker))["k"] == 1, "the second row")
+            self.wait(lambda: len(os.listdir(os.path.join(work, "cache-b1"))) == 2, "the cut row's cache entry")
+            os.killpg(carry.alive(cd), signal.SIGKILL)           # what a restart of the machine does
+            self.wait(lambda: carry.alive(cd) is None, "the kill")
+            self.assertEqual(carry.state(cd), "not running")
+            carry.ensure(cd)
+            self.wait(lambda: carry.state(cd) == "finished", "the continued run")
+            _, rows = real.load(out)
+            self.assertEqual([(r["k"], bool(r.get("cut"))) for r in rows], [(0, False), (1, True), (1, False), (3, False)])
+            self.assertTrue(rows[1]["cache_restored"])
+            # measured again from the cache as it was before the cut row: one entry, not two
+            self.assertEqual(rows[2]["status"], {"verified": 1})
+            self.assertEqual(rows[3]["status"], {"verified": 2})
+            ev = [e["event"] for e in carry.events(cd)]
+            self.assertEqual(ev[0], "start")
+            self.assertIn("continued", ev)
+            cont = next(e for e in carry.events(cd) if e["event"] == "continued")
+            self.assertEqual(cont["previous"]["event"], "step_start")   # a kill, not a stop
+            self.assertFalse(cont["restarted"])                         # same boot id here
+            self.assertEqual(ev[-1], "finished")
+            head, _ = real.load(out)
+            self.assertEqual(len(head["continued"]), 1)                 # a header line per start
+            text = io.StringIO()
+            real.table(SimpleNamespace(results=[out], history=os.path.join(d, "h.jsonl"), complete=None), file=text)
+            self.assertIn("cut: b1 k=1", text.getvalue())
+
+    def test_a_stop_waits_for_the_row_and_resume_finishes(self):
+        import carry
+        with tempfile.TemporaryDirectory() as d:
+            work, out, cd, spec = self.setup(d)
+            carry.start(cd, spec)
+            marker = os.path.join(work, "inprogress.json")
+            self.wait(lambda: os.path.exists(marker), "the first row")
+            carry.stop(cd)
+            self.assertEqual(carry.state(cd), "stopped")
+            self.assertEqual(carry.events(cd)[-1]["event"], "stopped")
+            _, rows = real.load(out)
+            self.assertFalse(any(r.get("cut") for r in rows))          # it stopped between rows
+            self.assertFalse(os.path.exists(marker))
+            self.assertEqual(carry.ensure(cd), 0)                       # a stop is not undone by ensure
+            self.assertEqual(carry.state(cd), "stopped")
+            carry.resume(cd)
+            self.wait(lambda: carry.state(cd) == "finished", "the resumed run")
+            _, rows = real.load(out)
+            self.assertEqual([r["k"] for r in rows], [0, 1, 3])
+
+    def test_a_failing_step_is_left_to_a_person_after_three(self):
+        import carry
+        with tempfile.TemporaryDirectory() as d:
+            cd = os.path.join(d, "carry")
+            spec = os.path.join(d, "spec.json")
+            with open(spec, "w", encoding="utf-8") as f:
+                json.dump({"steps": [[sys.executable, "-c", "raise SystemExit(3)"]]}, f)
+            carry.start(cd, spec)
+            for _ in range(2):
+                self.wait(lambda: carry.state(cd) == "not running", "the failure")
+                carry.ensure(cd)
+            self.wait(lambda: carry.state(cd) == "failing", "the third failure")
+            self.assertEqual(carry.ensure(cd), 1)
 
 
 @unittest.skipUnless(os.environ.get("LANG_BMB"), "LANG_BMB is not set")

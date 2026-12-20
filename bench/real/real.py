@@ -26,7 +26,10 @@ commits onto older trees of it, and says so).
     real.py run H.jsonl --work W --out R.jsonl --arms b1,rust [--from K] [--upto K]
             [--b0-at K,K..|types:D.jsonl] [--noop] [--gate build|verify] [--allow-load]
             (arms: b1, b0, bd, rust)
-            the cumulative-cost replay; the same command continues a stopped run
+            the cumulative-cost replay; the same command continues a stopped run.
+            A file W/STOP stops it between two rows (exit code 75); a row cut
+            off by a kill is recorded as a `cut` row when the run continues
+            (bench/real/carry.py starts, stops and continues a run)
     real.py table R.jsonl.. [--defs D.jsonl] [--complete K]
             cumulative CPU and wall per arm and subset, the draft verdict lines
 
@@ -666,13 +669,61 @@ def todo(commits, rows, arm, flag, start, upto):
     warm up on (the last commit of the side before the first of them, when
     the arm has no row yet)."""
     side = [c for c in commits if c[flag]]
-    done = {r["k"] for r in rows if r["arm"] == arm and not r.get("noop")}
+    done = {r["k"] for r in rows if r["arm"] == arm and not r.get("noop") and not r.get("cut")}
     want = [c for c in side if c["k"] >= start and (upto is None or c["k"] <= upto) and c["k"] not in done]
     warm = None
     if want and not done:
         before = [c for c in side if c["k"] < want[0]["k"]]
         warm = before[-1] if before else None
     return want, warm
+
+
+STOPPED = 75  # the exit code of a run stopped by W/STOP (EX_TEMPFAIL)
+
+
+def stop_requested(work):
+    return os.path.exists(os.path.join(work, "STOP"))
+
+
+def snapshot(cache):
+    """A copy of the b1 cache as it is before a row (outside the timed
+    command), so that a row cut off by a kill can be redone from the same
+    cache: the cut command may have stored some of that commit's proofs."""
+    before = cache + ".before"
+    shutil.rmtree(before, ignore_errors=True)
+    if os.path.isdir(cache):
+        shutil.copytree(cache, before, symlinks=True)
+    return before
+
+
+def cut_rows(work, emit):
+    """At the start of a run: a row that was being measured when the last run
+    was killed (W/inprogress.json) is recorded as a `cut` row, and for b1
+    the cache is put back as it was before that row. The commit is measured
+    again. The cargo target directory of `rust` and the checkout of `bd` are
+    not put back (too large to copy at every row): the redone row says
+    `after_cut` and the report lists it."""
+    marker = os.path.join(work, "inprogress.json")
+    if not os.path.exists(marker):
+        return set()
+    try:
+        m = json.loads(open(marker, encoding="utf-8").read())
+    except ValueError:
+        os.remove(marker)
+        return set()
+    restored = None
+    if m["arm"] == "b1":
+        cache, before = m["cache"], m["cache"] + ".before"
+        shutil.rmtree(cache, ignore_errors=True)
+        if os.path.isdir(before):
+            shutil.copytree(before, cache, symlinks=True)
+            restored = True
+        else:
+            restored = False   # the row was the first: the cache was empty before it
+    emit({"arm": m["arm"], "k": m["k"], "commit": m["commit"], "cut": True, "started": m["started"],
+          "cache_restored": restored, "load": os.getloadavg()[0]})
+    os.remove(marker)
+    return {(m["arm"], m["k"])} if m["arm"] in ("rust", "bd") else set()
 
 
 def run(args):
@@ -698,35 +749,59 @@ def run(args):
               "first": head["first"], "last": head["last"], "from": args.start, "upto": args.upto,
               "arms": args.arms, "gate": args.gate, "rust_trigger": args.rust_trigger, "allow_load": bool(args.allow_load), "machine": m,
               **lang_bmb.stamp()})
+        after_cut = cut_rows(args.work, emit)
+        marker = os.path.join(args.work, "inprogress.json")
+
+        def step(arm, c, fields, measure_row, cache=None):
+            """One row: stops before it when W/STOP exists; marks it in
+            progress (and snapshots the b1 cache) so that a kill is seen."""
+            if stop_requested(args.work):
+                print(f"real run: stopped by {os.path.join(args.work, 'STOP')} before {arm} k={c['k']}", flush=True)
+                sys.exit(STOPPED)
+            if cache is not None:
+                snapshot(cache)
+            with open(marker, "w", encoding="utf-8") as f:
+                json.dump({"arm": arm, "k": c["k"], "commit": c["commit"], "cache": cache,
+                           "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}, f)
+            row = {"arm": arm, "k": c["k"], "commit": c["commit"], **fields}
+            if (arm, c["k"]) in after_cut:
+                row["after_cut"] = True
+            row.update(load=os.getloadavg()[0], **measure_row())
+            emit(row)
+            os.remove(marker)
+
         for arm in args.arms.split(","):
             if arm == "b1":
                 repo = clone(args.work, "src-b1")
                 cache = os.path.join(args.work, "cache-b1")
                 want, warm = todo(commits, rows, "b1", "bmb", args.start, args.upto)
+                if want and warm is None and not os.path.isdir(cache):
+                    # Continued without the cache (the work directory was lost): warm up again
+                    # on the commit before, so that the next row does not start cold.
+                    before = [c for c in commits if c["bmb"] and c["k"] < want[0]["k"]]
+                    warm = before[-1] if before else None
                 if warm is not None and not os.path.isdir(cache):
                     checkout(repo, warm["commit"])
-                    emit({"arm": "b1", "k": warm["k"], "commit": warm["commit"], "initial": True,
-                          "load": os.getloadavg()[0], **bmb_step(bmb, repo, cache, args.work, args.gate)})
+                    step("b1", warm, {"initial": True}, lambda: bmb_step(bmb, repo, cache, args.work, args.gate),
+                         cache=cache)
                 for c in want:
                     checkout(repo, c["commit"])
-                    emit({"arm": "b1", "k": c["k"], "commit": c["commit"], "load": os.getloadavg()[0],
-                          **bmb_step(bmb, repo, cache, args.work, args.gate)})
-                if args.noop and os.path.isdir(cache):
+                    step("b1", c, {}, lambda: bmb_step(bmb, repo, cache, args.work, args.gate), cache=cache)
+                if args.noop and os.path.isdir(cache) and not any(r.get("noop") for r in rows if r["arm"] == "b1"):
                     last = [c for c in commits if c["bmb"] and (args.upto is None or c["k"] <= args.upto)][-1]
                     checkout(repo, last["commit"])
-                    emit({"arm": "b1", "k": last["k"], "commit": last["commit"], "noop": True,
-                          "load": os.getloadavg()[0], **bmb_step(bmb, repo, cache, args.work, args.gate)})
+                    step("b1", last, {"noop": True}, lambda: bmb_step(bmb, repo, cache, args.work, args.gate),
+                         cache=cache)
             elif arm == "b0":
                 repo = clone(args.work, "src-b0")
                 at = b0_commits(args.b0_at)
-                done = {r["k"] for r in rows if r["arm"] == "b0"}
+                done = {r["k"] for r in rows if r["arm"] == "b0" and not r.get("cut")}
                 for c in commits:
                     if c["k"] in at and c["bmb"] and c["k"] not in done:
                         cache = os.path.join(args.work, "cache-b0")
                         shutil.rmtree(cache, ignore_errors=True)
                         checkout(repo, c["commit"])
-                        emit({"arm": "b0", "k": c["k"], "commit": c["commit"], "load": os.getloadavg()[0],
-                              **bmb_step(bmb, repo, cache, args.work, args.gate)})
+                        step("b0", c, {}, lambda: bmb_step(bmb, repo, cache, args.work, args.gate))
                         shutil.rmtree(cache, ignore_errors=True)
             elif arm == "bd":
                 repo = clone(args.work, "src-bd")
@@ -734,8 +809,7 @@ def run(args):
                 for c in want:
                     # `target/` is not tracked: the checkout keeps it, as a developer's tree does.
                     checkout(repo, c["commit"])
-                    emit({"arm": "bd", "k": c["k"], "commit": c["commit"], "load": os.getloadavg()[0],
-                          **diff_step(repo)})
+                    step("bd", c, {}, lambda: diff_step(repo))
             elif arm == "rust":
                 repo = clone(args.work, "src-rust")
                 target = os.path.join(args.work, "target-rust")
@@ -745,12 +819,11 @@ def run(args):
                     # The crate is older than the range: the warm-up is the tree before the first measured commit.
                     w = warm["commit"] if warm is not None else want[0]["commit"] + "^"
                     checkout(repo, w)
-                    emit({"arm": "rust", "k": warm["k"] if warm is not None else -1, "commit": w, "initial": True,
-                          "load": os.getloadavg()[0], **rust_step(repo, target)})
+                    step("rust", {"k": warm["k"] if warm is not None else -1, "commit": w}, {"initial": True},
+                         lambda: rust_step(repo, target))
                 for c in want:
                     checkout(repo, c["commit"])
-                    emit({"arm": "rust", "k": c["k"], "commit": c["commit"], "load": os.getloadavg()[0],
-                          **rust_step(repo, target)})
+                    step("rust", c, {}, lambda: rust_step(repo, target))
             else:
                 sys.exit(f"real: unknown arm {arm}")
 
@@ -856,6 +929,8 @@ def table(args, file=sys.stdout):
         h, r = load(path)
         heads.append(h)
         rows += r
+    cuts = [r for r in rows if r.get("cut")]
+    rows = [r for r in rows if not r.get("cut")]
     hist = args.history or os.path.join(HERE, "history.jsonl")
     _, commits = load(hist)
     by = {c["k"]: c for c in commits}
@@ -870,6 +945,12 @@ def table(args, file=sys.stdout):
           f"{'; '.join(cpus)}, {h['machine']['cpus']} cpus, harness {h['machine']['harness']}, "
           f"bench commit {str(h['machine']['commit'])[:8]}{' +dirty' if h['machine']['dirty'] else ''}, "
           f"{len(ms)} start(s), highest load at a start {max(m['load'] for m in ms):.2f}")
+    for r in cuts:
+        p(f"  cut: {r['arm']} k={r['k']} (started {r['started']}), measured again"
+          + ("; cache put back" if r.get("cache_restored") else ""))
+    for r in rows:
+        if r.get("after_cut"):
+            p(f"  after a cut: {r['arm']} k={r['k']} ran on what the cut left in its directory")
     b1 = [r for r in rows if r["arm"] == "b1" and not r.get("initial") and not r.get("noop")
           and r.get("gate", "build") == "build"]
     ru = [r for r in rows if r["arm"] == "rust" and not r.get("initial")]
