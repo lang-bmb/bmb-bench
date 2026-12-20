@@ -14,7 +14,10 @@ check (`harness.py manifest`, `gen.py --check`).
 
 A listed file that is not in the repository is an error, except under
 GENERATED: inputs a harness regenerates and compares with the MANIFEST
-itself. Standard library only.
+itself, and except the names in OUTSIDE: things a run reads that are not
+files of this repository (a compiler built elsewhere), whose hash the
+harness compares itself. A line that starts with `#` is a comment.
+Standard library only.
 """
 import hashlib
 import os
@@ -28,6 +31,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # bench/trunk: `semantic.py check` writes the pair set and compares it with
 # its line (the trunk gate test runs it).
 GENERATED = {"bench/bcb/MANIFEST": "histories/", "bench/trunk/MANIFEST": "pairs/"}
+# MANIFEST -> names that are not paths of this repository.
+# bench/real: `bmb` is the fixed compiler of the registered run (the copy in
+# its work directory); `real.py` refuses a registered run whose compiler differs.
+OUTSIDE = {"bench/real/MANIFEST": {"bmb"}}
 
 
 def manifests():
@@ -37,14 +44,17 @@ def manifests():
 
 
 def entries(manifest):
-    """(sha256, repository-relative path, generated) of each line."""
+    """(sha256, repository-relative path, generated) of each line; the
+    names of OUTSIDE are left out."""
     d = os.path.dirname(manifest)
     for n, line in enumerate(open(os.path.join(ROOT, manifest), encoding="utf-8"), 1):
-        if not line.strip():
+        if not line.strip() or line.startswith("#"):
             continue
         parts = line.rstrip("\n").split("  ", 1)
         if len(parts) != 2 or len(parts[0]) != 64:
             raise SystemExit(f"{manifest}:{n}: not `<sha256>  <path>`")
+        if parts[1] in OUTSIDE.get(manifest, ()):
+            continue
         generated = parts[1].startswith(GENERATED.get(manifest, "\0"))
         yield parts[0], os.path.normpath(os.path.join(d, parts[1])), generated
 
