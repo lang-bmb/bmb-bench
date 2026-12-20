@@ -1,0 +1,10 @@
+# The registered real-history replay (REGISTRATION.md, section 13): SHA-256 of each file it reads,
+# paths from this directory; `bmb` is the fixed compiler (W/bin/bmb, built from lang-bmb 80f9c705).
+ba697fa473edfaa0dedc04edcebf20fd1b9dc5962ddb58f491e6893b58755d33  real.py
+e770004ffd2cdebf0c2a2964e0dbff1c48471bede991a4c59409e5365c28a266  carry.py
+95b9d22ff1973d7b68576f8129d1c7c53f8392cd295681cc67a08ad251b04711  test_real.py
+a9cf7c5737058cab8238c6e47e11a1f7269a7e75dbfb749f0cdd0b3d8609875f  history.jsonl
+3e8c348655a86a0e943d1d693e98cb65da1db4f4147e3ac6ec6a00100bf1378c  REGISTRATION.md
+a8562ee63d56e7981da814dc0ed5d07ab060d3ab2804d0a25528d0bc896fe3c0  ../lang_bmb.py
+cebfa69fc0cf3b82f4dc08d504d69954a95899007f509538db84fdc0a37a0678  ../twin/index.py
+cab14dd34ca24ba722a9d25de7ed4e9a2ef3915badfc365a12d389ddd1a450b0  bmb

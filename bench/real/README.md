@@ -1,6 +1,6 @@
-# Real-history replay (draft; pilot only)
+# Real-history replay (registered 2026-12-20; the pilot is labelled as one)
 
-**Status: a design, a harness and a pilot. Nothing here is registered, the harness is not frozen (there is no `MANIFEST`), and no number in this directory is to be used for a claim.** The registration is a draft for the maintainer to approve or change: [`REGISTRATION-DRAFT.md`](REGISTRATION-DRAFT.md). What was measured to decide the design is in [`FEASIBILITY.md`](FEASIBILITY.md).
+**Status: registered.** [`REGISTRATION.md`](REGISTRATION.md) is the registered text (section 13 fixes the range, the compiler and the commands), and `MANIFEST` freezes the files the run reads with the compiler's hash. The registered run had not finished when this was written: no number of it is here yet. The pilot's figures (`results/pilot-1/`) were taken before the registration, with another compiler and a shorter range, and are not to be used for a claim. What was measured to decide the design is in [`FEASIBILITY.md`](FEASIBILITY.md).
 
 BCB (`bench/bcb`) and the trunk replay (`bench/trunk`) ran on generated histories without structs or enums. This directory asks for the same two measurements on a history nobody generated: the git history of `lang-bmb` itself, where `selfhost/` (BMB) is a port of `compiler/` (Rust) and many commits change both.
 
@@ -8,9 +8,11 @@ BCB (`bench/bcb`) and the trunk replay (`bench/trunk`) ran on generated historie
 | --- | --- |
 | `real.py` | `survey` (the history as a file), `defs` (acceptance by the fixed compiler and the definition-level diff of every commit), `stale` (how much staleness the history admits), `run` (the cumulative-cost replay, arms `b1`, `b0`, `rust`), `table` |
 | `test_real.py` | gate tests. The default group starts git and python only, on a small repository made in a temporary directory (a fixture of the bookkeeping, not measurement material); with `LANG_BMB` set it also checks that `history.jsonl` is what `survey` writes; `REAL_SLOW=1` replays the first commits of the real history through `b1` and continues the run |
-| `history.jsonl` | the history the pilot used: one row per first-parent commit of `lang-bmb` from `df5b9abb` (the commit that started the port) to `b09093b0` that changes an input of either side. Regenerated from the hashes in its first line; the commit subjects are not copied |
+| `history.jsonl` | the registered history: one row per first-parent commit of `lang-bmb` from `df5b9abb` (the commit that started the port) to `80f9c705` that changes an input of either side. Regenerated from the hashes in its first line; the commit subjects are not copied. The pilot's history ended at `b09093b0` |
 | `FEASIBILITY.md` | the measured facts and the alternatives that were weighed |
-| `REGISTRATION-DRAFT.md` | the registration, to be approved before any registered run |
+| `REGISTRATION.md` | the registration; section 13 is the run |
+| `MANIFEST` | the SHA-256 of every file the registered run reads and of its compiler; a run of `history.jsonl` that does not match it is refused |
+| `carry.py` | the supervisor of a long run: starts the steps detached, notes each finished step, and continues from the first unfinished one after the process or the machine was stopped (`start`, `ensure`, `stop`, `resume`, `status`; a line of `carry.jsonl` for each event) |
 | `results/pilot-1/` | the pilot's rows and tables, labelled as a pilot |
 
 ```
@@ -69,4 +71,4 @@ A failing gate is a result, not an error: the row says so and the replay goes on
 
 - **The trunk arms (T, F, FQ, G, Q) on the real history are not implemented.** `stale` measures only whether the history admits staleness at all (whether a commit applies as text to the tree W commits earlier, and whether it then checks). The draft registration says what the trunk measurement would be and why it was not built first.
 - **No Rust test selection finer than the crate.** R1c is cargo's granularity and Rbt is a floor under every finer selection; an arm that selects tests by coverage is a proposal in the draft, not code.
-- **The port's differential tests were not charged to BMB in the pilot.** They compare the port with the Rust compiler of the same commit, so a fixed compiler cannot run them. Arm `bd` of `real.py` now runs them with each commit's own compiler (`REGISTRATION-DRAFT.md` section 4, decision C); it has been tried on the first commits of the range only, and no figure of it is reported.
+- **The port's differential tests were not charged to BMB in the pilot.** They compare the port with the Rust compiler of the same commit, so a fixed compiler cannot run them. Arm `bd` of `real.py` now runs them with each commit's own compiler (`REGISTRATION.md` section 4, decision C); it has been tried on the first commits of the range only, and no figure of it is reported.

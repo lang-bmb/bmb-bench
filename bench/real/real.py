@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real-history replay: the two measurements of BCB and of the trunk replay
-on the git history of lang-bmb itself (DRAFT harness; not frozen, no
-registered run).
+on the git history of lang-bmb itself. The registered run is described in
+REGISTRATION.md; MANIFEST freezes the files it reads.
 
 The history is real: the first-parent commits of lang-bmb in a range given
 by two hashes. `selfhost/` (BMB) is a port of `compiler/` (Rust); a commit
@@ -33,7 +33,7 @@ commits onto older trees of it, and says so).
     real.py table R.jsonl.. [--defs D.jsonl] [--complete K]
             cumulative CPU and wall per arm and subset, the draft verdict lines
 
-Arms (bench/real/REGISTRATION-DRAFT.md says why these):
+Arms (bench/real/REGISTRATION.md says why these):
 
   b1    BMB, kept cache. At every commit that changes `selfhost/*.bmb`:
         `bmb build --cache C --stats S selfhost/*.bmb -o EXE` (the proof gate
@@ -91,10 +91,12 @@ sys.path.insert(0, os.path.join(ROOT, "bench", "twin"))
 import lang_bmb  # noqa: E402
 import index  # noqa: E402  (bench/twin: the function-level cut of Rust files)
 
-# The first and the last commit of the history the pilot used: the commit
-# that started the port, and lang-bmb's main when the pilot was made.
+# The first and the last commit of the registered range (REGISTRATION.md,
+# section 3): the commit that started the port, and the last first-parent
+# commit of lang-bmb's main dated before 2026-12-18 00:00 UTC. The pilot's
+# range ended at b09093b0 (results/pilot-1/).
 FIRST = "df5b9abb"
-LAST = "b09093b0"
+LAST = "80f9c705"
 
 # What each side's check reads. A commit is a row of the history when it
 # changes a path of either list.
@@ -107,6 +109,14 @@ RUST_CRATE = ["compiler", "Cargo.toml", "Cargo.lock", "rust-toolchain.toml"]
 RUST_SRC = ["compiler/src"]
 
 LOAD_MAX = 0.7
+QUIET_WAIT = 900    # seconds a run waits for the load to fall below LOAD_MAX
+
+# The registered run: MANIFEST names, one per line, the SHA-256 of each file
+# the run reads (paths from this directory) and of the fixed compiler (the
+# name `bmb`, the copy in W/bin). A run of the history in this directory is
+# registered only when every hash holds, and refused when one does not.
+MANIFEST = os.path.join(HERE, "MANIFEST")
+HISTORY = os.path.join(HERE, "history.jsonl")
 BAND = (0.9, 1.1)   # BCB's host variation (bench/bcb/results/inf19/)
 
 
@@ -181,6 +191,26 @@ def bmb_binary():
     if b:
         return b
     return lang_bmb.path("target", "release", "bmb")
+
+
+def registered(history, bmb):
+    """Whether a run of `history` with the compiler `bmb` is the registered
+    run. Another history (a test's, a slice made by hand) is never
+    registered; the frozen one with any hash that does not hold is refused."""
+    if not os.path.exists(MANIFEST) or os.path.realpath(history) != os.path.realpath(HISTORY):
+        return False
+    bad = []
+    for line in open(MANIFEST, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        want, name = line.split(None, 1)
+        p = bmb if name == "bmb" else os.path.join(HERE, name)
+        if not os.path.exists(p) or sha(p) != want:
+            bad.append(name)
+    if bad:
+        sys.exit(f"real: {', '.join(bad)} differ from {MANIFEST}; the registered run reads the frozen files only")
+    return True
 
 
 def pin(work):
@@ -389,6 +419,7 @@ def quantiles(xs):
 def defs(args):
     head, commits = load(args.history)
     bmb = pin(args.work)
+    reg = registered(args.history, bmb)
     repo = clone(args.work, "src-defs")
     src = lang_bmb.root()
     prev = ({}, {})
@@ -403,7 +434,7 @@ def defs(args):
         prev = reads(bmb, repo)
     with open(args.out, "a", encoding="utf-8") as out:
         if not have:
-            out.write(json.dumps({"header": True, "what": "definition-level diff per commit",
+            out.write(json.dumps({"header": True, "what": "definition-level diff per commit", "registered": reg,
                                   "history_sha": sha(args.history), "machine": machine(args.work)}) + "\n")
         commits = [c for c in commits if c["k"] > done]
         for c in commits:
@@ -726,15 +757,30 @@ def cut_rows(work, emit):
     return {(m["arm"], m["k"])} if m["arm"] in ("rust", "bd") else set()
 
 
+def quiet(allow_load):
+    """(1-minute load, seconds waited). A step that follows another (`defs`, or a
+    run continued after a gate) finds the load of what ran before it, so it waits
+    for the machine to be quiet, up to QUIET_WAIT, before it refuses."""
+    waited = 0
+    load_now = os.getloadavg()[0]
+    while load_now > LOAD_MAX and not allow_load and waited < QUIET_WAIT:
+        time.sleep(30)
+        waited += 30
+        load_now = os.getloadavg()[0]
+    return load_now, waited
+
+
 def run(args):
     head, commits = load(args.history)
     if head is None:
         sys.exit(f"real: no history in {args.history}")
-    load_now = os.getloadavg()[0]
+    load_now, waited = quiet(args.allow_load)
     if load_now > LOAD_MAX and not args.allow_load:
-        sys.exit(f"real run: the machine is loaded (1-minute load average {load_now:.2f} > {LOAD_MAX}); "
-                 "a timing run does not share the machine (--allow-load for a run that is not a measurement)")
+        sys.exit(f"real run: the machine is loaded (1-minute load average {load_now:.2f} > {LOAD_MAX} "
+                 f"after {waited} s); a timing run does not share the machine "
+                 "(--allow-load for a run that is not a measurement)")
     bmb = pin(args.work)
+    reg = registered(args.history, bmb)
     rewrite_whole_lines(args.out)
     _, rows = load(args.out)
     m = machine(args.work)
@@ -743,11 +789,12 @@ def run(args):
             out.write(json.dumps(row) + "\n")
             out.flush()
             os.fsync(out.fileno())
-        emit({"header": True, "what": "real-history replay", "registered": False,
-              "note": "PILOT unless a frozen MANIFEST and an approved registration say otherwise",
+        emit({"header": True, "what": "real-history replay", "registered": reg,
+              "note": ("the registered run (REGISTRATION.md; every hash of MANIFEST held)" if reg
+                       else "PILOT: not the frozen history, or no MANIFEST"),
               "history": os.path.basename(args.history), "history_sha": sha(args.history),
               "first": head["first"], "last": head["last"], "from": args.start, "upto": args.upto,
-              "arms": args.arms, "gate": args.gate, "rust_trigger": args.rust_trigger, "allow_load": bool(args.allow_load), "machine": m,
+              "arms": args.arms, "gate": args.gate, "rust_trigger": args.rust_trigger, "allow_load": bool(args.allow_load), "waited_for_load": waited, "machine": m,
               **lang_bmb.stamp()})
         after_cut = cut_rows(args.work, emit)
         marker = os.path.join(args.work, "inprogress.json")

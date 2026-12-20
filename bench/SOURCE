@@ -301,8 +301,10 @@ added: bench/m3/results/2026-12-09-type-slices.jsonl.gz
 added: bench/m3/results/2026-12-09-type-slices.md
 added: bench/m3/slices.py
 added: bench/real/FEASIBILITY.md
+added: bench/real/MANIFEST
 added: bench/real/README.md
-added: bench/real/REGISTRATION-DRAFT.md
+added: bench/real/REGISTRATION.md
+added: bench/real/carry.py
 added: bench/real/history.jsonl
 added: bench/real/real.py
 added: bench/real/results/pilot-1/README.md

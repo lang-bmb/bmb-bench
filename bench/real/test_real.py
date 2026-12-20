@@ -15,6 +15,7 @@ arm b1.
 import io
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -438,6 +439,77 @@ class Carry(unittest.TestCase):
             self.assertEqual(carry.ensure(cd), 1)
 
 
+class Quiet(unittest.TestCase):
+    """A run waits for the load to fall, a bounded time, before it refuses."""
+
+    def go(self, loads, allow=False):
+        seq = iter(loads)
+        saved = (os.getloadavg, time.sleep)
+        os.getloadavg, time.sleep = (lambda: (next(seq), 0, 0)), (lambda s: None)
+        try:
+            return real.quiet(allow)
+        finally:
+            os.getloadavg, time.sleep = saved
+
+    def test_waits_until_quiet(self):
+        self.assertEqual(self.go([1.2, 0.9, 0.5]), (0.5, 60))
+
+    def test_gives_up_after_the_bound(self):
+        load, waited = self.go([2.0] * 100)
+        self.assertEqual((load, waited), (2.0, real.QUIET_WAIT))
+
+    def test_allowed_load_does_not_wait(self):
+        self.assertEqual(self.go([3.0], allow=True), (3.0, 0))
+
+
+class Registered(unittest.TestCase):
+    """Which run is the registered one: the frozen history, every hash of
+    MANIFEST holding, the compiler's included."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.saved = (real.HERE, real.MANIFEST, real.HISTORY)
+        real.HERE, real.MANIFEST, real.HISTORY = (self.d, os.path.join(self.d, "MANIFEST"),
+                                                  os.path.join(self.d, "history.jsonl"))
+        for name, text in (("history.jsonl", "{}\n"), ("real.py", "x\n"), ("bmb", "compiler\n")):
+            with open(os.path.join(self.d, name), "w", encoding="utf-8") as f:
+                f.write(text)
+        self.bmb = os.path.join(self.d, "bmb")
+
+    def tearDown(self):
+        real.HERE, real.MANIFEST, real.HISTORY = self.saved
+        shutil.rmtree(self.d)
+
+    def manifest(self, names):
+        with open(real.MANIFEST, "w", encoding="utf-8") as f:
+            f.write("# a comment\n\n")
+            for n in names:
+                f.write(f"{real.sha(os.path.join(self.d, n))}  {n}\n")
+
+    def test_without_a_manifest_nothing_is_registered(self):
+        self.assertFalse(real.registered(real.HISTORY, self.bmb))
+
+    def test_every_hash_holds(self):
+        self.manifest(["history.jsonl", "real.py", "bmb"])
+        self.assertTrue(real.registered(real.HISTORY, self.bmb))
+
+    def test_another_history_is_not_registered(self):
+        self.manifest(["history.jsonl", "real.py", "bmb"])
+        other = os.path.join(self.d, "slice.jsonl")
+        shutil.copy(real.HISTORY, other)
+        self.assertFalse(real.registered(other, self.bmb))
+
+    def test_a_changed_file_or_compiler_is_refused(self):
+        self.manifest(["history.jsonl", "real.py", "bmb"])
+        for name in ("real.py", "bmb"):
+            with open(os.path.join(self.d, name), "a", encoding="utf-8") as f:
+                f.write("changed\n")
+            with self.assertRaises(SystemExit) as e:
+                real.registered(real.HISTORY, self.bmb)
+            self.assertIn(name, str(e.exception))
+            self.manifest(["history.jsonl", "real.py", "bmb"])
+
+
 @unittest.skipUnless(os.environ.get("LANG_BMB"), "LANG_BMB is not set")
 class History(unittest.TestCase):
     def test_the_committed_history_is_the_survey(self):
@@ -450,8 +522,9 @@ class History(unittest.TestCase):
 @unittest.skipUnless(os.environ.get("REAL_SLOW") and os.environ.get("LANG_BMB"), "REAL_SLOW=1 with LANG_BMB and BMB")
 class Slow(unittest.TestCase):
     def test_b1_on_the_first_commits_and_a_continuation(self):
-        hist = os.path.join(HERE, "history.jsonl")
         with tempfile.TemporaryDirectory() as d:
+            hist = os.path.join(d, "history.jsonl")      # a copy: the frozen file would be the registered run
+            shutil.copy(os.path.join(HERE, "history.jsonl"), hist)
             out = os.path.join(d, "r.jsonl")
             ns = SimpleNamespace(history=hist, work=os.path.join(d, "w"), out=out, arms="b1", start=0, upto=1,
                                  b0_at=None, noop=True, gate="verify", allow_load=True, rust_trigger="any")

@@ -15,4 +15,6 @@ Conditions: `lang-bmb` at `b09093b000fe4311651be127f8ef5f1977dea248`; the fixed 
 | `noop-probe.txt` | on the last tree with the cache of `b1`: `bmb verify` twice and `bmb check` once, timed by hand with `wait4` (not through `real.py run`) | yes |
 | `table.txt` | `real.py table b1.jsonl b0.jsonl rust.jsonl b1-verify.jsonl --history ../../history.jsonl --complete 119` | |
 
+**The history file has changed since.** `../../history.jsonl` is now the registered one (to `80f9c705`, 184 rows); the pilot's (to `b09093b0`, 138 rows) is that file at the commit before the registration. Rows 0 to 134 are the same in both. The pilot's rows 135 to 137 (`2b3567e4`, `992b204b`, `439990bd`) are not on the registered first-parent chain: they reach `main` through the merge `4d3579c8`, whose first parent is the other branch, and in the registered file rows 135 to 137 are `38bd17b4`, `4d3579c8` and `060ce63b`. To rebuild `table.txt`, use the pilot's file.
+
 The sums of `table.txt` are over the rows both sides cover (122 to 125): four port commits and three crate commits. That is far too few to judge anything; the ratios are there to show that the table works.

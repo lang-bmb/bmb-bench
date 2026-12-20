@@ -1,6 +1,6 @@
-# Real-history replay: registration (DRAFT, not registered; its open decisions were made on 2026-12-04; revised on 2026-12-19 once the last commit of the range existed)
+# Real-history replay: registration (registered on 2026-12-20; drafted 2026-12-04, revised 2026-12-19)
 
-**This is a draft for the maintainer. Nothing is registered until it is approved, the inputs below are frozen by hash, and the harness has a `MANIFEST`. It was written knowing the pilot's figures (`results/pilot-1/`); section 10 says which choices were made after seeing them. Section 11 answers, point by point, an outside review of the generated-history results that was passed on while the pilot ran. Section 12 lists what the revision of 2026-12-19 changed and what it leaves for the maintainer; nothing was run for that revision but `real.py survey` and `git`, which read the history and time nothing.**
+**Registered.** The maintainer approved this text with the decisions of section 13 on 2026-12-20; section 13 fixes what the earlier sections left to the registration (the last commit, the compiler, the commands, the `MANIFEST`), and nothing in sections 1 to 12 was changed by it except this paragraph and the title. The run is started once, after the commit that adds `MANIFEST`; a cut is continued, not started again, and every continuation is reported (section 7). The text below was a draft until then. It was written knowing the pilot's figures (`results/pilot-1/`); section 10 says which choices were made after seeing them. Section 11 answers, point by point, an outside review of the generated-history results that was passed on while the pilot ran. Section 12 lists what the revision of 2026-12-19 changed and what it leaves for the maintainer; nothing was run for that revision but `real.py survey` and `git`, which read the history and time nothing.**
 
 ## 1. The claim, in one line
 
@@ -177,4 +177,30 @@ Made when the last commit of the range existed, before the maintainer's reading.
 4. **What the run costs**, by arithmetic from the pilot's figures and not by a new measurement: the pilot's three crate commits cost 6,603 CPU s for the three Rust commands, about 2,200 CPU s each. At that rate the 112 crate commits of the range cost about 68 CPU hours for R1c alone. The BMB arms are smaller per commit (126 to 323 CPU s for B1 at the pilot's last port commits; 881 CPU s for one B0), but there are four of them and Bd has been tried on the first commits only, so no total is given for them. The run will be cut and continued; section 7 already requires every continuation to be reported.
 5. **Whether the fixed compiler accepts the new part of the range** is not known (section 10). It is part of the registered outcome (line 4), so it was not tried for this revision. If the maintainer would rather know before registering, `bmb check` over the 118 trees with the compiler of `80f9c705` is the pilot's own feasibility step and proves nothing and times nothing.
 6. **The trunk half stays unbuilt (decision D).** A replay of concurrent pairs on a real history would be its own registration. Two things belong in it and are recorded here so that they are not lost: a column for merges that are let in silently and are wrong, with a stated cost for each, since structured merging is reported to lower conflicts and raise such merges (Schesch et al., arXiv:2410.09934, text read by the organisation's research channel); and the base rate of pairs that interfere at all in the real history, counted **before** the refutation line is set and not after, since a study of real concurrent changes by coding agents reports interference in 1 of 834 runs where constructed tasks gave 97% (arXiv:2609.25396, abstract only).
+
+## 13. The registration (2026-12-20)
+
+**Decided by the maintainer** on 2026-12-20, on the points section 12 left open: (1) the range ends at `80f9c705`, read by commit date; (2) a merge commit is one row, its change against its first parent; (4) the cost is spent, once a run that is cut can be continued where it stopped; (5) the fixed compiler is **not** tried over the trees before the run (whether it accepts them is part of line 4); (6) the trunk half is not registered now (decision D; its two notes in section 12 stay).
+
+**Frozen.**
+
+| Input | Value |
+| --- | --- |
+| Range | `df5b9abb5bc4f9db9b2f837af323a2eac2b5a444` to `80f9c705b453d99a9ef5dceb625a9f254b9ba593` (`FIRST`, `LAST` of `real.py`) |
+| History | `history.jsonl`, written by `real.py survey` from the two hashes: 351 first-parent commits, 184 rows, 118 that change the port, 112 that change the crate; the port was complete at row 119 (`48744ffb`). Rows 0 to 134 are the pilot's; its rows 135 to 137 are not on this chain (they reach `main` through the merge `4d3579c8`, section 12, point 2) |
+| Compiler | `target/release/bmb` built by `cargo build --release` in a clean clone of `lang-bmb` at `80f9c705`, with that commit's pinned toolchain (rustc 1.97.0); copied to `W/bin/bmb` at the first step. SHA-256 `cab14dd34ca24ba722a9d25de7ed4e9a2ef3915badfc365a12d389ddd1a450b0`, the line `bmb` of `MANIFEST` |
+| Harness | `MANIFEST`: the SHA-256 of `real.py`, `carry.py`, `test_real.py`, `history.jsonl`, this text, `../lang_bmb.py`, `../twin/index.py` and the compiler. `real.py` refuses a run of `history.jsonl` when a hash does not hold, and writes `"registered": true` in a header only when all hold |
+
+**The run**, one detached supervisor (`carry.py start`) with these steps in this order, `LANG_BMB` the clean clone, `W` and `W2` two work directories that live as long as the run:
+
+1. `real.py defs history.jsonl --work W --out defs.jsonl` (acceptance and the definition-level diff; it times nothing, and it names the commits that `b0` audits).
+2. `real.py run history.jsonl --work W --out run.jsonl --arms b1,b0,bd,rust --rust-trigger crate --b0-at types:defs.jsonl --noop` (B1, B0 at the audited commits, Bd, and the Rust replay at the commits that change the crate, which is R1c and, by its components, Rbt and Rb).
+3. `real.py run history.jsonl --work W2 --out proof.jsonl --arms b1 --gate verify` (B1p).
+4. `real.py table run.jsonl proof.jsonl --history history.jsonl --complete 119`.
+
+R1 (the three Rust commands at every commit that changes a Rust input) is not replayed: with `--rust-trigger crate` the Rust arm runs only where R1c charges, and section 4 already says R1 judges nothing. This is a deviation from the sentence of section 4 that prints R1 beside R1c, made to spend the cost of section 12, point 4, on the account that judges.
+
+**Cut and continued.** The run is long and the machine can be restarted under it. `carry.py` records each finished step and, on `carry.py ensure`, starts again from the first unfinished one; `real.py` writes each row whole and, when a row was cut, puts the kept cache back as it was before that row, writes a row `"cut": true`, and measures the row again (a `rust` or `bd` row after a cut says so). A file `W/STOP` ends a step between two rows, so that the machine can be lent to a gate and the run continued after it: timed rows are never taken while anything else runs on the machine (a step waits up to 15 minutes for the 1-minute load to fall below 0.7, and then refuses to start; the wait is in its header). Every start, stop, continuation and failure is a line of `carry.jsonl` with the time, the boot and the load, and the report gives them all (section 7).
+
+**Not looked at before the run**: whether the fixed compiler accepts the new trees (point 5), any timing on the new part of the range, and any row of `defs.jsonl`.
 
