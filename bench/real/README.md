@@ -1,6 +1,6 @@
 # Real-history replay (registered 2026-12-20; the pilot is labelled as one)
 
-**Status: registered.** [`REGISTRATION.md`](REGISTRATION.md) is the registered text (section 13 fixes the range, the compiler and the commands), and `MANIFEST` freezes the files the run reads with the compiler's hash. The registered run had not finished when this was written: no number of it is here yet. The pilot's figures (`results/pilot-1/`) were taken before the registration, with another compiler and a shorter range, and are not to be used for a claim. What was measured to decide the design is in [`FEASIBILITY.md`](FEASIBILITY.md).
+**Status: registered.** [`REGISTRATION.md`](REGISTRATION.md) is the registered text (section 13 fixes the range, the compiler and the commands), and `MANIFEST` freezes the files the run reads with the compiler's hash. The registered run had not finished when this was written: its rows so far are kept in [`results/registered/`](results/registered/), unjudged, and no result is claimed from them. The pilot's figures (`results/pilot-1/`) were taken before the registration, with another compiler and a shorter range, and are not to be used for a claim. What was measured to decide the design is in [`FEASIBILITY.md`](FEASIBILITY.md).
 
 BCB (`bench/bcb`) and the trunk replay (`bench/trunk`) ran on generated histories without structs or enums. This directory asks for the same two measurements on a history nobody generated: the git history of `lang-bmb` itself, where `selfhost/` (BMB) is a port of `compiler/` (Rust) and many commits change both.
 
