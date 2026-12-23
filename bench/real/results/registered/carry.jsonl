@@ -14,3 +14,10 @@
 {"event": "resumed", "time": "2026-12-20T23:15:15Z", "boot_id": "7e9c45d2-d41a-491d-ab0c-bf2278997b79", "load": 0.66259765625}
 {"event": "continued", "time": "2026-12-20T23:15:15Z", "boot_id": "7e9c45d2-d41a-491d-ab0c-bf2278997b79", "load": 0.66259765625, "pid": 23914, "previous": {"event": "resumed", "time": "2026-12-20T23:15:15Z", "boot_id": "7e9c45d2-d41a-491d-ab0c-bf2278997b79", "load": 0.66259765625}, "restarted": false, "rows": [140, 13, 0]}
 {"event": "step_start", "time": "2026-12-20T23:15:15Z", "boot_id": "7e9c45d2-d41a-491d-ab0c-bf2278997b79", "load": 0.66259765625, "step": 1, "rows": [140, 13, 0]}
+{"event": "continued", "time": "2026-12-22T03:28:35Z", "boot_id": "9988409d-cfc0-41ce-87c2-8c3afb4bc272", "load": 0.15380859375, "pid": 486, "previous": {"event": "step_start", "time": "2026-12-20T23:15:15Z", "boot_id": "7e9c45d2-d41a-491d-ab0c-bf2278997b79", "load": 0.66259765625, "step": 1, "rows": [140, 13, 0]}, "restarted": true, "rows": [140, 230, 0]}
+{"event": "step_start", "time": "2026-12-22T03:28:35Z", "boot_id": "9988409d-cfc0-41ce-87c2-8c3afb4bc272", "load": 0.15380859375, "step": 1, "rows": [140, 230, 0]}
+{"event": "stopped", "time": "2026-12-22T05:06:59Z", "boot_id": "9988409d-cfc0-41ce-87c2-8c3afb4bc272", "load": 0.9697265625, "step": 1, "rows": [140, 233, 0]}
+{"event": "resumed", "time": "2026-12-22T05:07:53Z", "boot_id": "9988409d-cfc0-41ce-87c2-8c3afb4bc272", "load": 2.029296875}
+{"event": "continued", "time": "2026-12-22T05:07:53Z", "boot_id": "9988409d-cfc0-41ce-87c2-8c3afb4bc272", "load": 2.029296875, "pid": 30430, "previous": {"event": "resumed", "time": "2026-12-22T05:07:53Z", "boot_id": "9988409d-cfc0-41ce-87c2-8c3afb4bc272", "load": 2.029296875}, "restarted": false, "rows": [140, 233, 0]}
+{"event": "step_start", "time": "2026-12-22T05:07:53Z", "boot_id": "9988409d-cfc0-41ce-87c2-8c3afb4bc272", "load": 2.029296875, "step": 1, "rows": [140, 233, 0]}
+{"event": "stopped", "time": "2026-12-23T01:43:54Z", "boot_id": "9988409d-cfc0-41ce-87c2-8c3afb4bc272", "load": 0.8564453125, "step": 1, "rows": [140, 246, 0]}

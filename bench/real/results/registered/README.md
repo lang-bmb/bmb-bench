@@ -1,6 +1,6 @@
 # The registered run: not finished
 
-These are the rows of the registered replay (`../../REGISTRATION.md`) as they stood on 2026-12-22, copied while the run was still going, so that they are not lost with the machine that holds them. The run started on 2026-12-20.
+These are the rows of the registered replay (`../../REGISTRATION.md`) as they stood on 2026-12-23 (a first copy was made on 2026-12-22), copied while the run was still going, so that they are not lost with the machine that holds them. The run started on 2026-12-20.
 
 **Nothing here is a result.** No table was made and no line of section 6 was judged. The rows so far cover the definitions, B1, B0 and the first part of the differential tests (Bd); the Rust replay and the proof-only replay have not started. The lines are judged once, on the complete rows, when the run ends.
 
