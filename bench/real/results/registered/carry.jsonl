@@ -31,3 +31,7 @@
 {"event": "continued", "time": "2026-12-23T23:46:09Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 2.1533203125, "pid": 13177, "previous": {"event": "resumed", "time": "2026-12-23T23:46:09Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 2.1533203125}, "restarted": false, "rows": [140, 261, 0]}
 {"event": "step_start", "time": "2026-12-23T23:46:09Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 2.1533203125, "step": 1, "rows": [140, 261, 0]}
 {"event": "stopped", "time": "2026-12-24T21:49:49Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 1.083984375, "step": 1, "rows": [140, 270, 0]}
+{"event": "resumed", "time": "2026-12-24T21:50:48Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 2.302734375}
+{"event": "continued", "time": "2026-12-24T21:50:48Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 2.302734375, "pid": 6370, "previous": {"event": "resumed", "time": "2026-12-24T21:50:48Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 2.302734375}, "restarted": false, "rows": [140, 270, 0]}
+{"event": "step_start", "time": "2026-12-24T21:50:48Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 2.302734375, "step": 1, "rows": [140, 270, 0]}
+{"event": "stopped", "time": "2026-12-25T20:55:03Z", "boot_id": "3d593e2e-16db-4a21-9121-a6eeb8b003b7", "load": 1.25, "step": 1, "rows": [140, 278, 0]}
