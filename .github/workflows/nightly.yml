@@ -38,6 +38,8 @@ jobs:
           key: bench-release-${{ runner.os }}-${{ hashFiles('lang-bmb/Cargo.lock') }}
       - name: Build times (recorded, never a failure)
         working-directory: lang-bmb
+        env:
+          BMB_BENCH: ${{ github.workspace }}/bmb-bench
         run: |
           cargo build --release --quiet
           mkdir -p ../perf
