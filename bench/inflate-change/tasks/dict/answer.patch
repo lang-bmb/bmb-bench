@@ -1,0 +1,49 @@
+--- a/src/inflate.rs
++++ b/src/inflate.rs
+@@ -234,6 +234,46 @@
+     }
+ }
+ 
++/// Decodes a zlib stream that may need the dictionary dict and whose output has at most max bytes
++pub fn decompress_to_vec_zlib_with_dict(
++    inp: &[u8],
++    dict: &[u8],
++    max: usize,
++) -> Result<Vec<u8>, DecompressError> {
++    if inp.len() < 2 || inp[1] & 32 == 0 {
++        return decompress_to_vec_zlib_with_limit(inp, max);
++    }
++    let mut out: Vec<u8> = Vec::new();
++    match read_with_dict(inp, dict, &mut out, max) {
++        None => Ok(out),
++        Some(w) => Err(DecompressError {
++            status: w,
++            output: out,
++        }),
++    }
++}
++
++/// Decodes a zlib stream that needs the dictionary dict into out
++pub fn read_with_dict(inp: &[u8], dict: &[u8], out: &mut Vec<u8>, max: usize) -> Option<Reason> {
++    let flg: u32 = inp[1] as u32;
++    if !(inp[0] as u32 * 256 + flg).is_multiple_of(31) || inp[0] & 15 != 8 || inp[0] >> 4 > 7 {
++        return Some(Reason::Data);
++    }
++    if let Some(w) = read_sum(inp, 2, dict) {
++        return Some(w);
++    }
++    let mut all: Vec<u8> = dict.to_vec();
++    let mut b: inflate_bits::Bits = inflate_bits::start(6);
++    let room: usize = max.saturating_add(dict.len());
++    let r: Option<Reason> = read_blocks(&mut b, inp, &mut all, room);
++    out.extend_from_slice(&all[dict.len()..]);
++    if r.is_some() {
++        return r;
++    }
++    align(&mut b);
++    read_sum(inp, b.next - (b.count / 8) as usize, out.as_slice())
++}
++
+ /// Decodes a block with its own codes
+ pub fn dynamic_block(
+     b: &mut inflate_bits::Bits,

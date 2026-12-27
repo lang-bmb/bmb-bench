@@ -1,0 +1,9 @@
+[package]
+name = "inflate"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "Decoding of deflate (RFC 1951) and zlib (RFC 1950) data"
+
+[workspace]

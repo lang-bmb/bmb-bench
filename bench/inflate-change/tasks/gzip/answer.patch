@@ -1,0 +1,120 @@
+--- a/src/inflate.rs
++++ b/src/inflate.rs
+@@ -234,6 +234,117 @@
+     }
+ }
+ 
++/// Decodes the gzip member at the start of inp, whose output has at most max bytes
++pub fn decompress_to_vec_gzip_with_limit(
++    inp: &[u8],
++    max: usize,
++) -> Result<Vec<u8>, DecompressError> {
++    let mut out: Vec<u8> = Vec::new();
++    match read_gzip(inp, &mut out, max) {
++        None => Ok(out),
++        Some(w) => Err(DecompressError {
++            status: w,
++            output: out,
++        }),
++    }
++}
++
++/// Decodes a gzip member into out
++pub fn read_gzip(inp: &[u8], out: &mut Vec<u8>, max: usize) -> Option<Reason> {
++    let i: usize = match gzip_header(inp) {
++        Ok(i) => i,
++        Err(w) => return Some(w),
++    };
++    let mut b: inflate_bits::Bits = inflate_bits::start(i);
++    if let Some(w) = read_blocks(&mut b, inp, out, max) {
++        return Some(w);
++    }
++    align(&mut b);
++    let j: usize = b.next - (b.count / 8) as usize;
++    if inp.len() - j < 8 {
++        return Some(Reason::Short);
++    }
++    if little(inp, j) == crc32(out) && little(inp, j + 4) == out.len() as u32 {
++        None
++    } else {
++        Some(Reason::Checksum)
++    }
++}
++
++/// Where the compressed data of a gzip member begins
++pub fn gzip_header(inp: &[u8]) -> Result<usize, Reason> {
++    if inp.len() < 10 {
++        return Err(Reason::Short);
++    }
++    let flags: u8 = inp[3];
++    if inp[0] != 31 || inp[1] != 139 || inp[2] != 8 || flags & 224 != 0 {
++        return Err(Reason::Data);
++    }
++    let mut i: usize = 10;
++    if flags & 4 != 0 {
++        if inp.len() - i < 2 {
++            return Err(Reason::Short);
++        }
++        let n: usize = inp[i] as usize + inp[i + 1] as usize * 256;
++        if inp.len() - i - 2 < n {
++            return Err(Reason::Short);
++        }
++        i = i + 2 + n;
++    }
++    if flags & 8 != 0 {
++        i = after_zero(inp, i)?;
++    }
++    if flags & 16 != 0 {
++        i = after_zero(inp, i)?;
++    }
++    if flags & 2 != 0 {
++        if inp.len() - i < 2 {
++            return Err(Reason::Short);
++        }
++        if inp[i] as u32 + inp[i + 1] as u32 * 256 != crc32(&inp[..i]) & 65535 {
++            return Err(Reason::Checksum);
++        }
++        i += 2;
++    }
++    Ok(i)
++}
++
++/// The place after the first zero byte from i on
++pub fn after_zero(inp: &[u8], i: usize) -> Result<usize, Reason> {
++    let mut j: usize = i;
++    while j < inp.len() {
++        if inp[j] == 0 {
++            return Ok(j + 1);
++        }
++        j += 1;
++    }
++    Err(Reason::Short)
++}
++
++/// The number in the four bytes from j on, lowest first
++pub fn little(inp: &[u8], j: usize) -> u32 {
++    inp[j] as u32
++        + inp[j + 1] as u32 * 256
++        + inp[j + 2] as u32 * 65536
++        + inp[j + 3] as u32 * 16777216
++}
++
++/// The CRC-32 checksum of a
++pub fn crc32(a: &[u8]) -> u32 {
++    let mut c: u32 = u32::MAX;
++    for &b in a {
++        c ^= b as u32;
++        for _ in 0..8 {
++            c = if c & 1 == 1 {
++                c >> 1 ^ 0xedb88320
++            } else {
++                c >> 1
++            };
++        }
++    }
++    !c
++}
++
+ /// Decodes a block with its own codes
+ pub fn dynamic_block(
+     b: &mut inflate_bits::Bits,

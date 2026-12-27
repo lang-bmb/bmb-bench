@@ -1,0 +1,57 @@
+--- a/src/inflate.rs
++++ b/src/inflate.rs
+@@ -234,6 +234,21 @@
+     }
+ }
+ 
++/// Decodes a zlib stream whose output has at most max bytes, and gives the number of bytes it takes
++pub fn decompress_to_vec_zlib_used(
++    inp: &[u8],
++    max: usize,
++) -> Result<(Vec<u8>, usize), DecompressError> {
++    let mut out: Vec<u8> = Vec::new();
++    match zlib_end(inp, &mut out, max) {
++        Ok(used) => Ok((out, used)),
++        Err(w) => Err(DecompressError {
++            status: w,
++            output: out,
++        }),
++    }
++}
++
+ /// Decodes a block with its own codes
+ pub fn dynamic_block(
+     b: &mut inflate_bits::Bits,
+@@ -683,19 +698,28 @@
+ 
+ /// Decodes a zlib stream into out
+ pub fn read_zlib(inp: &[u8], out: &mut Vec<u8>, max: usize) -> Option<Reason> {
++    zlib_end(inp, out, max).err()
++}
++
++/// Decodes a zlib stream into out, and gives the number of bytes it takes
++pub fn zlib_end(inp: &[u8], out: &mut Vec<u8>, max: usize) -> Result<usize, Reason> {
+     if inp.len() < 2 {
+-        return Some(Reason::Short);
++        return Err(Reason::Short);
+     }
+     if !header_ok(inp[0] as u32, inp[1] as u32) {
+-        return Some(Reason::Data);
++        return Err(Reason::Data);
+     }
+     let mut b: inflate_bits::Bits = inflate_bits::start(2);
+     match read_blocks(&mut b, inp, out, max) {
+         None => {
+             align(&mut b);
+-            read_sum(inp, b.next - (b.count / 8) as usize, out.as_slice())
++            let j: usize = b.next - (b.count / 8) as usize;
++            match read_sum(inp, j, out.as_slice()) {
++                None => Ok(j + 4),
++                Some(w) => Err(w),
++            }
+         }
+-        Some(w) => Some(w),
++        Some(w) => Err(w),
+     }
+ }
+ 

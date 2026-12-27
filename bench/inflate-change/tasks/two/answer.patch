@@ -1,0 +1,14 @@
+--- a/src/inflate.rs
++++ b/src/inflate.rs
+@@ -510,6 +510,11 @@
+         }
+         inflate_bits::skip(b, e >> 9);
+         push(out, (e % 256) as u8);
++        let g: u32 = glance(b, lit);
++        if g >= 512 && g & 256 == 0 && g >> 9 <= b.count && out.len() < max {
++            inflate_bits::skip(b, g >> 9);
++            push(out, (g % 256) as u8);
++        }
+         return true;
+     }
+     long_one(b, inp, dist, e, out, max)
