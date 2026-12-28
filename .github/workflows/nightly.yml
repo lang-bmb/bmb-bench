@@ -12,8 +12,9 @@ permissions:
 
 jobs:
   # Performance regression: BMB against safe Rust on the baseline benches;
-  # fails when a ratio exceeds 1.05 in two measurements (bench/baseline/run.py).
-  # Build times are only recorded. Both results are kept as artifacts.
+  # fails when a ratio of instruction counts exceeds 1.02, which does not
+  # depend on the runner (bench/baseline/run.py). The times and the build
+  # times are only recorded. The results are kept as artifacts.
   perf:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -45,11 +46,13 @@ jobs:
           mkdir -p ../perf
           git rev-parse HEAD > ../perf/lang-bmb-commit.txt
           python3 scripts/build_time.py --defs 1000 --out ../perf/build-time.jsonl
-      - name: BMB against safe Rust (fails above 1.05)
+      - name: Valgrind (the instruction counts)
+        run: command -v valgrind || { sudo apt-get update -qq && sudo apt-get install -y -qq valgrind; }
+      - name: BMB against safe Rust (fails above 1.02 times the instructions)
         env:
           LANG_BMB: ${{ github.workspace }}/lang-bmb
           BMB: ${{ github.workspace }}/lang-bmb/target/release/bmb
-        run: python3 bmb-bench/bench/baseline/run.py --runs 15 --out perf/baseline.md --max-ratio 1.05
+        run: python3 bmb-bench/bench/baseline/run.py --runs 15 --out perf/baseline.md --max-instr-ratio 1.02
       - name: Keep the results
         if: always()
         uses: actions/upload-artifact@v4

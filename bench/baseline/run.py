@@ -8,7 +8,7 @@ Builds each benchmark three ways from the same algorithm:
 Outputs must agree before any timing is reported. Runs are interleaved
 round-robin; the reported time is the median wall-clock of RUNS runs.
 
-Usage: run.py [--runs N] [--out results/DATE.md] [--max-ratio R]
+Usage: run.py [--runs N] [--out results/DATE.md] [--max-ratio R] [--max-instr-ratio R]
 
 --max-ratio R exits 1 when some benchmark's BMB/safe-Rust ratio exceeds R
 (the nightly performance check: G6 is +-5%, so R = 1.05;
@@ -18,12 +18,23 @@ measurements fails (on a shared CI runner one median of 15
 runs crossed 1.05 on noise, gather 1.053 while the same day's quiet-machine
 ratio was 0.979). A real regression shows in both; the report keeps the first
 measurement and lists the second.
+
+--max-instr-ratio R counts the instructions each program runs (callgrind, once
+per program) and exits 1 when some benchmark's BMB/safe-Rust ratio of counts
+exceeds R. The count does not depend on the machine's speed or load, so one
+run decides: with the same compilers it is the same to within a few hundred
+instructions of billions. This is the nightly limit (R = 1.02). The time limit
+it replaced sat on kadane and gather, whose counts are equal to Rust's and
+half of it. What a count does not see (cache misses, branch prediction) stays
+in the reported times.
 """
 import argparse
+import concurrent.futures
 import datetime
 import json
 import os
 import platform
+import re
 import shutil
 import statistics
 import subprocess
@@ -93,6 +104,32 @@ def ratio(times, b):
     return round(statistics.median(times[(b, "bmb")]) / statistics.median(times[(b, "safe")]), 3)
 
 
+def collected(text):
+    """The instruction count in what callgrind writes to standard error."""
+    m = re.search(r"Collected\s*:\s*(\d+)", text)
+    if m is None:
+        sys.exit("callgrind reported no count:\n" + text[-2000:])
+    return int(m.group(1))
+
+
+def instructions(exes, benches):
+    """Instructions run per (bench, variant), BMB and safe Rust, several programs at a time."""
+    def count(key):
+        r = subprocess.run(["valgrind", "--tool=callgrind", "--callgrind-out-file=/dev/null", exes[key]],
+                           check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        return collected(r.stderr)
+    keys = [(b, v) for b in benches for v in ("bmb", "safe")]
+    with concurrent.futures.ThreadPoolExecutor(os.cpu_count()) as ex:
+        return dict(zip(keys, ex.map(count, keys)))
+
+
+def heavier(counts, max_ratio):
+    """(bench, ratio) of the benchmarks whose BMB/safe ratio of instruction counts exceeds max_ratio."""
+    benches = dict.fromkeys(b for b, _ in counts)
+    return [(b, round(counts[(b, "bmb")] / counts[(b, "safe")], 3))
+            for b in benches if counts[(b, "bmb")] > max_ratio * counts[(b, "safe")]]
+
+
 def confirmed(first, again, max_ratio):
     """Benchmarks above max_ratio in the first measurement and in the second.
 
@@ -106,6 +143,7 @@ def main():
     ap.add_argument("--runs", type=int, default=9)
     ap.add_argument("--out")
     ap.add_argument("--max-ratio", type=float)
+    ap.add_argument("--max-instr-ratio", type=float)
     args = ap.parse_args()
     tmp = tempfile.mkdtemp(prefix="bmb-bench-")
     try:
@@ -124,6 +162,7 @@ def main():
             above = [b for b in BENCHES if first[b] > args.max_ratio]
             again = {b: ratio(measure(exes, above, args.runs), b) for b in above}
             slow = confirmed(first, again, args.max_ratio)
+        counts = instructions(exes, BENCHES) if args.max_instr_ratio is not None else None
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -138,6 +177,8 @@ def main():
             "bmb_vs_safe": round(med["bmb"] / med["safe"], 3),
             "bmb_vs_unck": round(med["bmb"] / med["unck"], 3),
         })
+        if counts is not None:
+            rows[-1]["instructions"] = {v: counts[(b, v)] for v in ("bmb", "safe")}
     lines = [
         f"# Rust baseline ({env['date']})",
         "",
@@ -159,6 +200,11 @@ def main():
         if above:
             lines += ["", f"- Measured again (BMB/safe > {args.max_ratio}, the same {args.runs} runs): " + ", ".join(
                 f"{b} {again[b]}" for b in above) + ". Only what is above the limit in both measurements counts as a failure."]
+    if counts is not None:
+        lines += ["", f"Instructions run (callgrind). The limit is a BMB/safe ratio of {args.max_instr_ratio}.", "",
+                  "| Bench | BMB | Rust safe | BMB/safe |", "| --- | ---: | ---: | ---: |"]
+        lines += [f"| {b} | {counts[(b, 'bmb')]:,} | {counts[(b, 'safe')]:,} | {counts[(b, 'bmb')] / counts[(b, 'safe')]:.3f} |"
+                  for b in BENCHES]
     report = "\n".join(lines) + "\n"
     print(report)
     if args.out:
@@ -172,6 +218,9 @@ def main():
     if slow:
         sys.exit(f"BMB/safe Rust above {args.max_ratio} in both measurements: "
                  + ", ".join(f"{b} {a} then {c}" for b, a, c in slow))
+    if counts is not None and heavier(counts, args.max_instr_ratio):
+        sys.exit(f"BMB/safe Rust instructions above {args.max_instr_ratio}: "
+                 + ", ".join(f"{b} {r}" for b, r in heavier(counts, args.max_instr_ratio)))
 
 
 if __name__ == "__main__":

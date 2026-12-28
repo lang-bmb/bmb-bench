@@ -62,9 +62,9 @@ scripts/check.sh /path/to/lang-bmb     # everything; or LANG_BMB=/path/to/lang-b
 ```
 
 CI runs the full check on every push against `lang-bmb`'s main (`.github/workflows/check.yml`), and `lang-bmb`'s CI
-runs it against each of its own pushes. Every night (`.github/workflows/nightly.yml`) the baseline benches are timed
-against safe Rust, failing above a ratio of 1.05 in two measurements, build times are recorded, and the pinned Verus
-release is run over the references and weak controls of `bench/bvb`.
+runs it against each of its own pushes. Every night (`.github/workflows/nightly.yml`) the baseline benches are run
+against safe Rust, failing when one takes more than 1.02 times the instructions (their times are recorded), build
+times are recorded, and the pinned Verus release is run over the references and weak controls of `bench/bvb`.
 
 `scripts/check.sh` is the one check, judged by its exit code:
 

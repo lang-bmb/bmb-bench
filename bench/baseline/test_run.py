@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""bench/baseline/run.py: a ratio above the limit fails only when a second
-measurement confirms it."""
+"""bench/baseline/run.py: a ratio of times above the limit fails only when a
+second measurement confirms it; a ratio of instruction counts fails at once."""
 import os
 import sys
 
@@ -21,6 +21,16 @@ def test_a_regression_in_both_measurements_fails():
 def test_ratio_is_the_median_ratio():
     t = {("b", "bmb"): [3.0, 1.0, 2.0], ("b", "safe"): [1.0, 1.0, 4.0]}
     assert run.ratio(t, "b") == 2.0
+
+
+def test_the_count_is_read_from_what_callgrind_writes():
+    assert run.collected("==9== Events    : Ir\n==9== Collected : 2006179216\n==9==\n") == 2006179216
+
+
+def test_more_instructions_than_the_limit_fail_and_fewer_do_not():
+    counts = {("sieve", "bmb"): 1068, ("sieve", "safe"): 1000, ("kadane", "bmb"): 1020, ("kadane", "safe"): 1000,
+              ("gather", "bmb"): 561, ("gather", "safe"): 1000}
+    assert run.heavier(counts, 1.02) == [("sieve", 1.068)]
 
 
 if __name__ == "__main__":
