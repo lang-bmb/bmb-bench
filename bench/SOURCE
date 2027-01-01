@@ -175,6 +175,8 @@ added: bench/baseline/results/2026-12-02.jsonl
 added: bench/baseline/results/2026-12-02.md
 added: bench/baseline/results/2026-12-27.jsonl
 added: bench/baseline/results/2026-12-27.md
+added: bench/baseline/results/2027-01-01.jsonl
+added: bench/baseline/results/2027-01-01.md
 added: bench/bcb/results/2a14e/rows/body-heavy-10k.b0.jsonl
 added: bench/bcb/results/2a14e/rows/body-heavy-10k.b1.jsonl
 added: bench/bcb/results/2a14e/rows/body-heavy-10k.rust.jsonl
