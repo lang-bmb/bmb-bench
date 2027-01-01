@@ -1,0 +1,8 @@
+{"env": {"date": "2027-01-01", "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz", "cores": 4, "os": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39", "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)", "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)"}, "runs": 15}
+{"bench": "sieve", "output": ["8992000"], "ms": {"bmb": 325.6, "safe": 330.4, "unck": 330.8}, "bmb_vs_safe": 0.986, "bmb_vs_unck": 0.984, "instructions": {"bmb": 2006180491, "safe": 2061147090}}
+{"bench": "isort", "output": ["-999", "999", "42848"], "ms": {"bmb": 142.3, "safe": 141.9, "unck": 142.2}, "bmb_vs_safe": 1.003, "bmb_vs_unck": 1.0, "instructions": {"bmb": 1346375186, "safe": 1346577074}}
+{"bench": "kadane", "output": ["97668162"], "ms": {"bmb": 189.5, "safe": 180.8, "unck": 181.4}, "bmb_vs_safe": 1.048, "bmb_vs_unck": 1.045, "instructions": {"bmb": 1442014928, "safe": 1442187939}}
+{"bench": "gcdsum", "output": ["19469328"], "ms": {"bmb": 134.8, "safe": 134.5, "unck": 133.8}, "bmb_vs_safe": 1.002, "bmb_vs_unck": 1.008, "instructions": {"bmb": 307165938, "safe": 423487773}}
+{"bench": "hist", "output": ["116503", "117291"], "ms": {"bmb": 60.0, "safe": 60.9, "unck": 60.1}, "bmb_vs_safe": 0.986, "bmb_vs_unck": 0.998, "instructions": {"bmb": 308567745, "safe": 391239992}}
+{"bench": "gather", "output": ["1", "-6899935515735523130"], "ms": {"bmb": 115.4, "safe": 106.8, "unck": 117.3}, "bmb_vs_safe": 1.081, "bmb_vs_unck": 0.984, "instructions": {"bmb": 296286734, "safe": 528145048}}
+{"bench": "vadd", "output": ["4200003", "-9162923219898939640"], "ms": {"bmb": 216.9, "safe": 216.8, "unck": 293.4}, "bmb_vs_safe": 1.0, "bmb_vs_unck": 0.739, "instructions": {"bmb": 1946702644, "safe": 1946870131}}
